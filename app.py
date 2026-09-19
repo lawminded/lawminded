@@ -394,6 +394,12 @@ def looks_like_spam(name, email, query):
     blob = f'{name} {query}'.lower()
     if _URL_RE.search(query or ''):
         return True                      # contact form has no reason to carry links
+    if _URL_RE.search(name or ''):
+        # Sep 2026: the payload moved into the NAME field — "Taylor Swift
+        # recommends https://t.me/s/..." — because the welcome email greets the
+        # subscriber by name, so the link rode out to the address supplied.
+        # No real person's name contains a link.
+        return True
     if any(m in blob for m in _SPAM_MARKERS):
         return True
     # Deliberately NOT matching run-together capitalised names ("RobertMom").
@@ -402,6 +408,19 @@ def looks_like_spam(name, email, query):
     # enquiries. The dwell-time token and the per-IP cap already cover the
     # generic case; this function only needs to catch obvious payloads.
     return False
+
+
+# Anything a stranger types is only ever echoed back into an outbound email when
+# it actually looks like a name. Rejects links, markup characters and the long
+# digit runs the Sep 2026 campaign used as cache-busters, while still allowing
+# non-Latin scripts so real names are not mangled.
+_NAME_BAD_RE = re.compile(r'https?://|www\.|[<>\[\]{}|@#]|\d{3,}', re.I)
+
+
+def safe_display_name(name):
+    """The submitted name, or '' when it is not plausibly a name."""
+    n = ' '.join((name or '').split())[:60]
+    return '' if not n or _NAME_BAD_RE.search(n) else n
 
 
 app.jinja_env.globals['form_token'] = form_token
@@ -1700,16 +1719,42 @@ def contact():
 
 
 @app.route('/newsletter', methods=['POST'])
-@limiter.limit('6 per minute')
+@limiter.limit('5 per hour; 20 per day')
 def newsletter():
+    """Subscribe to the newsletter.
+
+    Carries the same defences as /contact, which this route did not have until
+    Sep 2026. It was the softer target of the two, and a worse one to leave open:
+    a signup sends mail to an address the submitter chose, greeting them by a
+    name the submitter also chose. A bot mass-subscribed ~280 harvested iCloud
+    addresses with names like "Taylor Swift recommends https://t.me/…", turning
+    the welcome email into spam delivered from hello@lawminded.in.
+    """
+    # Every rejection below returns the success payload a real subscriber gets.
+    # Telling a bot which check caught it just helps it adapt.
+    ok = jsonify({'success': True, 'message': "Thank you! You've been subscribed."})
+
+    # Honeypot: real users never fill the hidden "website" field; bots do.
     if request.form.get('website', '').strip():
-        return jsonify({'success': True, 'message': "Thank you! You've been subscribed."})
+        return ok
+
+    # Dwell time: the form must have been rendered a few seconds ago.
+    if not form_token_ok(request.form.get('ft', '')):
+        return ok
 
     name = request.form.get('name', '').strip()
     email = request.form.get('email', '').strip()
 
+    # The payload is the point of this attack — a link in the name field. Refuse
+    # it and the campaign has no reason to target the form at all.
+    if looks_like_spam(name, email, ''):
+        return ok
+
     if not email or not VALID_EMAIL_RE.match(email):
         return jsonify({'success': False, 'message': 'Please enter a valid email address.'}), 400
+
+    # Only a plausible-looking name is ever stored or echoed back out by email.
+    name = safe_display_name(name)
 
     db = get_db()
     try:

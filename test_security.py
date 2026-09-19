@@ -103,6 +103,73 @@ def test_html_sanitiser_strips_script_and_handlers():
     assert 'javascript:' not in clean.lower()
 
 
+# ── Sep 2026: the newsletter-as-spam-relay campaign ─────────────────────────
+# A bot mass-subscribed harvested iCloud addresses with the payload in the NAME
+# field, so the welcome email greeted them with the spammer's Telegram link and
+# carried it out from hello@lawminded.in. These guard each layer of that fix.
+
+REAL_PAYLOAD = 'Taylor Swift recommends https://telegram.me/s/Recommended_by_the_Stars#2417146023'
+
+
+def test_a_link_in_the_name_is_spam_on_every_form():
+    """The exact payload used in the campaign, plus the shapes around it."""
+    assert A.looks_like_spam(REAL_PAYLOAD, 'victim@icloud.com', '') is True
+    assert A.looks_like_spam('Shifu recommends https://telegram.dog/s/x', 'v@icloud.com', '') is True
+    assert A.looks_like_spam('Guru www.example.com', 'v@icloud.com', '') is True
+
+
+def test_real_names_are_not_treated_as_spam():
+    """A false positive here silently bins a real subscriber or enquiry."""
+    for good in ('Piyush Kundnani', 'Priya R. Menon', "Liam O'Brien",
+                 'Jean-Luc Dupont', 'McDonald', 'DeSouza', 'प्रिया शर्मा'):
+        assert A.looks_like_spam(good, 'a@b.com', 'A genuine compliance question.') is False, good
+
+
+def test_only_a_plausible_name_is_echoed_into_email():
+    assert A.safe_display_name(REAL_PAYLOAD) == ''
+    assert A.safe_display_name('Bob <b>x</b>') == ''
+    assert A.safe_display_name('spam#0373700753') == ''
+    assert A.safe_display_name('  Piyush   Kundnani ') == 'Piyush Kundnani'
+    assert A.safe_display_name("Liam O'Brien") == "Liam O'Brien"
+    assert A.safe_display_name('प्रिया शर्मा') == 'प्रिया शर्मा'
+    assert A.safe_display_name('') == ''
+
+
+def test_newsletter_refuses_a_signup_with_no_dwell_token():
+    """No ft token means no email is ever sent — the flood's entry point."""
+    A.app.config['WTF_CSRF_ENABLED'] = False
+    client = A.app.test_client()
+    sent = []
+    orig = A.send_branded_email
+    A.send_branded_email = lambda **kw: sent.append(kw)
+    try:
+        r = client.post('/newsletter', data={'name': 'Real Person',
+                                             'email': 'nobody@example.com'})
+        assert r.status_code == 200, r.status_code
+        assert r.get_json()['success'] is True, 'rejection must look like success'
+        assert sent == [], f'an email was sent without a dwell token: {sent}'
+    finally:
+        A.send_branded_email = orig
+
+
+def test_newsletter_sends_nothing_for_the_spam_payload():
+    """Even with a valid token, the payload must not reach an inbox."""
+    A.app.config['WTF_CSRF_ENABLED'] = False
+    client = A.app.test_client()
+    sent = []
+    orig_send, orig_ok = A.send_branded_email, A.form_token_ok
+    A.send_branded_email = lambda **kw: sent.append(kw)
+    A.form_token_ok = lambda t: True          # pretend the bot solved the token
+    try:
+        r = client.post('/newsletter', data={'name': REAL_PAYLOAD,
+                                             'email': 'victim@icloud.com',
+                                             'ft': 'x'})
+        assert r.get_json()['success'] is True
+        assert sent == [], f'the spam payload still went out: {sent}'
+    finally:
+        A.send_branded_email, A.form_token_ok = orig_send, orig_ok
+
+
 if __name__ == '__main__':
     tests = [v for k, v in sorted(globals().items()) if k.startswith('test_')]
     failed = 0

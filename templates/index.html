@@ -183,6 +183,7 @@
     <form class="nl-form" id="nlForm" action="{{ url_for('newsletter') }}" method="post" onsubmit="subscribeNewsletter();return false;">
       <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
       <input type="text" id="nlHp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp-field">
+      <input type="hidden" id="nlFt" name="ft" value="{{ form_token() }}">
       <label class="sr-only" for="nlName">Your name (optional)</label>
       <input type="text" id="nlName" name="name" placeholder="Your name (optional)">
       <label class="sr-only" for="nlEmail">Email address</label>

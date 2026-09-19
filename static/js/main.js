@@ -212,10 +212,14 @@ function subscribeNewsletter() {
   const email = emailEl ? emailEl.value.trim() : '';
 
   const hp = document.getElementById('nlHp');
+  const ft = document.getElementById('nlFt');
   const fd = new FormData();
   fd.append('name', name);
   fd.append('email', email);
   fd.append('website', hp ? hp.value : '');
+  // Dwell-time token. The server drops any signup without it, so a real
+  // subscriber is silently lost if this is ever omitted here.
+  fd.append('ft', ft ? ft.value : '');
 
   fetch('/newsletter', { method: 'POST', body: fd, headers: csrfHeaders() })
     .then(r => r.json())
