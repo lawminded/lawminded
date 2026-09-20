@@ -42,3 +42,14 @@ backend  = auto
 logpath  = /var/log/nginx/error.log
 maxretry = 10
 bantime  = 2h
+
+# Sep 2026 newsletter spam-relay botnet. The app refuses it (429), but the bot
+# keeps retrying from rotating residential IPs; this stops it reaching Python.
+[lawminded-formabuse]
+enabled  = true
+backend  = auto
+logpath  = /var/log/nginx/access.log
+filter   = lawminded-formabuse
+findtime = 1h
+maxretry = 5
+bantime  = 2d

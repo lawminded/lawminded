@@ -105,6 +105,10 @@ sudo systemctl restart nginx
 # and friends. Config lives in deploy/fail2ban-jail.local.
 echo "==> Installing fail2ban…"
 sudo DEBIAN_FRONTEND=noninteractive apt-get install -y fail2ban
+# The custom filter must land before the jail that references it, or fail2ban
+# refuses to start the lawminded-formabuse jail.
+sudo install -m 644 "$APP_DIR/deploy/fail2ban-filter-formabuse.conf" \
+  /etc/fail2ban/filter.d/lawminded-formabuse.conf
 sudo install -m 644 "$APP_DIR/deploy/fail2ban-jail.local" /etc/fail2ban/jail.local
 sudo systemctl enable --now fail2ban
 sudo systemctl restart fail2ban
