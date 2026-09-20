@@ -96,6 +96,13 @@ def _warn(what, slug, error):
 
 
 def _pending(conn, slug):
+    # Every decision goes through here, so this is the one place that can
+    # guarantee the table exists on a database where nothing was ever staged —
+    # an older draft, or the first cron run after this went out. Without it the
+    # deciders warn to stderr, and cron mails stderr.
+    # ensure_table uses executescript, which commits whatever the connection has
+    # open. Safe here because callers commit their own work before recording.
+    ensure_table(conn)
     return conn.execute(
         'SELECT id, staged_title, staged_content FROM draft_outcomes '
         'WHERE slug=? AND decision IS NULL ORDER BY id DESC LIMIT 1', (slug,)).fetchone()
