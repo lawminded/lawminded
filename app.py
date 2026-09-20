@@ -34,6 +34,7 @@ load_dotenv()
 from database import (get_db, init_db, seed_articles, seed_documents, seed_formats,
                       apply_content_migrations, DB_PATH)
 import act
+import outcomes
 import content as C
 import formats as F
 from seo_meta import (SEO_DESCRIPTIONS, SEO_TITLES, SEARCH_META_CHANGED,
@@ -1389,6 +1390,8 @@ def draft_publish(slug):
     db.execute('UPDATE articles SET published=1, publish_on=NULL, created_at=?, '
                'updated_at=? WHERE id=?', (now, now, row['id']))
     db.commit()
+    # After the commit, so recording the decision can never undo the decision.
+    outcomes.record_published(db, slug, 'draft_page', row['title'], row['content'])
     db.close()
     # Subscribers hear about it the moment it goes live. Backgrounded so the tap
     # returns straight to the article rather than waiting on a mail server.
@@ -1403,6 +1406,10 @@ def draft_reject(slug):
     db = get_db()
     db.execute('DELETE FROM articles WHERE id=?', (row['id'],))
     db.commit()
+    # The article row is gone, but the outcome row keeps what was staged and why
+    # it was turned down, so a later lesson has something to point at.
+    outcomes.record_rejected(db, slug, request.form.get('reason'),
+                             request.form.get('reason_note'))
     db.close()
     flash('Draft rejected and removed.', 'success')
     return redirect(url_for('index'))

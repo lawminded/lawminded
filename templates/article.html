@@ -54,12 +54,30 @@
       <input type="hidden" name="t" value="{{ draft_token }}">
       <button type="submit" class="btn-primary">Publish</button>
     </form>
-    <form method="POST" action="{{ url_for('draft_reject', slug=article['slug']) }}"
-          onsubmit="return confirm('Delete this draft?');">
-      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-      <input type="hidden" name="t" value="{{ draft_token }}">
-      <button type="submit" class="btn-secondary">Reject</button>
-    </form>
+    <details class="draft-reject">
+      <summary class="btn-secondary">Reject</summary>
+      <div class="draft-reject__panel">
+        <p class="draft-reject__label">Why? One tap — it teaches the writer.</p>
+        <form method="POST" action="{{ url_for('draft_reject', slug=article['slug']) }}"
+              class="draft-reject__reasons" onsubmit="return confirm('Delete this draft?');">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <input type="hidden" name="t" value="{{ draft_token }}">
+          <button type="submit" name="reason" value="wrong_topic">Wrong topic</button>
+          <button type="submit" name="reason" value="not_accurate">Not accurate</button>
+          <button type="submit" name="reason" value="too_legal">Too legal / hard to read</button>
+          <button type="submit" name="reason" value="weak_headline">Weak headline</button>
+          <button type="submit" name="reason" value="already_covered">Already covered</button>
+        </form>
+        <form method="POST" action="{{ url_for('draft_reject', slug=article['slug']) }}"
+              class="draft-reject__note" onsubmit="return confirm('Delete this draft?');">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <input type="hidden" name="t" value="{{ draft_token }}">
+          <input type="text" name="reason_note" maxlength="200"
+                 placeholder="Something else? Say it in one line" aria-label="Other reason">
+          <button type="submit" name="reason" value="other">Other</button>
+        </form>
+      </div>
+    </details>
   </div>
 </div>
 {% endif %}

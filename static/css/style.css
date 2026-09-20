@@ -1047,6 +1047,18 @@ button .ic,a .ic,.offer-link .ic,.blog-link .ic{vertical-align:middle;}
 .draft-bar p{margin:0;font-family:var(--uf);font-size:.9rem;}
 .draft-bar__actions{display:flex;gap:10px;}
 .draft-bar__actions form{margin:0;}
+.draft-reject{position:relative;}
+.draft-reject>summary{list-style:none;cursor:pointer;}
+.draft-reject>summary::-webkit-details-marker{display:none;}
+.draft-reject__panel{display:flex;flex-direction:column;gap:.6rem;margin-top:.7rem;max-width:34rem;}
+.draft-reject__label{margin:0;font-family:var(--uf);font-size:.85rem;color:var(--muted);}
+.draft-reject__reasons{display:flex;flex-wrap:wrap;gap:.5rem;margin:0;}
+.draft-reject__panel button{font:inherit;font-size:.85rem;padding:.45rem .8rem;cursor:pointer;
+  border:1px solid var(--border);border-radius:var(--r-sm);background:var(--card-bg);color:var(--dark);}
+.draft-reject__panel button:hover{border-color:var(--gold);}
+.draft-reject__note{display:flex;gap:.5rem;margin:0;}
+.draft-reject__note input{flex:1;font:inherit;font-size:.85rem;padding:.45rem .6rem;
+  border:1px solid var(--border);border-radius:var(--r-sm);background:var(--card-bg);color:var(--dark);}
 /* The bar stays gold in both themes, so its buttons must not follow the theme —
    var(--charcoal) inverts to a light grey in dark mode and Publish disappears
    into its own background. Fixed values here on purpose. */

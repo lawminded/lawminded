@@ -17,11 +17,13 @@ os.environ['SECRET_KEY'] = 'test-secret-key'
 
 import outcomes  # noqa: E402
 from database import get_db, init_db  # noqa: E402
+from app import app, _draft_serializer  # noqa: E402
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'deploy'))
 import stage_draft  # noqa: E402
 
 init_db()
+app.config['WTF_CSRF_ENABLED'] = False
 # --- end imports ---
 
 BODY = ('<h2>What it is</h2>'
@@ -113,6 +115,89 @@ def test_recording_helpers_never_raise():
     assert outcomes.record_rejected(broken, 'x', 'other') is False
     broken.close()                               # a closed connection raises on any use
     outcomes.record_staged(broken, 'x', 'T', BODY)
+
+
+def _token(slug):
+    return _draft_serializer.dumps(slug)
+
+
+def test_the_draft_page_offers_every_reject_reason():
+    _stage('zz-buttons')
+    html_out = app.test_client().get(f'/draft/zz-buttons?t={_token("zz-buttons")}').get_data(as_text=True)
+    for value in outcomes.REASONS:
+        assert f'value="{value}"' in html_out, f'reason button {value} missing'
+    for label in ('Wrong topic', 'Not accurate', 'Too legal / hard to read',
+                  'Weak headline', 'Already covered', 'Other'):
+        assert label in html_out, f'label "{label}" missing'
+    assert 'name="reason_note"' in html_out, 'no field for an "other" reason'
+
+
+def test_publishing_from_the_draft_page_is_recorded():
+    _stage('zz-publish')
+    r = app.test_client().post('/draft/zz-publish/publish', data={'t': _token('zz-publish')})
+    assert r.status_code == 302, f'publish -> {r.status_code}'
+    row, _ = _outcome('zz-publish')
+    assert row['decision'] == 'published' and row['via'] == 'draft_page', row
+    assert row['edited_before_publish'] == 0, 'publishing untouched counted as an edit'
+
+
+def test_an_edit_before_publishing_is_captured():
+    _stage('zz-edited')
+    db = get_db()
+    db.execute("UPDATE articles SET title='Owner headline', content=? WHERE slug='zz-edited'",
+               (BODY.replace('What it is', 'The short answer'),))
+    db.commit()
+    db.close()
+    app.test_client().post('/draft/zz-edited/publish', data={'t': _token('zz-edited')})
+    row, _ = _outcome('zz-edited')
+    assert row['edited_before_publish'] == 1, row
+    assert 'headings added: The short answer' in row['edit_summary'], row['edit_summary']
+
+
+def test_each_reject_reason_is_recorded():
+    c = app.test_client()
+    for reason in outcomes.REASONS:
+        slug = f'zz-reject-{reason.replace("_", "-")}'
+        _stage(slug)
+        r = c.post(f'/draft/{slug}/reject',
+                   data={'t': _token(slug), 'reason': reason, 'reason_note': 'Too dry'})
+        assert r.status_code == 302, f'reject -> {r.status_code}'
+        row, _ = _outcome(slug)
+        assert row['decision'] == 'rejected' and row['reason'] == reason, row
+        expected_note = 'Too dry' if reason == 'other' else ''
+        assert row['reason_note'] == expected_note, row
+
+
+def test_an_unknown_reason_is_stored_as_other():
+    _stage('zz-tampered')
+    app.test_client().post('/draft/zz-tampered/reject',
+                           data={'t': _token('zz-tampered'), 'reason': 'drop table'})
+    row, _ = _outcome('zz-tampered')
+    assert row['reason'] == 'other', row
+
+
+def test_a_broken_outcomes_table_never_stops_publish_or_reject():
+    c = app.test_client()
+    _stage('zz-fragile-pub')
+    _stage('zz-fragile-rej')
+    db = get_db()
+    db.execute('DROP TABLE draft_outcomes')
+    db.commit()
+    db.close()
+    try:
+        assert c.post('/draft/zz-fragile-pub/publish',
+                      data={'t': _token('zz-fragile-pub')}).status_code == 302
+        assert c.get('/article/zz-fragile-pub').status_code == 200, 'publish did not happen'
+        assert c.post('/draft/zz-fragile-rej/reject',
+                      data={'t': _token('zz-fragile-rej'), 'reason': 'other'}).status_code == 302
+        db = get_db()
+        gone = db.execute("SELECT 1 FROM articles WHERE slug='zz-fragile-rej'").fetchone()
+        db.close()
+        assert gone is None, 'reject did not happen'
+    finally:
+        db = get_db()
+        outcomes.ensure_table(db)
+        db.close()
 
 
 if __name__ == '__main__':
