@@ -22,6 +22,7 @@ from app import app, _draft_serializer  # noqa: E402
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'deploy'))
 import stage_draft  # noqa: E402
 import publish_due  # noqa: E402
+import export_outcomes  # noqa: E402
 
 init_db()
 app.config['WTF_CSRF_ENABLED'] = False
@@ -266,6 +267,37 @@ def test_scheduled_publishing_is_recorded():
     assert 'zz-scheduled' in [r['slug'] for r in published], 'scheduler skipped the due draft'
     row, _ = _outcome('zz-scheduled')
     assert row['decision'] == 'published' and row['via'] == 'scheduled', row
+
+
+def test_export_lists_decisions_without_article_bodies():
+    _stage('zz-export')
+    app.test_client().post('/draft/zz-export/reject',
+                           data={'t': _token('zz-export'), 'reason': 'weak_headline'})
+    db = get_db()
+    rows = export_outcomes.export(db, '2000-01-01')
+    db.close()
+    mine = [r for r in rows if r['slug'] == 'zz-export']
+    assert mine and mine[0]['decision'] == 'rejected', mine
+    assert mine[0]['reason'] == 'weak_headline', mine
+    assert all('staged_content' not in r for r in rows), 'export leaked article bodies'
+
+
+def test_export_before_anything_was_staged_is_empty():
+    import sqlite3
+    empty = sqlite3.connect(':memory:')
+    assert export_outcomes.export(empty, '2000-01-01') == []
+    empty.close()
+
+
+def test_export_command_prints_json():
+    import io
+    import json
+    from contextlib import redirect_stdout
+    buf = io.StringIO()
+    with redirect_stdout(buf):
+        export_outcomes.main(['--since', '2000-01-01'])
+    parsed = json.loads(buf.getvalue())
+    assert isinstance(parsed, list), f'not a JSON list: {buf.getvalue()[:80]}'
 
 
 if __name__ == '__main__':
