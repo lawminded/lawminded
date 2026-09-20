@@ -9,9 +9,19 @@ import difflib
 import html
 import re
 import sys
+from datetime import datetime, timedelta, timezone
 
 REASONS = ('wrong_topic', 'not_accurate', 'too_legal',
            'weak_headline', 'already_covered', 'other')
+
+# Every other date in this database is IST wall-clock. SQLite's CURRENT_TIMESTAMP
+# is UTC, and mixing the two here would put a decision 5.5 hours before the
+# article it decided — database.py carries a comment about the same trap.
+IST = timezone(timedelta(hours=5, minutes=30))
+
+
+def _now():
+    return datetime.now(IST).strftime('%Y-%m-%d %H:%M:%S')
 
 
 def normalize_reason(value):
@@ -66,7 +76,9 @@ def summarize_edit(staged_title, staged_content, final_title, final_content):
         delta = len(_text(final_content).split()) - len(_text(staged_content).split())
         parts.append(f'words {delta:+d}')
 
-    return (bool(parts), ' | '.join(parts))
+    # Capped: a draft whose every heading was rewritten produces a long string,
+    # and this ships to the writer box on every run for thirty days.
+    return (bool(parts), ' | '.join(parts)[:500])
 
 
 SCHEMA = '''
@@ -108,20 +120,28 @@ def _pending(conn, slug):
         'WHERE slug=? AND decision IS NULL ORDER BY id DESC LIMIT 1', (slug,)).fetchone()
 
 
-def record_staged(conn, slug, title, content):
+def _body(summary, content):
+    """What gets compared. The blurb on the blog card is the line most readers
+    see, and the owner does edit it, so a rewrite of it has to count as an edit.
+    Joined rather than stored apart: one string, one comparison, no way for the
+    two sides to drift."""
+    return ((summary or '').strip() + '\n' + (content or '')).strip()
+
+
+def record_staged(conn, slug, title, content, summary=''):
     """One pending row per slug. Re-staging replaces it, mirroring the
     delete-then-insert stage_draft.py already does for the article itself."""
     try:
         ensure_table(conn)
         conn.execute('DELETE FROM draft_outcomes WHERE slug=? AND decision IS NULL', (slug,))
-        conn.execute('INSERT INTO draft_outcomes (slug, staged_title, staged_content) '
-                     'VALUES (?,?,?)', (slug, title, content))
+        conn.execute('INSERT INTO draft_outcomes (slug, staged_title, staged_content, staged_at) '
+                     'VALUES (?,?,?,?)', (slug, title, _body(summary, content), _now()))
         conn.commit()
     except Exception as e:                           # noqa: BLE001
         _warn('record_staged', slug, e)
 
 
-def record_published(conn, slug, via, final_title, final_content):
+def record_published(conn, slug, via, final_title, final_content, final_summary=''):
     """Decide the pending row for a draft that just went live. Returns False, and
     records nothing, when there is no pending row: an article created straight in
     admin never had one, and a decided row is never overwritten."""
@@ -129,11 +149,12 @@ def record_published(conn, slug, via, final_title, final_content):
         row = _pending(conn, slug)
         if not row:
             return False
-        edited, summary = summarize_edit(row[1], row[2], final_title, final_content)
+        edited, summary = summarize_edit(row[1], row[2], final_title,
+                                         _body(final_summary, final_content))
         conn.execute(
             "UPDATE draft_outcomes SET decision='published', via=?, "
-            'decided_at=CURRENT_TIMESTAMP, edited_before_publish=?, edit_summary=? '
-            'WHERE id=?', (via, int(edited), summary, row[0]))
+            'decided_at=?, edited_before_publish=?, edit_summary=? '
+            'WHERE id=?', (via, _now(), int(edited), summary, row[0]))
         conn.commit()
         return True
     except Exception as e:                           # noqa: BLE001
@@ -141,7 +162,7 @@ def record_published(conn, slug, via, final_title, final_content):
         return False
 
 
-def record_rejected(conn, slug, reason, note=''):
+def record_rejected(conn, slug, reason, note='', via='draft_page'):
     """Decide the pending row for a rejected draft. The note is kept only for
     'other', where it is the whole reason."""
     try:
@@ -151,9 +172,9 @@ def record_rejected(conn, slug, reason, note=''):
         reason = normalize_reason(reason)
         note = (note or '').strip()[:200] if reason == 'other' else ''
         conn.execute(
-            "UPDATE draft_outcomes SET decision='rejected', via='draft_page', "
-            'decided_at=CURRENT_TIMESTAMP, reason=?, reason_note=? WHERE id=?',
-            (reason, note, row[0]))
+            'UPDATE draft_outcomes SET decision=?, via=?, '
+            'decided_at=?, reason=?, reason_note=? WHERE id=?',
+            ('rejected', via, _now(), reason, note, row[0]))
         conn.commit()
         return True
     except Exception as e:                           # noqa: BLE001

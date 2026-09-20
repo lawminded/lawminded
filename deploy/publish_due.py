@@ -20,8 +20,7 @@ from datetime import datetime, timedelta, timezone
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import stage_draft  # noqa: E402  (reuses its .env loading, signing and notify)
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-import outcomes  # noqa: E402
+import outcomes  # noqa: E402  (stage_draft already put the repo root on the path)
 
 IST = timezone(timedelta(hours=5, minutes=30))
 DB_PATH = os.getenv('DATABASE_PATH', os.path.expanduser('~/lawminded-data/lawminded.db'))
@@ -45,7 +44,7 @@ def publish_due(conn, today):
     on Sunday, Monday's run should still put out Sunday's article rather than
     leave it stranded forever."""
     due = conn.execute(
-        'SELECT id, slug, title, content FROM articles '
+        'SELECT id, slug, title, content, summary FROM articles '
         'WHERE published=0 AND publish_on IS NOT NULL AND publish_on <= ?',
         (today,)).fetchall()
 
@@ -61,7 +60,7 @@ def publish_due(conn, today):
         # After the commit: a recording failure must not unpublish anything.
         for row in out:
             outcomes.record_published(conn, row['slug'], 'scheduled',
-                                      row['title'], row['content'])
+                                      row['title'], row['content'], row['summary'])
     return out
 
 

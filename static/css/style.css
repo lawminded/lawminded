@@ -1047,14 +1047,20 @@ button .ic,a .ic,.offer-link .ic,.blog-link .ic{vertical-align:middle;}
 .draft-bar p{margin:0;font-family:var(--uf);font-size:.9rem;}
 .draft-bar__actions{display:flex;gap:10px;}
 .draft-bar__actions form{margin:0;}
-.draft-reject{position:relative;}
 .draft-reject>summary{list-style:none;cursor:pointer;}
 .draft-reject>summary::-webkit-details-marker{display:none;}
-.draft-reject__panel{display:flex;flex-direction:column;gap:.6rem;margin-top:.7rem;max-width:34rem;}
-.draft-reject__label{margin:0;font-family:var(--uf);font-size:.85rem;color:var(--muted);}
+/* The panel hangs off the bar itself, not off the Reject button: as a flex item
+   beside Publish it was 245px wide on a phone, one reason per line. The bar is
+   sticky, so it already anchors an absolute child. Its own background also gets
+   the text off the gold, where muted greys are unreadable. */
+.draft-reject__panel{position:absolute;left:18px;right:18px;top:calc(100% - 6px);
+  display:flex;flex-direction:column;gap:.6rem;max-width:34rem;
+  background:var(--card-bg);border:1px solid var(--border);border-radius:var(--r-sm);
+  padding:.9rem 1rem;box-shadow:var(--shadow);}
+.draft-reject__label{margin:0;font-family:var(--uf);font-size:.85rem;color:var(--mid);}
 .draft-reject__reasons{display:flex;flex-wrap:wrap;gap:.5rem;margin:0;}
 .draft-reject__panel button{font:inherit;font-size:.85rem;padding:.45rem .8rem;cursor:pointer;
-  border:1px solid var(--border);border-radius:var(--r-sm);background:var(--card-bg);color:var(--dark);}
+  border:1px solid var(--border);border-radius:var(--r-sm);background:var(--alt);color:var(--dark);}
 .draft-reject__panel button:hover{border-color:var(--gold);}
 .draft-reject__note{display:flex;gap:.5rem;margin:0;}
 .draft-reject__note input{flex:1;font:inherit;font-size:.85rem;padding:.45rem .6rem;

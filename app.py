@@ -1391,7 +1391,8 @@ def draft_publish(slug):
                'updated_at=? WHERE id=?', (now, now, row['id']))
     db.commit()
     # After the commit, so recording the decision can never undo the decision.
-    outcomes.record_published(db, slug, 'draft_page', row['title'], row['content'])
+    outcomes.record_published(db, slug, 'draft_page', row['title'],
+                              row['content'], row['summary'])
     db.close()
     # Subscribers hear about it the moment it goes live. Backgrounded so the tap
     # returns straight to the article rather than waiting on a mail server.
@@ -2404,7 +2405,7 @@ def admin_article_edit(article_id):
         # Re-saving a live article, or saving a draft without publishing it,
         # records nothing.
         if art['published'] == 0 and published == 1:
-            outcomes.record_published(db, art['slug'], 'admin', title, content_html)
+            outcomes.record_published(db, art['slug'], 'admin', title, content_html, summary)
         db.close()
         flash('Article updated successfully.', 'success')
         return redirect(url_for('admin_articles'))
@@ -2417,8 +2418,14 @@ def admin_article_edit(article_id):
 @admin_required
 def admin_article_delete(article_id):
     db = get_db()
+    gone = db.execute('SELECT slug FROM articles WHERE id=?', (article_id,)).fetchone()
     db.execute('DELETE FROM articles WHERE id=?', (article_id,))
     db.commit()
+    # Deleting a draft here is a decision too. Without this the pending row
+    # outlives the article, shows up in every export as still awaiting an answer,
+    # and a later article reusing the slug would inherit it.
+    if gone:
+        outcomes.record_rejected(db, gone['slug'], 'other', 'deleted from admin', via='admin')
     db.close()
     flash('Article deleted.', 'success')
     return redirect(url_for('admin_articles'))

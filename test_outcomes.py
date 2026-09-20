@@ -24,6 +24,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'dep
 import stage_draft  # noqa: E402
 import publish_due  # noqa: E402
 import export_outcomes  # noqa: E402
+import backfill_outcomes  # noqa: E402
 
 init_db()
 app.config['WTF_CSRF_ENABLED'] = False
@@ -311,6 +312,66 @@ def test_export_command_prints_json():
         export_outcomes.main(['--since', '2000-01-01'])
     parsed = json.loads(buf.getvalue())
     assert isinstance(parsed, list), f'not a JSON list: {buf.getvalue()[:80]}'
+
+
+def test_rewriting_only_the_blurb_still_counts_as_an_edit():
+    """The summary is the line readers see on the card, and the owner does
+    rewrite it. Recording that as 'accepted untouched' would teach the writer
+    the opposite of what happened."""
+    _stage('zz-blurb')
+    form = _admin_form('Staged Title', BODY, published=True)
+    form['summary'] = 'A completely different blurb for the card.'
+    _admin_client().post(f'/admin/articles/{_article_id("zz-blurb")}/edit',
+                         data=form, follow_redirects=True)
+    row, _ = _outcome('zz-blurb')
+    assert row['edited_before_publish'] == 1, dict(row)
+    assert 'blurb' in row['edit_summary'], row['edit_summary']
+
+
+def test_times_are_ist_like_every_other_date_here():
+    """UTC here would put a decision 5.5 hours before the article it decided."""
+    _stage('zz-clock')
+    app.test_client().post('/draft/zz-clock/publish', data={'t': _token('zz-clock')})
+    db = get_db()
+    staged, decided = db.execute(
+        'SELECT staged_at, decided_at FROM draft_outcomes WHERE slug=?',
+        ('zz-clock',)).fetchone()
+    db.close()
+    now_ist = datetime.now(timezone(timedelta(hours=5, minutes=30)))
+    for stamp in (staged, decided):
+        apart = abs((datetime.strptime(stamp, '%Y-%m-%d %H:%M:%S')
+                     - now_ist.replace(tzinfo=None)).total_seconds())
+        assert apart < 120, f'{stamp} is not IST now ({apart:.0f}s adrift)'
+
+
+def test_deleting_a_draft_in_admin_closes_its_row():
+    """Otherwise the row waits forever, and an article that later reuses the
+    slug inherits it — recorded as an edit of a body it never had."""
+    _stage('zz-deleted')
+    _admin_client().post(f'/admin/articles/{_article_id("zz-deleted")}/delete',
+                         follow_redirects=True)
+    row, count = _outcome('zz-deleted')
+    assert row['decision'] == 'rejected' and row['via'] == 'admin', dict(row)
+    assert row['reason_note'] == 'deleted from admin', dict(row)
+    _stage('zz-deleted')
+    assert count == 1 and _outcome('zz-deleted')[1] == 2, 'the closed row was reused'
+
+
+def test_backfill_gives_an_older_draft_a_row_to_decide():
+    """The drafts staged before this existed have no pending row, so rejecting
+    one would delete the article and record nothing."""
+    _stage('zz-old')
+    db = get_db()
+    db.execute('DELETE FROM draft_outcomes WHERE slug=?', ('zz-old',))   # as if pre-feature
+    db.commit()
+    assert backfill_outcomes.backfill(db, ['zz-old'])[0][1] == 'pending row created'
+    assert backfill_outcomes.backfill(db, ['zz-old'])[0][1] == 'already has a pending row'
+    assert 'no such article' in backfill_outcomes.backfill(db, ['zz-nothing'])[0][1]
+    db.close()
+    app.test_client().post('/draft/zz-old/reject',
+                           data={'t': _token('zz-old'), 'reason': 'not_accurate'})
+    row, _ = _outcome('zz-old')
+    assert row['decision'] == 'rejected' and row['reason'] == 'not_accurate', dict(row)
 
 
 if __name__ == '__main__':

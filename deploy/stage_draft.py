@@ -64,7 +64,8 @@ def stage(article):
         tuple(article[k] for k in REQUIRED))
     conn.commit()
     # After the article's own commit: recording can never stop a draft being staged.
-    outcomes.record_staged(conn, article['slug'], article['title'], article['content'])
+    outcomes.record_staged(conn, article['slug'], article['title'],
+                           article['content'], article.get('summary', ''))
     conn.close()
     return f'{SITE_URL}/draft/{article["slug"]}?t={sign(article["slug"])}'
 
