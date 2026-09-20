@@ -21,6 +21,7 @@ from app import app, _draft_serializer  # noqa: E402
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'deploy'))
 import stage_draft  # noqa: E402
+import publish_due  # noqa: E402
 
 init_db()
 app.config['WTF_CSRF_ENABLED'] = False
@@ -198,6 +199,73 @@ def test_a_broken_outcomes_table_never_stops_publish_or_reject():
         db = get_db()
         outcomes.ensure_table(db)
         db.close()
+
+
+def _admin_client():
+    c = app.test_client()
+    with c.session_transaction() as s:
+        s['admin_logged_in'] = True
+    return c
+
+
+def _admin_form(title, content, published):
+    form = {'title': title, 'category': 'corp', 'act': 'Companies Act 2013',
+            'read_time': '2 min', 'summary': 'Summary.', 'seo_title': '',
+            'content': content}
+    if published:
+        form['published'] = '1'
+    return form
+
+
+def _article_id(slug):
+    db = get_db()
+    row = db.execute('SELECT id FROM articles WHERE slug=?', (slug,)).fetchone()
+    db.close()
+    return row[0]
+
+
+def test_publishing_with_the_admin_checkbox_is_recorded():
+    _stage('zz-admin')
+    r = _admin_client().post(f'/admin/articles/{_article_id("zz-admin")}/edit',
+                             data=_admin_form('Staged Title', BODY, published=True))
+    assert r.status_code == 302, f'admin save -> {r.status_code}'
+    row, _ = _outcome('zz-admin')
+    assert row['decision'] == 'published' and row['via'] == 'admin', row
+
+
+def test_saving_an_unpublished_draft_in_admin_decides_nothing():
+    _stage('zz-admin-save')
+    _admin_client().post(f'/admin/articles/{_article_id("zz-admin-save")}/edit',
+                         data=_admin_form('Tweaked', BODY, published=False))
+    row, _ = _outcome('zz-admin-save')
+    assert row['decision'] is None, f'saving without publishing decided the draft: {row}'
+
+
+def test_an_article_made_directly_in_admin_records_nothing():
+    db = get_db()
+    db.execute("DELETE FROM articles WHERE slug='zz-handmade'")
+    db.execute('INSERT INTO articles (title, slug, category, act, read_time, summary, '
+               "content, published) VALUES ('Handmade','zz-handmade','corp','Act','2 min',"
+               "'Summary.',?,0)", (BODY,))
+    db.commit()
+    db.close()
+    _admin_client().post(f'/admin/articles/{_article_id("zz-handmade")}/edit',
+                         data=_admin_form('Handmade', BODY, published=True))
+    assert _outcome('zz-handmade') == (None, 0)
+
+
+def test_scheduled_publishing_is_recorded():
+    _stage('zz-scheduled')
+    db = get_db()
+    db.execute("UPDATE articles SET publish_on='2000-01-01' WHERE slug='zz-scheduled'")
+    db.commit()
+    db.close()
+    conn = publish_due._conn()
+    published = publish_due.publish_due(conn, '2026-09-11')
+    conn.close()
+    assert 'zz-scheduled' in [r['slug'] for r in published], 'scheduler skipped the due draft'
+    row, _ = _outcome('zz-scheduled')
+    assert row['decision'] == 'published' and row['via'] == 'scheduled', row
 
 
 if __name__ == '__main__':

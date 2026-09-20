@@ -2400,6 +2400,11 @@ def admin_article_edit(article_id):
             (title, category, act, read_time, summary, seo_title, content_html, published, article_id)
         )
         db.commit()
+        # Only the moment an unpublished draft goes live counts as a decision.
+        # Re-saving a live article, or saving a draft without publishing it,
+        # records nothing.
+        if art['published'] == 0 and published == 1:
+            outcomes.record_published(db, art['slug'], 'admin', title, content_html)
         db.close()
         flash('Article updated successfully.', 'success')
         return redirect(url_for('admin_articles'))
