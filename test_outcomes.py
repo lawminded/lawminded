@@ -7,6 +7,7 @@ If the outcomes table is broken, Publish still publishes and Reject still reject
 import os
 import sys
 import tempfile
+from datetime import datetime, timedelta, timezone
 
 # --- imports ---
 # Point at a throwaway DB before importing anything that reads DATABASE_PATH at
@@ -280,6 +281,18 @@ def test_export_lists_decisions_without_article_bodies():
     assert mine and mine[0]['decision'] == 'rejected', mine
     assert mine[0]['reason'] == 'weak_headline', mine
     assert all('staged_content' not in r for r in rows), 'export leaked article bodies'
+
+
+def test_export_leaves_out_anything_older_than_since():
+    # Without this, a backwards comparison would quietly export the lot.
+    _stage('zz-cutoff')
+    db = get_db()
+    tomorrow = (datetime.now(timezone.utc) + timedelta(days=1)).strftime('%Y-%m-%d')
+    after = export_outcomes.export(db, tomorrow)
+    before = export_outcomes.export(db, '2000-01-01')
+    db.close()
+    assert not [r for r in after if r['slug'] == 'zz-cutoff'], after
+    assert [r for r in before if r['slug'] == 'zz-cutoff'], before
 
 
 def test_export_before_anything_was_staged_is_empty():
