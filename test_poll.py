@@ -22,6 +22,10 @@ VOTER = 'reader@example.com'
 
 
 def setup():
+    # The real poll closed on 10 September 2026, and a closed poll refuses votes.
+    # These tests are about the voting path, not about today's date, so hold it
+    # open here rather than reopening it on the live site.
+    A.POLLS[SLUG]['closes'] = '2099-12-31'
     database.init_db()
     with A.app.app_context():
         db = A.get_db()
