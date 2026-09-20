@@ -1062,7 +1062,10 @@ button .ic,a .ic,.offer-link .ic,.blog-link .ic{vertical-align:middle;}
 .draft-reject__panel button{font:inherit;font-size:.85rem;padding:.45rem .8rem;cursor:pointer;
   border:1px solid var(--border);border-radius:var(--r-sm);background:var(--alt);color:var(--dark);}
 .draft-reject__panel button:hover{border-color:var(--gold);}
-.draft-reject__note{display:flex;gap:.5rem;margin:0;}
+/* Markup order is Other-first so the Enter key picks it; order puts the row
+   back under the five reasons, with the field ahead of its button. */
+.draft-reject__note{order:2;flex-basis:100%;display:flex;gap:.5rem;margin:0;}
+.draft-reject__note input{order:-1;}
 .draft-reject__note input{flex:1;font:inherit;font-size:.85rem;padding:.45rem .6rem;
   border:1px solid var(--border);border-radius:var(--r-sm);background:var(--card-bg);color:var(--dark);}
 /* The bar stays gold in both themes, so its buttons must not follow the theme —

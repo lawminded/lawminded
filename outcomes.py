@@ -163,14 +163,15 @@ def record_published(conn, slug, via, final_title, final_content, final_summary=
 
 
 def record_rejected(conn, slug, reason, note='', via='draft_page'):
-    """Decide the pending row for a rejected draft. The note is kept only for
-    'other', where it is the whole reason."""
+    """Decide the pending row for a rejected draft. The note is kept whatever the
+    reason: the owner asked for it, and 'weak headline — it buries the deadline'
+    teaches more than either half alone."""
     try:
         row = _pending(conn, slug)
         if not row:
             return False
         reason = normalize_reason(reason)
-        note = (note or '').strip()[:200] if reason == 'other' else ''
+        note = (note or '').strip()[:200]
         conn.execute(
             'UPDATE draft_outcomes SET decision=?, via=?, '
             'decided_at=?, reason=?, reason_note=? WHERE id=?',

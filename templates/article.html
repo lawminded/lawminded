@@ -62,19 +62,20 @@
               class="draft-reject__reasons" onsubmit="return confirm('Delete this draft?');">
           <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
           <input type="hidden" name="t" value="{{ draft_token }}">
+          {# One form, so a note typed here is kept whichever reason is tapped.
+             Enter in a text field fires the form's FIRST submit button, so Other
+             is first in the markup and CSS order puts this row back at the
+             bottom — otherwise Enter would silently record "Wrong topic". #}
+          <div class="draft-reject__note">
+            <button type="submit" name="reason" value="other">Other</button>
+            <input type="text" name="reason_note" maxlength="200"
+                   placeholder="Or say it in your own words" aria-label="Reason in your words">
+          </div>
           <button type="submit" name="reason" value="wrong_topic">Wrong topic</button>
           <button type="submit" name="reason" value="not_accurate">Not accurate</button>
           <button type="submit" name="reason" value="too_legal">Too legal / hard to read</button>
           <button type="submit" name="reason" value="weak_headline">Weak headline</button>
           <button type="submit" name="reason" value="already_covered">Already covered</button>
-        </form>
-        <form method="POST" action="{{ url_for('draft_reject', slug=article['slug']) }}"
-              class="draft-reject__note" onsubmit="return confirm('Delete this draft?');">
-          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-          <input type="hidden" name="t" value="{{ draft_token }}">
-          <input type="text" name="reason_note" maxlength="200"
-                 placeholder="Something else? Say it in one line" aria-label="Other reason">
-          <button type="submit" name="reason" value="other">Other</button>
         </form>
       </div>
     </details>

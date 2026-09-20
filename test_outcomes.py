@@ -133,7 +133,12 @@ def test_the_draft_page_offers_every_reject_reason():
     for label in ('Wrong topic', 'Not accurate', 'Too legal / hard to read',
                   'Weak headline', 'Already covered', 'Other'):
         assert label in html_out, f'label "{label}" missing'
-    assert 'name="reason_note"' in html_out, 'no field for an "other" reason'
+    assert 'name="reason_note"' in html_out, 'no field for a reason in the owner\'s words'
+    # The note and the reasons share one form, so the note survives any tap. The
+    # Enter key fires the first submit button in that form, and it must be Other
+    # rather than whichever reason happens to be listed first.
+    assert html_out.index('value="other"') < html_out.index('value="wrong_topic"'), \
+        'Enter in the note would submit a named reason'
 
 
 def test_publishing_from_the_draft_page_is_recorded():
@@ -168,8 +173,8 @@ def test_each_reject_reason_is_recorded():
         assert r.status_code == 302, f'reject -> {r.status_code}'
         row, _ = _outcome(slug)
         assert row['decision'] == 'rejected' and row['reason'] == reason, row
-        expected_note = 'Too dry' if reason == 'other' else ''
-        assert row['reason_note'] == expected_note, row
+        # The owner's own words are kept alongside whichever reason was tapped.
+        assert row['reason_note'] == 'Too dry', row
 
 
 def test_an_unknown_reason_is_stored_as_other():
