@@ -8,6 +8,7 @@ No Flask import. deploy/stage_draft.py and deploy/publish_due.py use this on a
 import difflib
 import html
 import re
+import sys
 
 REASONS = ('wrong_topic', 'not_accurate', 'too_legal',
            'weak_headline', 'already_covered', 'other')
@@ -66,3 +67,88 @@ def summarize_edit(staged_title, staged_content, final_title, final_content):
         parts.append(f'words {delta:+d}')
 
     return (bool(parts), ' | '.join(parts))
+
+
+SCHEMA = '''
+CREATE TABLE IF NOT EXISTS draft_outcomes (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    slug TEXT NOT NULL,
+    staged_title TEXT NOT NULL,
+    staged_content TEXT NOT NULL,
+    staged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    decided_at TIMESTAMP,
+    decision TEXT,
+    via TEXT,
+    reason TEXT,
+    reason_note TEXT,
+    edited_before_publish INTEGER DEFAULT 0,
+    edit_summary TEXT DEFAULT ''
+);
+'''
+
+
+def ensure_table(conn):
+    conn.executescript(SCHEMA)
+
+
+def _warn(what, slug, error):
+    print(f'outcomes.{what}({slug}) failed: {error!r}', file=sys.stderr)
+
+
+def _pending(conn, slug):
+    return conn.execute(
+        'SELECT id, staged_title, staged_content FROM draft_outcomes '
+        'WHERE slug=? AND decision IS NULL ORDER BY id DESC LIMIT 1', (slug,)).fetchone()
+
+
+def record_staged(conn, slug, title, content):
+    """One pending row per slug. Re-staging replaces it, mirroring the
+    delete-then-insert stage_draft.py already does for the article itself."""
+    try:
+        ensure_table(conn)
+        conn.execute('DELETE FROM draft_outcomes WHERE slug=? AND decision IS NULL', (slug,))
+        conn.execute('INSERT INTO draft_outcomes (slug, staged_title, staged_content) '
+                     'VALUES (?,?,?)', (slug, title, content))
+        conn.commit()
+    except Exception as e:                           # noqa: BLE001
+        _warn('record_staged', slug, e)
+
+
+def record_published(conn, slug, via, final_title, final_content):
+    """Decide the pending row for a draft that just went live. Returns False, and
+    records nothing, when there is no pending row: an article created straight in
+    admin never had one, and a decided row is never overwritten."""
+    try:
+        row = _pending(conn, slug)
+        if not row:
+            return False
+        edited, summary = summarize_edit(row[1], row[2], final_title, final_content)
+        conn.execute(
+            "UPDATE draft_outcomes SET decision='published', via=?, "
+            'decided_at=CURRENT_TIMESTAMP, edited_before_publish=?, edit_summary=? '
+            'WHERE id=?', (via, int(edited), summary, row[0]))
+        conn.commit()
+        return True
+    except Exception as e:                           # noqa: BLE001
+        _warn('record_published', slug, e)
+        return False
+
+
+def record_rejected(conn, slug, reason, note=''):
+    """Decide the pending row for a rejected draft. The note is kept only for
+    'other', where it is the whole reason."""
+    try:
+        row = _pending(conn, slug)
+        if not row:
+            return False
+        reason = normalize_reason(reason)
+        note = (note or '').strip()[:200] if reason == 'other' else ''
+        conn.execute(
+            "UPDATE draft_outcomes SET decision='rejected', via='draft_page', "
+            'decided_at=CURRENT_TIMESTAMP, reason=?, reason_note=? WHERE id=?',
+            (reason, note, row[0]))
+        conn.commit()
+        return True
+    except Exception as e:                           # noqa: BLE001
+        _warn('record_rejected', slug, e)
+        return False

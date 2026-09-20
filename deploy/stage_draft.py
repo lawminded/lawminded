@@ -21,6 +21,11 @@ import urllib.request
 from dotenv import load_dotenv
 from itsdangerous import URLSafeSerializer
 
+# outcomes.py lives at the repo root. It has no Flask dependency, so importing
+# it here keeps this script as light as it has always been.
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import outcomes  # noqa: E402
+
 load_dotenv(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), '.env'))
 
 DB_PATH = os.getenv('DATABASE_PATH', os.path.expanduser('~/lawminded-data/lawminded.db'))
@@ -58,6 +63,8 @@ def stage(article):
         'content, published) VALUES (?,?,?,?,?,?,?,0)',
         tuple(article[k] for k in REQUIRED))
     conn.commit()
+    # After the article's own commit: recording can never stop a draft being staged.
+    outcomes.record_staged(conn, article['slug'], article['title'], article['content'])
     conn.close()
     return f'{SITE_URL}/draft/{article["slug"]}?t={sign(article["slug"])}'
 
