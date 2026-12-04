@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Pull the web server's nightly backup to this Mac, once a day.
+
+    cp deploy/in.lawminded.backup-pull.plist ~/Library/LaunchAgents/
+    launchctl load ~/Library/LaunchAgents/in.lawminded.backup-pull.plist
+
+  10:15 IST, comfortably after the server's 02:00 IST bundle. If the Mac is asleep
+  or shut at 10:15, launchd runs it at the next wake, so a day is delayed, not lost.
+-->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>in.lawminded.backup-pull</string>
+
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>/Users/piyush_kundnani/LAW Minded-Claude/lawminded-v3/deploy/pull_backup.sh</string>
+  </array>
+
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Hour</key><integer>10</integer>
+    <key>Minute</key><integer>15</integer>
+  </dict>
+
+  <key>RunAtLoad</key>
+  <false/>
+
+  <key>StandardOutPath</key>
+  <string>/Users/piyush_kundnani/LawMinded-backups/pull.log</string>
+  <key>StandardErrorPath</key>
+  <string>/Users/piyush_kundnani/LawMinded-backups/pull.log</string>
+</dict>
+</plist>
