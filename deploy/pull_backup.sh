@@ -15,7 +15,10 @@
 set -euo pipefail
 
 SERVER=ubuntu@161.118.176.94
-KEY="$HOME/Downloads/ssh-key-2026-06-27.key"
+# ~/.ssh, not ~/Downloads: macOS privacy protection blocks launchd jobs from
+# reading Downloads, so a key left there works from a terminal and fails every
+# scheduled night with "Load key: Operation not permitted".
+KEY="$HOME/.ssh/lawminded-web.key"
 DEST="$HOME/LawMinded-backups"
 KEEP=30
 

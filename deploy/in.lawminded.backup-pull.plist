@@ -3,8 +3,13 @@
 <!--
   Pull the web server's nightly backup to this Mac, once a day.
 
+    install -m 755 deploy/pull_backup.sh ~/.local/bin/lawminded-pull-backup
     cp deploy/in.lawminded.backup-pull.plist ~/Library/LaunchAgents/
     launchctl load ~/Library/LaunchAgents/in.lawminded.backup-pull.plist
+
+  The script is copied out of the repo on purpose. A git working copy can be
+  switched to another branch, or a worktree recycled — this session's was, while
+  the project sat idle — and a scheduled job pointing into one fails silently.
 
   10:15 IST, comfortably after the server's 02:00 IST bundle. If the Mac is asleep
   or shut at 10:15, launchd runs it at the next wake, so a day is delayed, not lost.
@@ -17,7 +22,7 @@
   <key>ProgramArguments</key>
   <array>
     <string>/bin/bash</string>
-    <string>/Users/piyush_kundnani/LAW Minded-Claude/lawminded-v3/deploy/pull_backup.sh</string>
+    <string>/Users/piyush_kundnani/.local/bin/lawminded-pull-backup</string>
   </array>
 
   <key>StartCalendarInterval</key>
