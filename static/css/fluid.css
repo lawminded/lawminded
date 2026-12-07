@@ -1,0 +1,288 @@
+/* =====================================================================
+   LAW MINDED — design system (branch: apple-design-website-redesign)
+
+   Loaded after style.css. The public pages are rebuilt on the `lm-` components
+   below; style.css still serves admin (which never loads this file) and the
+   long-tail pages that were not remapped, which pick up the new tokens at the
+   bottom of this file so nothing looks orphaned.
+
+   Built in four parts:
+     1. tokens, type, primitives        (this block)
+     2. chrome: nav, menus, sheet, palette, footer, overlays
+     3. homepage
+     4. inner pages, legacy bridge, accessibility
+
+   § numbers refer to the Apple fluid-interface rules the owner asked for.
+   ===================================================================== */
+
+/* ─── 1.1 TOKENS ──────────────────────────────────────────────────────── */
+:root{
+  color-scheme:light;
+
+  /* One accent. Brand gold; gold-ink is the AA-safe version for text. */
+  --gold:#E3A018; --gold-strong:#CC8C0D; --gold-ink:#8F5F05;
+  --gold-soft:rgba(227,160,24,.14); --on-gold:#1F1606;
+
+  /* One gray family — stone, a hair warm, never mixed with cool grays. */
+  --ink:#131311; --ink-2:#34332F; --ink-3:#5F5E58; --ink-4:#8E8D86;
+  --line:#E3E1DB; --line-2:#ECEBE6;
+  --canvas:#F6F5F1; --surface:#FFFFFF; --surface-2:#FBFAF7; --sunken:#EEEDE8;
+  --tint:rgba(19,19,17,.05); --tint-2:rgba(19,19,17,.09);
+  --danger:#C43D30;
+
+  /* §15 Display and prose in Newsreader: it ships optical sizes, so the same
+     family is tight and high-contrast at 90px and open at 18px without two
+     faces. UI stays on the platform face. */
+  --f-display:'Newsreader',ui-serif,'New York',Charter,Georgia,serif;
+  --f-text:'Newsreader',ui-serif,'New York',Charter,Georgia,serif;
+  --f-ui:-apple-system,BlinkMacSystemFont,'Segoe UI Variable Text','Segoe UI',Roboto,'Helvetica Neue',system-ui,sans-serif;
+
+  --t-hero:clamp(2.75rem,1.4rem + 5.2vw,5.75rem);
+  --t-h1:clamp(2.3rem,1.5rem + 3.1vw,4rem);
+  --t-h2:clamp(1.85rem,1.35rem + 1.8vw,2.75rem);
+  --t-lede:clamp(1.06rem,1rem + .35vw,1.25rem);
+
+  --r-xs:8px; --r-sm:12px; --r-md:16px; --r-lg:22px; --r-xl:30px; --r-pill:999px;
+
+  /* Shadows carry the stone hue instead of neutral black. */
+  --sh-1:0 1px 1px rgba(40,34,20,.04),0 1px 3px rgba(40,34,20,.05);
+  --sh-2:0 2px 4px rgba(40,34,20,.04),0 12px 28px -10px rgba(40,34,20,.14);
+  --sh-3:0 6px 14px rgba(40,34,20,.05),0 32px 64px -20px rgba(40,34,20,.26);
+
+  /* §12 Materials: bigger surfaces use the stronger glass. */
+  --glass:rgba(251,250,247,.74); --glass-strong:rgba(251,250,247,.92);
+  --glass-line:rgba(40,34,20,.09); --glass-hi:rgba(255,255,255,.8);
+  --scrim:rgba(18,17,14,.34);
+
+  --ease-out:cubic-bezier(.32,.72,0,1); --ease-io:cubic-bezier(.65,0,.35,1);
+  --d-1:120ms; --d-2:220ms; --d-3:380ms;
+
+  --z-nav:50; --z-panel:60; --z-cookie:70; --z-scrim:80; --z-sheet:90;
+  --z-palette:100; --z-modal:110; --z-toast:120;
+
+  --wrap:1240px; --gutter:clamp(1rem,4vw,2rem);
+  --nav-h:60px; --nav-top:12px;
+
+  /* Legacy names, so style.css pages inherit the new look. */
+  --dark:var(--ink); --charcoal:var(--ink-2); --mid:var(--ink-3); --muted:var(--ink-4);
+  --border:var(--line); --hairline:var(--line-2); --bg:var(--canvas); --white:var(--surface);
+  --card-bg:var(--surface); --alt:var(--sunken); --band:#131311; --on-band:#F3F2ED;
+  --on-band-muted:rgba(243,242,237,.62); --gold-dark:var(--gold-strong);
+  --gold-light:#FBEFD6; --gold-tint:#FDF7EA; --ink-on-gold:var(--on-gold);
+  --hf:var(--f-display); --bf:var(--f-text); --uf:var(--f-ui);
+  --shadow-sm:var(--sh-1); --shadow:var(--sh-2); --shadow-lg:var(--sh-3);
+  --container:var(--wrap); --pad-x:max(var(--gutter),calc((100% - var(--wrap)) / 2));
+}
+
+[data-theme=dark]{
+  color-scheme:dark;
+  --gold:#F0AE35; --gold-strong:#F5BE56; --gold-ink:#F3B849;
+  --gold-soft:rgba(240,174,53,.15); --on-gold:#1A1204;
+
+  --ink:#F3F2ED; --ink-2:#D9D8D1; --ink-3:#A7A69E; --ink-4:#75746D;
+  --line:#2B2A26; --line-2:#22211E;
+  --canvas:#0C0C0B; --surface:#151513; --surface-2:#1A1A18; --sunken:#111110;
+  --tint:rgba(243,242,237,.06); --tint-2:rgba(243,242,237,.1);
+  --danger:#F07267;
+
+  --sh-1:0 1px 2px rgba(0,0,0,.5);
+  --sh-2:0 2px 6px rgba(0,0,0,.45),0 14px 32px -12px rgba(0,0,0,.7);
+  --sh-3:0 6px 16px rgba(0,0,0,.5),0 36px 72px -24px rgba(0,0,0,.85);
+
+  --glass:rgba(22,22,20,.72); --glass-strong:rgba(20,20,18,.92);
+  --glass-line:rgba(255,255,255,.08); --glass-hi:rgba(255,255,255,.07);
+  --scrim:rgba(0,0,0,.56);
+
+  --band:#050505; --gold-light:#2A2112; --gold-tint:#1B160D;
+}
+
+/* ─── 1.2 BASE ────────────────────────────────────────────────────────── */
+body{
+  font-family:var(--f-ui);font-size:1rem;line-height:1.6;letter-spacing:-.003em;
+  color:var(--ink-3);background:var(--canvas);
+  font-synthesis-weight:none;-webkit-font-smoothing:antialiased;
+}
+/* A fine grain under everything: flat digital fills read as sterile, and it
+   sits behind content (z -1) so it never touches text contrast. */
+body::before{
+  content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.045;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .7 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+[data-theme=dark] body::before{filter:invert(1);opacity:.05;}
+::selection{background:var(--gold);color:var(--on-gold);}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:8px;}
+a{color:inherit;}
+img{max-width:100%;height:auto;}
+.lm-svg{display:block;flex:none;}
+
+/* ─── 1.3 TYPE ────────────────────────────────────────────────────────── */
+/* §15 Tracking is set per size, never once for all. Serif display needs less
+   negative tracking than a sans would at the same size. */
+.lm-display,.lm-h1,.lm-h2{
+  font-family:var(--f-display);font-optical-sizing:auto;font-weight:480;
+  color:var(--ink);text-wrap:balance;margin:0;
+}
+.lm-display{font-size:var(--t-hero);line-height:.98;letter-spacing:-.028em;}
+.lm-h1{font-size:var(--t-h1);line-height:1.03;letter-spacing:-.024em;}
+.lm-h2{font-size:var(--t-h2);line-height:1.08;letter-spacing:-.02em;}
+.lm-display em,.lm-h1 em,.lm-h2 em{font-style:italic;font-weight:440;color:var(--gold-ink);}
+.lm-h3{font:600 1.125rem/1.3 var(--f-ui);letter-spacing:-.014em;color:var(--ink);margin:0;}
+.lm-lede{font-size:var(--t-lede);line-height:1.5;letter-spacing:-.011em;color:var(--ink-3);max-width:58ch;text-wrap:pretty;margin:0;}
+.lm-body{font-size:.9375rem;line-height:1.55;color:var(--ink-3);margin:0;text-wrap:pretty;}
+.lm-meta{font-size:.78rem;line-height:1.3;color:var(--ink-4);font-variant-numeric:tabular-nums;letter-spacing:0;}
+
+/* Sentence-case eyebrow with a gold point, instead of all-caps tracking. */
+.lm-eyebrow{
+  display:inline-flex;align-items:center;gap:.55rem;margin:0;
+  font:560 .8125rem/1.2 var(--f-ui);letter-spacing:.004em;color:var(--ink-3);
+}
+.lm-eyebrow::before{
+  content:'';width:6px;height:6px;border-radius:50%;flex:none;
+  background:var(--gold);box-shadow:0 0 0 3px var(--gold-soft);
+}
+
+/* ─── 1.4 LAYOUT ──────────────────────────────────────────────────────── */
+.lm-wrap{width:min(100% - 2 * var(--gutter),var(--wrap));margin-inline:auto;}
+/* style.css sets `section{padding:5.5rem var(--pad-x)}`; every lm section
+   states its own padding in both axes so that rule never leaks in. */
+.lm-section{padding:clamp(3.5rem,7vw,6.5rem) 0;}
+.lm-section--tight{padding:clamp(2rem,4vw,3.25rem) 0;}
+.lm-section--flush-top{padding-top:0;}
+.lm-head{
+  display:flex;align-items:flex-end;justify-content:space-between;
+  gap:1.25rem 3rem;flex-wrap:wrap;margin-bottom:clamp(1.75rem,3vw,2.75rem);
+}
+.lm-head__text{max-width:44rem;display:grid;gap:.75rem;}
+
+/* ─── 1.5 BUTTONS & LINKS ─────────────────────────────────────────────── */
+.lm-btn{
+  --h:2.75rem;
+  display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
+  height:var(--h);padding:0 1.15rem;border-radius:var(--r-pill);
+  border:1px solid transparent;cursor:pointer;text-decoration:none;white-space:nowrap;
+  font:590 .9375rem/1 var(--f-ui);letter-spacing:-.01em;
+  transition:background var(--d-1) var(--ease-out),border-color var(--d-1) var(--ease-out),
+             color var(--d-1) var(--ease-out),box-shadow var(--d-2) var(--ease-out),
+             transform var(--d-2) var(--ease-out);
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;
+}
+.lm-btn--sm{--h:2.25rem;padding:0 .9rem;font-size:.875rem;}
+.lm-btn--lg{--h:3.25rem;padding:0 1.5rem;font-size:1rem;}
+.lm-btn--primary{
+  background:var(--gold);color:var(--on-gold);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 1px 2px rgba(120,80,0,.2);
+}
+.lm-btn--primary:hover{background:var(--gold-strong);}
+.lm-btn--ink{background:var(--ink);color:var(--canvas);}
+.lm-btn--ink:hover{background:var(--ink-2);}
+.lm-btn--soft{background:var(--tint);color:var(--ink);}
+.lm-btn--soft:hover{background:var(--tint-2);}
+.lm-btn--line{background:var(--surface);color:var(--ink);border-color:var(--line);box-shadow:var(--sh-1);}
+.lm-btn--line:hover{border-color:var(--ink-4);}
+
+.lm-iconbtn{
+  width:2.5rem;height:2.5rem;display:inline-grid;place-items:center;flex:none;
+  border:0;border-radius:var(--r-pill);background:var(--tint);color:var(--ink-2);cursor:pointer;
+  transition:background var(--d-1) var(--ease-out),color var(--d-1) var(--ease-out),transform var(--d-2) var(--ease-out);
+  -webkit-tap-highlight-color:transparent;
+}
+.lm-iconbtn:hover{background:var(--tint-2);color:var(--ink);}
+
+.lm-link{
+  display:inline-flex;align-items:center;gap:.35rem;text-decoration:none;
+  font:570 .9375rem/1.2 var(--f-ui);letter-spacing:-.01em;color:var(--ink);
+}
+.lm-link--gold{color:var(--gold-ink);}
+/* §8 The arrow leans the way the click is about to take you. */
+.lm-link .lm-svg,.lm-arrow{transition:transform var(--d-2) var(--ease-out);}
+.lm-link:hover .lm-svg,a:hover .lm-arrow,button:hover .lm-arrow{transform:translateX(3px);}
+
+/* §1 Pressed state lands on pointer-down (set by fluid.js). */
+.is-pressed{transform:scale(.97)!important;transition-duration:80ms!important;}
+.lm-card.is-pressed,.lm-guide.is-pressed,.lm-topic.is-pressed,.lm-doc.is-pressed,.lm-row.is-pressed{transform:scale(.985)!important;}
+
+/* ─── 1.6 CHIPS, BADGES, KBD ──────────────────────────────────────────── */
+.lm-chip{
+  display:inline-flex;align-items:center;gap:.4rem;height:2.125rem;padding:0 .85rem;
+  border-radius:var(--r-pill);border:1px solid var(--line);background:var(--surface);
+  color:var(--ink-2);text-decoration:none;cursor:pointer;white-space:nowrap;
+  font:500 .84rem/1 var(--f-ui);letter-spacing:-.006em;
+  transition:border-color var(--d-1) var(--ease-out),color var(--d-1) var(--ease-out),background var(--d-1) var(--ease-out),transform var(--d-2) var(--ease-out);
+}
+.lm-chip:hover{border-color:var(--ink-4);color:var(--ink);}
+.lm-chip.is-active{background:var(--ink);border-color:var(--ink);color:var(--canvas);}
+.lm-badge{
+  display:inline-flex;align-items:center;gap:.3rem;padding:.25rem .5rem;border-radius:6px;
+  font:600 .6875rem/1.1 var(--f-ui);letter-spacing:.015em;background:var(--tint);color:var(--ink-2);
+}
+.lm-badge--gold{background:var(--gold-soft);color:var(--gold-ink);}
+.lm-kbd{
+  display:inline-flex;align-items:center;justify-content:center;min-width:1.5rem;height:1.5rem;
+  padding:0 .38rem;border-radius:6px;border:1px solid var(--line);border-bottom-width:2px;
+  background:var(--surface-2);color:var(--ink-3);font:550 .7rem/1 var(--f-ui);
+}
+
+/* ─── 1.7 FIELDS ──────────────────────────────────────────────────────── */
+/* The placeholder becomes the label: it sits in the field until you focus or
+   type, then lifts and shrinks — so the hint never disappears on you. The
+   label must follow the input in the markup for the sibling selector. */
+.lm-field{position:relative;display:block;}
+.lm-field__input{
+  width:100%;height:3.5rem;padding:1.4rem 1rem .5rem;border-radius:var(--r-sm);
+  border:1px solid var(--line);background:var(--surface-2);color:var(--ink);
+  font:400 1rem/1.25 var(--f-ui);letter-spacing:-.008em;appearance:none;
+  transition:border-color var(--d-2) var(--ease-out),box-shadow var(--d-2) var(--ease-out),background var(--d-2) var(--ease-out);
+}
+textarea.lm-field__input{height:auto;min-height:9.5rem;padding-top:1.75rem;resize:vertical;line-height:1.5;}
+.lm-field__input::placeholder{color:transparent;transition:color var(--d-2);}
+.lm-field__input:focus::placeholder{color:var(--ink-4);}
+.lm-field__label{
+  position:absolute;left:1rem;top:1.1rem;pointer-events:none;transform-origin:0 0;
+  font:400 1rem/1.25 var(--f-ui);color:var(--ink-4);white-space:nowrap;
+  transition:transform var(--d-2) var(--ease-out),color var(--d-2) var(--ease-out);
+}
+.lm-field__input:focus + .lm-field__label,
+.lm-field__input:not(:placeholder-shown) + .lm-field__label{transform:translateY(-.66rem) scale(.76);color:var(--ink-3);}
+.lm-field__input:focus{outline:none;border-color:var(--gold);background:var(--surface);box-shadow:0 0 0 4px var(--gold-soft);}
+.lm-field__input.error{border-color:var(--danger);box-shadow:0 0 0 4px color-mix(in srgb,var(--danger) 16%,transparent);}
+.lm-field__err{display:none;margin:.4rem 0 0;font:500 .8125rem/1.3 var(--f-ui);color:var(--danger);}
+.lm-field__err.show{display:block;}
+
+.lm-search{position:relative;display:flex;align-items:center;}
+.lm-search__icon{position:absolute;left:1rem;color:var(--ink-4);pointer-events:none;}
+.lm-search__input{
+  width:100%;height:3rem;padding:0 1rem 0 2.8rem;border-radius:var(--r-pill);
+  border:1px solid var(--line);background:var(--surface);color:var(--ink);
+  font:400 .9688rem/1 var(--f-ui);letter-spacing:-.008em;box-shadow:var(--sh-1);appearance:none;
+  transition:border-color var(--d-2) var(--ease-out),box-shadow var(--d-2) var(--ease-out);
+}
+.lm-search__input::placeholder{color:var(--ink-4);}
+.lm-search__input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 4px var(--gold-soft),var(--sh-2);}
+.lm-search__input::-webkit-search-cancel-button{-webkit-appearance:none;}
+
+/* ─── 1.8 SURFACES ────────────────────────────────────────────────────── */
+.lm-card{background:var(--surface);border:1px solid var(--line-2);border-radius:var(--r-lg);box-shadow:var(--sh-1);}
+[data-theme=dark] .lm-card{border-color:var(--line);box-shadow:inset 0 1px 0 var(--glass-hi);}
+.lm-ico{
+  display:inline-grid;place-items:center;flex:none;width:2.5rem;height:2.5rem;border-radius:12px;
+  background:var(--gold-soft);color:var(--gold-ink);
+}
+.lm-ico--plain{background:var(--tint);color:var(--ink-2);}
+
+/* Scroll-linked rise: tied to scroll position, so it reverses when you scroll
+   back and never fires on its own (§3, §14). CSS only. */
+@keyframes lm-rise{from{opacity:0;transform:translateY(22px);}to{opacity:1;transform:none;}}
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    .lm-rise{animation:lm-rise linear both;animation-timeline:view();animation-range:entry 0% entry 45%;}
+  }
+}
+
+.lm-toast{
+  position:fixed;left:50%;bottom:calc(1.25rem + env(safe-area-inset-bottom));z-index:var(--z-toast);
+  display:inline-flex;align-items:center;gap:.5rem;padding:.7rem 1rem;border-radius:var(--r-pill);
+  background:var(--ink);color:var(--canvas);font:550 .875rem/1 var(--f-ui);box-shadow:var(--sh-3);
+  transform:translate(-50%,140%);opacity:0;pointer-events:none;
+  transition:transform var(--d-3) var(--ease-out),opacity var(--d-2) var(--ease-out);
+}
+.lm-toast.is-on{transform:translate(-50%,0);opacity:1;}

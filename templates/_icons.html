@@ -17,7 +17,23 @@
 
 {% macro icon(name, size=20, cls='') -%}
 {%- set s = size -%}
-{%- if name == 'share' -%}
+{#  Chrome icons (nav controls, modal close) are stroked SVG rather than emoji.
+    Emoji carry their own colour and their own idea of a baseline, so in a
+    translucent nav they sit slightly off-centre and refuse to take the
+    hover/active colour the rest of the control uses. Content emoji — the card
+    glyphs, the section marks — are untouched and still come from the map. #}
+{%- if name in ['search','sun','moon','menu','close','eye','download'] -%}
+<svg class="ic ic-ui {{ cls }}" width="{{ s }}" height="{{ s }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+{%- if name == 'search' -%}<circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.2-4.2"/>
+{%- elif name == 'sun' -%}<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M2.5 12h2M19.5 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/>
+{%- elif name == 'moon' -%}<path d="M20.5 14.3A8.6 8.6 0 0 1 9.7 3.5a8.6 8.6 0 1 0 10.8 10.8Z"/>
+{%- elif name == 'menu' -%}<path d="M3.5 7h17M3.5 12h17M3.5 17h17"/>
+{%- elif name == 'eye' -%}<path d="M2 12s3.6-6.2 10-6.2S22 12 22 12s-3.6 6.2-10 6.2S2 12 2 12Z"/><circle cx="12" cy="12" r="2.9"/>
+{%- elif name == 'download' -%}<path d="M12 3.5v11m0 0 4.2-4.2M12 14.5l-4.2-4.2M4 17.5v1.2a1.8 1.8 0 0 0 1.8 1.8h12.4a1.8 1.8 0 0 0 1.8-1.8v-1.2"/>
+{%- else -%}<path d="M6 6l12 12M18 6 6 18"/>
+{%- endif -%}
+</svg>
+{%- elif name == 'share' -%}
 <svg class="ic ic-share {{ cls }}" width="{{ s }}" height="{{ s }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
 {%- elif name == 'gavel' -%}
 <svg class="ic ic-gavel {{ cls }}" width="{{ s }}" height="{{ s }}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M1 21h12v2H1zM5.24 8.07l2.83-2.83 14.14 14.14-2.83 2.83zM12.31 1l5.66 5.66-2.83 2.83-5.66-5.66zM3.83 9.48l5.66 5.66-2.83 2.83-5.66-5.66z"/></svg>

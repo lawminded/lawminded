@@ -962,6 +962,40 @@ app.jinja_env.globals['article_image'] = _article_image_url
 app.jinja_env.globals['seo_descriptions'] = SEO_DESCRIPTIONS
 
 
+# Practice areas grouped by who arrives with the problem. The Topics menu and
+# the footer both read this, so the eleven categories stop being one flat row
+# of equals and start answering "which of these is mine?".
+TOPIC_GROUPS = [
+    ('For businesses', ['corp', 'tax', 'sebi', 'fema', 'competition']),
+    ('For individuals', ['labour', 'consumer', 'property', 'contracts']),
+    ('Understand the law', ['acts', 'updates']),
+]
+
+
+def nav_topics():
+    """TOPIC_GROUPS with each topic's name, slug and live guide count.
+
+    A Jinja global rather than a context-processor value so only pages that draw
+    the public nav pay for the query; admin pages never call it. A category
+    added to CATEGORY_MAP later still appears, in the last group, instead of
+    silently dropping out of the menu."""
+    db = get_db()
+    counts = {r[0]: r[1] for r in db.execute(
+        'SELECT category, COUNT(*) FROM articles WHERE published=1 GROUP BY category')}
+    db.close()
+    grouped = [key for _, keys in TOPIC_GROUPS for key in keys]
+    groups = [(label, list(keys)) for label, keys in TOPIC_GROUPS]
+    groups[-1][1].extend(k for k in C.TOPICS if k not in grouped)
+    return [{'label': label,
+             'items': [{'key': k, 'slug': C.TOPICS[k]['slug'], 'name': CATEGORY_MAP[k],
+                        'desc': C.TOPICS[k]['desc'], 'count': counts.get(k, 0)}
+                       for k in keys if k in C.TOPICS]}
+            for label, keys in groups]
+
+
+app.jinja_env.globals['nav_topics'] = nav_topics
+
+
 @app.context_processor
 def inject_globals():
     return {
@@ -1250,7 +1284,22 @@ def index():
         'topics': len(C.TOPICS),
         'judgments': len(C.JUDGMENTS),
     }
-    return render_template('index.html', featured=articles[:6], stats=stats,
+    # One pass over the rows already loaded, newest first, so each topic's
+    # "top" guides are its most recent ones.
+    by_cat = {}
+    for a in articles:
+        by_cat.setdefault(a['category'], []).append(a)
+    topic_cards = sorted(
+        ({'key': k, 'slug': t['slug'], 'name': CATEGORY_MAP[k], 'desc': t['desc'],
+          'count': len(by_cat.get(k, [])), 'top': by_cat.get(k, [])[:3]}
+         for k, t in C.TOPICS.items()),
+        key=lambda c: -c['count'])
+    return render_template('index.html', featured=articles[:6], latest=articles[:12],
+                           stats=stats, topic_cards=topic_cards,
+                           judgments=C.JUDGMENTS,
+                           compare_preview=C.COMPARISON_TABLES[0],
+                           comparisons_count=len(C.COMPARISON_TABLES),
+                           act_chapters=len(act.published_chapters()),
                            hero_image='/static/img/pages/home.webp')
 
 
@@ -1619,6 +1668,48 @@ def search():
                     results.append({'type': DOC_TYPES.get(d['doc_type'], 'Document'), 'title': d['title'],
                                     'snippet': d['description'], 'url_kind': 'resolutions', 'url_arg': d['doc_type']})
     return render_template('search.html', query=query, results=results)
+
+
+@app.route('/search-index.json')
+def search_index():
+    """Everything the ⌘K palette can jump to, as one small payload.
+
+    The palette filters this in the browser so results appear as you type, with
+    no round trip per keystroke. /search stays the full-text fallback: pressing
+    Enter with nothing selected goes there. Keys are single letters because the
+    list is fetched whole — t=title, u=url, k=kind, m=meta."""
+    db = get_db()
+    formats = db.execute('SELECT slug, title, category FROM formats ORDER BY sort_order, id').fetchall()
+    db.close()
+    counts = {}
+    items = []
+    for a in get_all_articles():
+        counts[a['category']] = counts.get(a['category'], 0) + 1
+        items.append({'t': a['title'], 'u': url_for('article', slug=a['slug']),
+                      'k': 'Guide', 'm': a['act'] or CATEGORY_MAP.get(a['category'], '')})
+    items += [{'t': CATEGORY_MAP[k], 'u': url_for('topic', slug=t['slug']), 'k': 'Topic',
+               'm': f"{counts.get(k, 0)} guides"} for k, t in C.TOPICS.items()]
+    items += [{'t': c['title'], 'u': url_for('compare_one', slug=c['slug']), 'k': 'Comparison',
+               'm': 'Side by side'} for c in C.COMPARISON_TABLES]
+    items += [{'t': j['title'], 'u': url_for('judgment', slug=j['slug']), 'k': 'Judgment',
+               'm': f"{j['year']} · {j['area']}"} for j in C.JUDGMENTS]
+    items += [{'t': f['title'], 'u': url_for('format_page', slug=f['slug']), 'k': 'Template',
+               'm': f['category']} for f in formats]
+    items += [{'t': title, 'u': url_for(endpoint), 'k': 'Page', 'm': meta} for title, endpoint, meta in (
+        ('All guides', 'blogs', 'Knowledge hub'),
+        ('Free document templates', 'templates_page', 'Word formats'),
+        ('Compare laws', 'compare', 'Tools'),
+        ('Landmark judgments', 'judgments', 'Supreme Court'),
+        ('Companies Act, 2013', 'act_index', 'Bare Act with summaries'),
+        ('Resources', 'resources', 'Official links'),
+        ('About Law Minded', 'about', 'Company'),
+        ('FAQ', 'faq', 'Help'),
+        ('Contact', 'contact_page', 'Help'),
+    )]
+    resp = jsonify(items)
+    resp.headers['Cache-Control'] = 'public, max-age=300'
+    resp.headers['X-Robots-Tag'] = 'noindex'
+    return resp
 
 
 # ─── Form / API Endpoints ─────────────────────────────────────────────────────
