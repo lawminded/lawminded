@@ -1436,6 +1436,318 @@ SUMMARIES = {
             "The section makes the role a statutory one rather than an administrative title, which is why the "
             "secretary is one of the key managerial personnel who signs the accounts."),
 
+    # ── Chapter XIV — Inspection, Inquiry and Investigation ──────────────────
+    '206': ("The Registrar's first tool when something in a company's filings looks wrong. It can send a "
+            "written notice asking for information, an explanation or documents within a set time, and former "
+            "officers can be asked about the years they were there.\n\n"
+            "If nothing comes back, or the answer is inadequate, the Registrar can call for the books themselves "
+            "after recording reasons. Where it hears that the business is run for a fraudulent or unlawful "
+            "purpose, or that investors' grievances are being ignored, it can hold an inquiry after hearing the "
+            "company. The Central Government can also send in its own inspector.\n\n"
+            "Not replying is punishable with a fine of up to one lakh rupees, plus up to five hundred rupees a "
+            "day while it continues."),
+    '207': ("How an inspection under section 206 is carried out.\n\n"
+            "Directors, officers and employees must hand over the documents and give whatever statements and "
+            "help the Registrar or inspector asks for. The Registrar or inspector can copy the books, mark them "
+            "as inspected, and has a civil court's powers to call for documents, summon people and examine them "
+            "on oath.\n\n"
+            "A director or officer who disobeys faces up to a year in prison and a fine of twenty-five thousand "
+            "to one lakh rupees. A conviction also ends their office and disqualifies them from holding office "
+            "in any company."),
+    '208': ("After an inspection or inquiry, the Registrar or inspector sends a written report to the Central "
+            "Government, with any documents.\n\n"
+            "The report can recommend a full investigation into the company's affairs, with reasons. That "
+            "recommendation is one of the routes into an investigation under section 210 or section 212."),
+    '209': ("Search and seizure. If the Registrar or inspector has reasonable grounds to believe that a "
+            "company's books, or papers relating to its directors, key managerial personnel or auditor, are "
+            "likely to be destroyed, altered or hidden, they can enter and seize them, but only with an order "
+            "from the Special Court.\n\n"
+            "The company may take copies first. The papers must be returned within 180 days, though they can be "
+            "called back for another 180. The search rules of the Code of Criminal Procedure apply."),
+    '210': ("When the Central Government can order a full investigation into a company's affairs: on a report "
+            "from the Registrar or inspector under section 208, when the company itself passes a special "
+            "resolution asking for one, or in the public interest.\n\n"
+            "If a court or the Tribunal orders that a company's affairs ought to be investigated, the Government "
+            "has no choice and must order it. It appoints one or more inspectors to carry it out and report "
+            "back."),
+    '211': ("Sets up the Serious Fraud Investigation Office, the SFIO, as a statutory body to investigate company "
+            "fraud. The office that already existed under a 2003 government resolution was treated as the SFIO "
+            "until the new one was notified.\n\n"
+            "It is headed by a Director of at least Joint Secretary rank with corporate affairs experience, and "
+            "staffed by experts in banking, corporate affairs, taxation, forensic audit, capital markets, "
+            "information technology and law."),
+    '212': ("The Central Government can hand a company's investigation to the SFIO on a Registrar's report, a company's special "
+            "resolution, the public interest, or a request from any government department. Once it does, no "
+            "other agency may investigate the same offences under this Act, and any agency already doing so must "
+            "hand its records over.\n\n"
+            "Fraud under section 447 is cognizable and bail is restricted: the prosecutor must be heard, and the "
+            "court must believe the accused is not guilty and unlikely to offend while on bail. An authorised "
+            "SFIO officer of Assistant Director rank or above can arrest on recorded reasons, and must bring the "
+            "person before a court within 24 hours.\n\n"
+            "The final report can lead to prosecution, and the Government can ask the Tribunal to make anyone "
+            "who profited from the fraud give it back, with no cap on their personal liability."),
+    '213': ("Members can ask the Tribunal to order an investigation. In a company with share capital that takes "
+            "at least 100 members or members with a tenth of the voting power; in one without share capital, a "
+            "fifth of the members. They must show good reason.\n\n"
+            "Anyone else can apply too, if there are signs the business is run to defraud creditors or members, "
+            "that the people running it are guilty of fraud or misconduct, or that members are being kept in the "
+            "dark. If the Tribunal agrees, the Central Government appoints the inspectors.\n\n"
+            "If the investigation proves fraud, every officer in default and the people behind it are "
+            "punishable under section 447."),
+    '214': ("Before appointing an inspector on a company's own resolution under section 210, or on a Tribunal "
+            "order under section 213, the Central Government can ask the applicant to deposit security of up to "
+            "twenty-five thousand rupees towards the cost.\n\n"
+            "The deposit is refunded if the investigation ends in a prosecution."),
+    '215': ("Only an individual can be appointed as an inspector. A firm, company or other association cannot."),
+    '216': ("An investigation into who really owns or controls a company. The Central Government can appoint "
+            "inspectors to find the people who are financially interested in its success or failure, who "
+            "control or materially influence its policy, or who are its beneficial or significant beneficial "
+            "owners.\n\n"
+            "It must do so when the Tribunal directs it. The scope can be narrowed to particular shares, "
+            "debentures or periods, and the inspector can look into informal understandings that are not legally "
+            "binding but are followed in practice."),
+    '217': ("The inspector's working powers, which apply to every investigation in this chapter.\n\n"
+            "Present and former officers, employees and agents must preserve and produce the books and help the "
+            "inspector. The inspector can call for papers from other companies, examine people on oath, and has "
+            "a civil court's powers to summon and to inspect documents. Papers can be kept for 180 days, "
+            "extendable by another 180. Notes of an examination are signed by the person examined and can be "
+            "used as evidence against them.\n\n"
+            "Refusing to produce documents, answer questions or sign the notes carries up to six months in "
+            "prison and a fine of twenty-five thousand to one lakh rupees, plus up to two thousand rupees a day. "
+            "The section also covers gathering evidence abroad through letters of request to foreign courts."),
+    '218': ("Protects employees while a company is under investigation, or while oppression and mismanagement "
+            "proceedings under Chapter XVI are pending.\n\n"
+            "During that time the company cannot dismiss, suspend, demote or otherwise punish an employee, or "
+            "change their terms for the worse, without first applying to the Tribunal. If the company hears "
+            "nothing from the Tribunal within thirty days of applying, it can go ahead. If the Tribunal objects, "
+            "the company can appeal to the Appellate Tribunal within thirty days, and that decision is final."),
+    '219': ("Lets an inspector widen the investigation to related bodies: the company's holding company and "
+            "subsidiaries, other companies run by the same managing director or manager, companies whose board "
+            "follows the company's instructions, and the managing director, manager or employees personally.\n\n"
+            "The inspector needs the Central Government's prior approval, and reports on them only as far as it "
+            "matters to the main investigation."),
+    '220': ("During an investigation, if the inspector believes books and papers are likely to be destroyed, "
+            "altered or hidden, they can enter the premises and seize them, after letting the company take "
+            "copies.\n\n"
+            "The papers can be kept until the investigation ends and are then returned. Unlike the Registrar's "
+            "search under section 209, this section does not call for a court order. The search and seizure "
+            "rules of the Code of Criminal Procedure apply."),
+    '221': ("Lets the Tribunal freeze a company's assets. It can act on a reference from the Central Government, "
+            "during an inquiry or investigation, or on a complaint from members who qualify under section 244, a "
+            "creditor owed at least one lakh rupees, or anyone with reasonable grounds.\n\n"
+            "If it believes funds, assets or property are about to be moved in a way that harms the company, its "
+            "shareholders, its creditors or the public, it can stop the transfer for up to three years, or allow "
+            "it only on conditions.\n\n"
+            "Breaking the order means a fine of one lakh to twenty-five lakh rupees for the company, and up to "
+            "three years in prison or a fine of fifty thousand to five lakh rupees, or both, for officers in "
+            "default."),
+    '222': ("The Tribunal can put restrictions on a company's securities, for up to three years, where the facts "
+            "about them cannot otherwise be found out. It can act during an ownership investigation under "
+            "section 216 or on anyone's complaint.\n\n"
+            "Issuing, transferring or acting on securities against such an order carries a fine of one lakh to "
+            "twenty-five lakh rupees for the company, and up to six months in prison or a fine of twenty-five "
+            "thousand to five lakh rupees, or both, for officers in default."),
+    '223': ("The inspector can file interim reports, must file them when the Government asks, and files a final "
+            "report at the end.\n\n"
+            "Members, creditors and anyone else whose interests are affected can apply to the Central Government "
+            "for a copy. An authenticated report is admissible as evidence in any legal proceeding. SFIO reports "
+            "are dealt with separately, under section 212."),
+    '224': ("What the Central Government can do with an inspector's report.\n\n"
+            "It can prosecute anyone the report shows to be criminally liable, and the company's officers and "
+            "employees must help. Where the report shows the kind of misconduct described in section 213, it can "
+            "petition the Tribunal to wind the company up as just and equitable, apply for relief under section "
+            "241, or both. It can also sue in the company's name, at the company's cost, to recover damages for "
+            "fraud or misconduct, or property that was misapplied.\n\n"
+            "Where the report finds that someone gained from a fraud, the Government can ask the Tribunal to "
+            "order the gain handed back, with unlimited personal liability."),
+    '225': ("Who pays for an investigation. The Central Government pays first, then recovers the cost.\n\n"
+            "A person convicted, or ordered to pay damages or return property, can be ordered to repay the "
+            "expenses. A company that recovers money through the proceedings repays out of that recovery, which "
+            "becomes a first charge on it. If there is no prosecution, the Government can recover the cost from "
+            "the company or managers named in the report, and from the members who applied under section 213."),
+    '226': ("An investigation is not stopped by an oppression application under section 241, a resolution for "
+            "voluntary winding up, or a pending winding up petition.\n\n"
+            "If the Tribunal does order winding up, the inspector tells it about the investigation and the "
+            "Tribunal decides what follows. The winding up order does not excuse directors or employees from "
+            "taking part, or from any liability the inspector finds."),
+    '227': ("Two exceptions to the duty to disclose. A lawyer does not have to reveal privileged communications "
+            "with a client, only the client's name and address. A bank does not have to reveal information "
+            "about its other customers, only about the company or person being investigated."),
+    '228': ("Everything in this chapter, from inspection and inquiry to investigation, applies to foreign "
+            "companies as it does to Indian ones."),
+    '229': ("During an inspection, inquiry or investigation, destroying, falsifying, hiding or removing the "
+            "company's documents, making false entries, or giving an explanation the person knows to be false, "
+            "is treated as fraud and punished under section 447.\n\n"
+            "It applies both to people required to give statements and to officers and employees of a company "
+            "under investigation."),
+
+    # ── Chapter XV — Compromises, Arrangements and Amalgamations ─────────────
+    '230': ("How a company restructures through the Tribunal: a compromise or arrangement with its creditors or "
+            "members, or any class of them.\n\n"
+            "The company, a creditor, a member or a liquidator applies, disclosing the company's finances, any "
+            "pending investigation and any capital reduction. The Tribunal orders meetings. Notice goes to every "
+            "creditor and member, and to regulators including the Registrar, the RBI, SEBI and the income-tax "
+            "authorities, who have thirty days to object. Only holders of at least ten per cent of the shares or "
+            "five per cent of the debt can object.\n\n"
+            "If a majority holding three-fourths in value of those voting agree, and the Tribunal sanctions the "
+            "scheme, it binds the whole class. The Tribunal can skip a creditors' meeting where ninety per cent "
+            "in value consent by affidavit."),
+    '231': ("Once a scheme under section 230 is sanctioned, the Tribunal supervises it and can give directions or "
+            "modify it so that it is properly carried out.\n\n"
+            "If the scheme cannot work even with changes, and the company cannot pay its debts under it, the "
+            "Tribunal can order the company to be wound up, as if under section 273."),
+    '232': ("Mergers, amalgamations and demergers through the Tribunal, using the section 230 process of "
+            "meetings and votes.\n\n"
+            "The merging companies must circulate the draft scheme, confirmation that it was filed with the "
+            "Registrar, a directors' report on its effect on each class of shareholders including the share "
+            "exchange ratio, any valuation report, and a supplementary accounting statement if the last accounts "
+            "are more than six months old. The auditor must certify that the accounting treatment follows the "
+            "accounting standards.\n\n"
+            "The Tribunal's order transfers the property, liabilities, legal proceedings and employees, and "
+            "dissolves the transferor without winding up. Where a listed company merges into an unlisted one, "
+            "shareholders get an exit at a fair price. The scheme takes effect from its appointed date, and "
+            "until it is complete the company files a yearly compliance statement with the Registrar."),
+    '233': ("The fast-track merger, approved by the Central Government without going to the Tribunal. It is "
+            "open to two or more small companies, a holding company and its wholly owned subsidiary, and other "
+            "classes the rules add.\n\n"
+            "The companies invite objections from the Registrar and the Official Liquidator, members holding "
+            "ninety per cent of the shares approve the scheme, each company files a declaration of solvency, and "
+            "creditors holding nine-tenths in value approve. The transferee then files the scheme with the "
+            "Central Government, the Registrar and the Official Liquidator.\n\n"
+            "If no one objects, the Government registers it and the transferor is dissolved without winding up. "
+            "If the Government thinks the scheme is against the public interest or creditors' interests, it can "
+            "send it to the Tribunal for the full section 232 process."),
+    '234': ("Cross-border mergers. With the RBI's prior approval, a foreign company can merge into an Indian "
+            "company, or an Indian company into a foreign one, where the foreign company is from a country the "
+            "Central Government has notified.\n\n"
+            "The rest of this chapter applies to these mergers, and the scheme can pay the shareholders of the "
+            "merging company in cash, depository receipts or both."),
+    '235': ("Buying out shareholders who turn down a takeover offer. If holders of nine-tenths in value of the "
+            "shares involved accept the offer within four months, the buyer can, within the next two months, "
+            "give notice that it will acquire the shares of those who did not accept.\n\n"
+            "The dissenting shareholders have one month to ask the Tribunal to stop it. If the Tribunal does "
+            "not, their shares are transferred on the same terms as everyone else's. The money is held in a "
+            "separate bank account in trust for them and paid out within sixty days."),
+    '236': ("Once a person or group holds ninety per cent or more of a company's issued equity shares, through an "
+            "amalgamation, a share exchange, a conversion or any other way, they must tell the company they "
+            "intend to buy the remaining shares.\n\n"
+            "The price is set by a registered valuer, and the minority can also offer their shares to the "
+            "majority at that price. The majority deposits the money in a separate account run by the company "
+            "for at least a year, and payment starts within sixty days.\n\n"
+            "If a higher price for those shares was negotiated around the time of the buy-out and not "
+            "disclosed, the majority must share the extra money pro rata with the minority shareholders who "
+            "were bought out."),
+    '237': ("The Central Government can order two or more companies to amalgamate when it is satisfied that "
+            "this is essential in the public interest, by an order in the Official Gazette.\n\n"
+            "Members and creditors must end up with, as nearly as possible, the same rights in the merged "
+            "company. If they lose out, they are compensated at an amount set by a prescribed authority, with an "
+            "appeal to the Tribunal within thirty days. The companies get the draft order and at least two "
+            "months to object, and the final order is laid before Parliament."),
+    '238': ("When a takeover offer is made under section 235, the circular recommending it to shareholders must "
+            "carry the prescribed information and say how the buyer will have the cash to pay. It must be "
+            "registered with the Registrar before it goes out.\n\n"
+            "The Registrar can refuse a circular that leaves information out or could mislead, with an appeal "
+            "to the Tribunal. A director who issues an unregistered circular faces a penalty of one lakh "
+            "rupees."),
+    '239': ("After a merger or share acquisition under this chapter, the transferor company's books and papers "
+            "cannot be disposed of without the Central Government's permission. Before giving it, the Government "
+            "can have them examined for evidence of offences in the company's formation, management or "
+            "merger."),
+    '240': ("A merger does not wipe out criminal liability. Officers in default of the transferor company remain "
+            "liable for offences under this Act committed before the merger, amalgamation or acquisition."),
+
+    # ── Chapter XVI — Prevention of Oppression and Mismanagement ─────────────
+    '241': ("Oppression and mismanagement petitions start here. A member can apply to the Tribunal if the "
+            "company's affairs are being run in a way that is oppressive or prejudicial to them or other "
+            "members, to the company itself, or to the public interest. A member can also apply where a material "
+            "change in management or control, such as a new board or a change in shareholding, is likely to "
+            "lead to that.\n\n"
+            "The member must qualify under section 244. The Central Government can apply itself where the public "
+            "interest is at stake. It can also ask the Tribunal to decide whether a person guilty of fraud, "
+            "misfeasance, persistent negligence or breach of trust in running a company is fit and proper to "
+            "hold office as a director."),
+    '242': ("What the Tribunal can do on an oppression or mismanagement petition. It must find that the affairs "
+            "are being run oppressively or prejudicially, and that winding up would be justified as just and "
+            "equitable but would unfairly hurt the members. It can then make any order it thinks fit to end the "
+            "problem.\n\n"
+            "The list includes regulating how the company is run, ordering members or the company to buy out "
+            "other members' shares, restricting share transfers, ending or changing agreements with directors, "
+            "setting aside recent transfers of property, removing directors, recovering undue gains, and "
+            "appointing directors who report to the Tribunal. It can also pass interim orders.\n\n"
+            "If its order changes the memorandum or articles, the company cannot alter them against the order "
+            "without the Tribunal's leave."),
+    '243': ("When the Tribunal ends or changes a director's agreement under section 242, no one can claim "
+            "damages or compensation for loss of office because of it.\n\n"
+            "A managing director, director or manager whose agreement is set aside cannot be appointed to or act "
+            "in that office in the company for five years without the Tribunal's leave. A person found not fit "
+            "and proper under section 242 cannot hold office in any company for five years, unless the Central "
+            "Government allows it with the Tribunal's leave. Acting in breach carries a fine of up to five lakh "
+            "rupees."),
+    '244': ("Who can file an oppression or mismanagement petition under section 241.\n\n"
+            "In a company with share capital: at least 100 members or one-tenth of the members, whichever is "
+            "less, or members holding one-tenth of the issued share capital, as long as they have paid all calls "
+            "on their shares. In a company without share capital: one-fifth of the members. Joint holders count "
+            "as one member.\n\n"
+            "The Tribunal can waive these thresholds on application, and one qualifying member can file for all "
+            "of them with their written consent."),
+    '245': ("Class actions. A group of members or depositors who believe the company's affairs are being run "
+            "against the interests of the company, its members or its depositors can apply to the Tribunal on "
+            "behalf of the whole class.\n\n"
+            "They can ask the Tribunal to stop acts that break the memorandum, the articles or the law, to set "
+            "aside resolutions passed by hiding facts, and to award damages against the company, its directors, "
+            "its auditors (the audit firm and each partner involved), or experts and advisers who made "
+            "misleading statements.\n\n"
+            "Similar cases are consolidated under a lead applicant, and the order binds everyone. The section "
+            "does not apply to banking companies, and a frivolous application can draw costs of up to one lakh "
+            "rupees."),
+    '246': ("Sections 337 to 341, which deal with fraud by officers and the personal liability of the people "
+            "who ran a company, also apply to oppression petitions under section 241 and class actions under "
+            "section 245."),
+
+    # ── Chapter XVII — Registered Valuers ────────────────────────────────────
+    '247': ("Wherever the Act requires a company's property, shares, securities, goodwill, other assets, net "
+            "worth or liabilities to be valued, the valuation must be done by a registered valuer: a person with "
+            "the prescribed qualifications, registered, and a member of a recognised valuers' organisation. The "
+            "audit committee appoints the valuer, or the Board where there is no audit committee.\n\n"
+            "The valuer must be impartial and diligent, follow the rules, and not value anything they had an "
+            "interest in during the three years before or after the valuation. A breach carries a penalty of "
+            "fifty thousand rupees. If it was meant to defraud, up to a year in prison and a fine of one to five "
+            "lakh rupees, along with refunding the fee and paying damages."),
+
+    # ── Chapter XVIII — Removal of Names of Companies from the Register ──────
+    '248': ("Striking a company off the register. The Registrar can start it where a company has not begun "
+            "business within a year of incorporation, has done no business for two financial years without "
+            "applying for dormant status, its subscribers have not paid their subscription money and declared it "
+            "within 180 days of incorporation, or a physical check shows it is not operating. The company and its "
+            "directors get thirty days to respond.\n\n"
+            "A company can also apply itself, after clearing all its liabilities, by special resolution or with "
+            "the consent of members holding seventy-five per cent of the paid-up capital. Section 8 companies "
+            "cannot use this route.\n\n"
+            "After a public notice, the Registrar strikes the name off and the company stands dissolved. Its "
+            "directors' and members' liability continues, and the Tribunal can still wind it up."),
+    '249': ("A company cannot apply to be struck off if, in the previous three months, it changed its name or "
+            "moved its registered office to another state, sold property or rights for gain, did anything beyond "
+            "closing its affairs and meeting legal requirements, or has a scheme pending before the Tribunal. It "
+            "also cannot apply while it is being wound up under the Act or the Insolvency and Bankruptcy "
+            "Code.\n\n"
+            "An application made anyway carries a fine of up to one lakh rupees, and has to be withdrawn or "
+            "rejected."),
+    '250': ("Once the dissolution notice is published, the company stops operating and its certificate of "
+            "incorporation is treated as cancelled from that date. The only things it can still do are collect "
+            "money owed to it and pay off its liabilities."),
+    '251': ("If a company applies to be struck off to escape its liabilities or deceive its creditors, the people "
+            "who managed it are personally liable, jointly and severally, to anyone who lost money because of the "
+            "dissolution. They are also punishable for fraud under section 447, even though the company no "
+            "longer exists. The Registrar can recommend their prosecution."),
+    '252': ("Getting a struck-off company back. Anyone aggrieved by the Registrar's order can appeal to the "
+            "Tribunal within three years, and if the grounds for striking it off did not exist, the Tribunal can "
+            "restore the name. The Registrar can also apply within three years if the name was struck off by "
+            "mistake or on wrong information.\n\n"
+            "Separately, the company, a member, a creditor or a workman can apply within twenty years of the "
+            "Gazette notice. The Tribunal can restore the company if it was carrying on business when it was "
+            "struck off, or if restoring it is otherwise just. The company files the order with the Registrar "
+            "within thirty days and gets a fresh certificate of incorporation."),
+
 }
 
 
