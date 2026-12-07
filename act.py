@@ -65,14 +65,25 @@ def _roman_value(s):
     return (total, suffix)
 
 
+# The parse left the next chapter's heading glued to the end of each chapter's
+# last section: section 205 ended "...CHAPTER XIV INSPECTION, INQUIRY AND
+# INVESTIGATION". Cross-references in the Act say "Chapter XX" in title case,
+# so only the capitalised form, at the very end and with no sub-section
+# brackets after it, is a heading.
+_TRAILING_CHAPTER = re.compile(r'(?:\s*\d+\[)?\s*\bCHAPTER\s+[IVXLC]+A?\b[^()]{0,110}$')
+
+
 @lru_cache(maxsize=1)
 def load():
     """The parsed Act. Cached: it is a megabyte of JSON and never changes
     between deploys."""
     try:
-        return json.loads(DATA.read_text())
+        data = json.loads(DATA.read_text())
     except (OSError, ValueError):
         return {'chapters': [], 'sections': []}
+    for s in data['sections']:
+        s['text'] = _TRAILING_CHAPTER.sub('', s['text'])
+    return data
 
 
 def _section_slug(number):
