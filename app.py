@@ -1615,7 +1615,15 @@ def faq():
 
 @app.route('/contact')
 def contact_page():
-    return render_template('contact.html')
+    # /contact?service=<slug> arrives from a "Get a quote" button on /services.
+    # Only known slugs prefill, so the link can't be used to plant arbitrary text.
+    return render_template('contact.html',
+                           service=C.SERVICE_NAMES.get(request.args.get('service', '')))
+
+
+@app.route('/services')
+def services():
+    return render_template('services.html', services=C.SERVICES)
 
 
 @app.route('/terms')
@@ -2114,6 +2122,7 @@ def sitemap_xml():
         ('judgments', 'monthly', '0.7'),
         ('resources', 'monthly', '0.6'),
         ('faq', 'monthly', '0.7'),
+        ('services', 'monthly', '0.7'),
         ('contact_page', 'yearly', '0.5'),
         ('terms', 'yearly', '0.3'),
         ('privacy', 'yearly', '0.3'),

@@ -302,7 +302,7 @@ section{padding:5.5rem var(--pad-x);}
 .intro-block{padding-top:2.5rem;padding-bottom:.5rem;}
 .intro-block p{font-family:var(--uf);font-size:1.02rem;line-height:1.75;color:var(--mid);max-width:72ch;margin:0;}
 .intro-block strong{color:var(--charcoal);}
-.intro-block a{color:var(--gold-ink);text-decoration:underline;text-underline-offset:2px;}
+.intro-block a,.legal-body a{color:var(--gold-ink);text-decoration:underline;text-underline-offset:2px;}
 
 /* Problem-shaped entry points for people who arrive with a situation. */
 .quick-help{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:.75rem;}
@@ -583,7 +583,7 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important;}
 .legal-body{max-width:800px;margin:2.5rem auto 1rem;padding:0 var(--pad-x);}
 .legal-body p{font-family:var(--uf);font-size:.94rem;color:var(--mid);line-height:1.8;margin-bottom:1rem;}
 .legal-body h2{font-family:var(--hf);font-size:1.35rem;color:var(--dark);margin:2.25rem 0 .85rem;}
-.legal-body ul{font-family:var(--uf);font-size:.94rem;color:var(--mid);line-height:1.8;margin-bottom:1rem;padding-left:1.5rem;}
+.legal-body ul,.legal-body ol{font-family:var(--uf);font-size:.94rem;color:var(--mid);line-height:1.8;margin-bottom:1rem;padding-left:1.5rem;}
 .legal-body li{margin-bottom:.55rem;}
 .legal-body strong{color:var(--charcoal);}
 .legal-tldr{background:var(--gold-tint);border:1px solid var(--gold-light);border-left:4px solid var(--gold);border-radius:var(--r-md);padding:1.3rem 1.6rem;font-family:var(--uf);font-size:.92rem;color:var(--charcoal);line-height:1.7;margin-bottom:1.75rem;}

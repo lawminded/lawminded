@@ -485,6 +485,34 @@ JUDGMENTS = [
 
 # ─── External Resources ──────────────────────────────────────────────────────
 # (icon, title, description, type, url)
+# Paid services, shown only on /services. Incorporation and compliance filing
+# only: the owner decided in Dec 2026 not to sell legal services. The slug is
+# what /contact?service=<slug> accepts to prefill the enquiry.
+SERVICES = [
+    {'slug': 'private-limited', 'name': 'Private limited company registration',
+     'desc': "Name approval and incorporation on the MCA portal, with DINs for new directors, "
+             "the company's PAN and TAN, and the MoA and AoA."},
+    {'slug': 'llp', 'name': 'LLP registration',
+     'desc': 'Name reservation and incorporation through FiLLiP, then the LLP agreement '
+             'filed in Form 3 within 30 days.'},
+    {'slug': 'opc', 'name': 'One Person Company registration',
+     'desc': "Incorporation for a single founder, including the nominee's consent in INC-3 "
+             'that the law asks for.'},
+    {'slug': 'annual-roc', 'name': 'Annual ROC filings',
+     'desc': 'Financial statements in AOC-4 and the annual return in MGT-7 or MGT-7A, and '
+             'ADT-1 when an auditor is appointed. For LLPs, Form 8 and Form 11.'},
+    {'slug': 'director-kyc', 'name': 'Director KYC',
+     'desc': "DIR-3 KYC for every director with a DIN, filed before the due date so the DIN "
+             "isn't deactivated."},
+    {'slug': 'share-transfer', 'name': 'Share transfers',
+     'desc': 'Board approval, the transfer paperwork and stamp duty, and the updated '
+             'register of members.'},
+    {'slug': 'board-paperwork', 'name': 'Board and AGM paperwork',
+     'desc': 'Notices, agendas, minutes and resolutions for board meetings and the AGM, '
+             'in the form the Act and the Secretarial Standards expect.'},
+]
+SERVICE_NAMES = {s['slug']: s['name'] for s in SERVICES}
+
 RESOURCES = [
     ('🏛', 'MCA21 Portal',
      'Official Ministry of Corporate Affairs portal for company filings, DIN, and ROC records.',
