@@ -143,6 +143,38 @@ def get_section(number):
     return None
 
 
+_SECTION_WORD = re.compile(r'^(?:section|sec\.?|s\.)\s*')
+
+
+def search(query, deep=True):
+    """Published sections matching a query, best first: the section number
+    ("135", "section 135", "s. 135"), then words in the heading, then, when
+    deep, words in the Law Minded summary or in the Act's own text. Within each
+    rank, sections stay in the Act's order."""
+    q = ' '.join(query.lower().split())
+    if not q:
+        return []
+    num = _SECTION_WORD.sub('', q)
+    hits = []
+    for c in published_chapters():
+        for s in c['sections']:
+            summary = act_summaries.get(s['number']) or ''
+            if num == s['number'].lower():
+                rank = 0
+            elif q in s['heading'].lower():
+                rank = 1
+            elif deep and q in summary.lower():
+                rank = 2
+            elif deep and q in s['text'].lower():
+                rank = 3
+            else:
+                continue
+            hits.append({'rank': rank, 'section': s, 'chapter': c,
+                         'snippet': summary.split('\n\n')[0][:220]})
+    hits.sort(key=lambda h: h['rank'])          # stable: Act order within a rank
+    return hits
+
+
 def neighbours(section):
     """The previous and next publishable sections, for the prev/next links a
     reference page needs."""

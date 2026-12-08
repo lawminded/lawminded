@@ -34,7 +34,6 @@ load_dotenv()
 from database import (get_db, init_db, seed_articles, seed_documents, seed_formats,
                       apply_content_migrations, DB_PATH)
 import act
-import act_summaries
 import outcomes
 import content as C
 import formats as F
@@ -1655,14 +1654,12 @@ def search():
                     results.append({'type': DOC_TYPES.get(d['doc_type'], 'Document'), 'title': d['title'],
                                     'snippet': d['description'], 'url_kind': 'resolutions', 'url_arg': d['doc_type']})
         # Companies Act sections: by number ("135", "section 135") or by heading.
-        num = q.removeprefix('section').strip()
-        for c in act.published_chapters():
-            for sec in c['sections']:
-                if num == sec['number'].lower() or q in sec['heading'].lower():
-                    summary = act_summaries.get(sec['number']) or ''
-                    results.append({'type': 'Companies Act', 'url_kind': 'act', 'url_arg': sec['number'],
-                                    'title': f"Section {sec['number']}: {sec['heading']}",
-                                    'snippet': summary.split('\n\n')[0][:220]})
+        # The Act's own search (on its index page) also reads summaries and text.
+        for h in act.search(query, deep=False):
+            sec = h['section']
+            results.append({'type': 'Companies Act', 'url_kind': 'act', 'url_arg': sec['number'],
+                            'title': f"Section {sec['number']}: {sec['heading']}",
+                            'snippet': h['snippet']})
     return render_template('search.html', query=query, results=results)
 
 
@@ -2035,10 +2032,17 @@ def indexnow_key_file(key):
 
 @app.route('/act/companies-act-2013')
 def act_index():
-    """The Act's chapter list. Only chapters whose sections all carry a Law
-    Minded summary appear — see act.py for why that is a legal line, not a
+    """The Act three ways: by chapter (default), every section in one list
+    (?view=sections), or a search (?q=). Only chapters whose sections all carry
+    a Law Minded summary appear; see act.py for why that is a legal line, not a
     stylistic one."""
-    return render_template('act_index.html',
+    q = request.args.get('q', '').strip()[:100]
+    hits = act.search(q) if q else []
+    # "135" or "section 135" is someone who knows where they are going.
+    if hits and hits[0]['rank'] == 0:
+        return redirect(url_for('act_section', number=hits[0]['section']['number'].lower()))
+    view = 'search' if q else ('sections' if request.args.get('view') == 'sections' else 'chapters')
+    return render_template('act_index.html', view=view, q=q, hits=hits,
                            chapters=act.published_chapters(),
                            total=len(act.chapters()),
                            act_title=act.ACT_TITLE,

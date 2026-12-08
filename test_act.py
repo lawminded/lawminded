@@ -32,5 +32,24 @@ class ActTextTest(unittest.TestCase):
         self.assertIn('under Chapter XX of this Act', s249['text'])
 
 
+class ActSearchTest(unittest.TestCase):
+    def test_section_number_comes_first_in_any_spelling(self):
+        for q in ('135', 'section 135', 'Sec. 135', 's. 135'):
+            hits = act.search(q)
+            self.assertEqual((hits[0]['rank'], hits[0]['section']['number']), (0, '135'), q)
+
+    def test_words_find_headings_before_text(self):
+        hits = act.search('auditor')
+        ranks = [h['rank'] for h in hits]
+        self.assertTrue(hits)
+        self.assertEqual(ranks, sorted(ranks))
+        self.assertTrue(all(act.get_section(h['section']['number']) for h in hits),
+                        'search must never surface an unpublished section')
+
+    def test_site_search_stays_shallow(self):
+        self.assertTrue(all(h['rank'] <= 1 for h in act.search('company', deep=False)))
+        self.assertEqual(act.search('   '), [])
+
+
 if __name__ == '__main__':
     unittest.main()

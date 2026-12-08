@@ -1,32 +1,87 @@
 {% extends "base.html" %}
+{% from '_icons.html' import icon %}
 {% block title %}{{ act_title }}: Every Chapter, Explained in Plain English - Law Minded{% endblock %}
-{% block meta_desc %}The {{ act_title }} chapter by chapter, with a plain-English summary of every section above the exact words of the Act.{% endblock %}
+{% block meta_desc %}The {{ act_title }} by chapter or by section, with a plain-English summary of every section above the exact words of the Act.{% endblock %}
+{% block robots %}{% if view == 'search' %}noindex, follow{% else %}index, follow{% endif %}{% endblock %}
 
 {% block content %}
 <div class="page-hero">
   <h1>{{ act_title }}</h1>
-  <p>Every section of the Act is grouped into chapters. Each section includes a
-     plain English summary by LAW MiNDED, followed by the exact text of the Act.</p>
+  <p>Read the Act chapter by chapter or section by section, or search it. Each section
+     includes a plain English summary by LAW MiNDED, followed by the exact text of the Act.</p>
 </div>
 
 <section>
   <div class="act-wrap">
-    <ol class="act-contents">
-      {% for c in chapters %}
-      <li>
-        <a href="{{ url_for('act_chapter', slug=c.slug) }}">
-          <span class="act-numeral">{{ c.roman }}</span>
-          <span class="act-contents-body">
-            <span class="act-contents-title">{{ c.title }}</span>
-            <span class="act-contents-meta">Sections {{ c.range }}<span class="act-dot">·</span>{{ c.count }} section{{ 's' if c.count != 1 else '' }}</span>
-          </span>
-        </a>
-      </li>
-      {% endfor %}
-    </ol>
 
-    {% if chapters|length < total %}
+    <div class="act-tools">
+      <nav class="act-views" aria-label="Browse the Act">
+        <a href="{{ url_for('act_index') }}"{% if view == 'chapters' %} class="is-active" aria-current="page"{% endif %}>By chapter</a>
+        <a href="{{ url_for('act_index', view='sections') }}"{% if view == 'sections' %} class="is-active" aria-current="page"{% endif %}>By section</a>
+      </nav>
+      <form class="act-search" action="{{ url_for('act_index') }}" method="get" role="search">
+        {{ icon('search', 16) }}
+        <input type="search" name="q" value="{{ q }}" placeholder="Section number or word"
+               aria-label="Search the {{ act_title }}" required>
+        <button type="submit" class="btn-primary">Search</button>
+      </form>
+    </div>
+
+    {% if view == 'search' %}
+      <p class="act-results-count">
+        {% if hits %}{{ hits|length }} section{{ 's' if hits|length != 1 }} mention “{{ q }}”.
+        {% else %}No section mentions “{{ q }}”. Try a section number, or a single word such as “auditor”.{% endif %}
+      </p>
+      {% if hits %}
+      <ol class="act-index act-results">
+        {% for h in hits %}
+        <li>
+          <a class="act-index-link" href="{{ url_for('act_section', number=h.section.number|lower) }}">
+            <span class="act-index-num">{{ h.section.number }}.</span>
+            <span class="act-index-title">{{ h.section.heading }}
+              <span class="act-result-meta">Chapter {{ h.chapter.roman }}: {{ h.chapter.title }}</span>
+              {% if h.snippet %}<span class="act-result-snippet">{{ h.snippet }}{% if h.snippet|length >= 220 %}…{% endif %}</span>{% endif %}
+            </span>
+          </a>
+        </li>
+        {% endfor %}
+      </ol>
+      {% endif %}
+
+    {% elif view == 'sections' %}
+      <ol class="act-index">
+        {% for c in chapters %}
+        <li class="act-group-head">
+          <a href="{{ url_for('act_chapter', slug=c.slug) }}">Chapter {{ c.roman }}: {{ c.title }}</a>
+        </li>
+          {% for s in c.sections %}
+          <li>
+            <a class="act-index-link" href="{{ url_for('act_section', number=s.number|lower) }}">
+              <span class="act-index-num">{{ s.number }}.</span>
+              <span class="act-index-title">{{ s.heading }}</span>
+            </a>
+            {% if s.omitted %}<span class="act-omitted">Omitted</span>{% endif %}
+          </li>
+          {% endfor %}
+        {% endfor %}
+      </ol>
+
+    {% else %}
+      <ol class="act-contents">
+        {% for c in chapters %}
+        <li>
+          <a href="{{ url_for('act_chapter', slug=c.slug) }}">
+            <span class="act-numeral">{{ c.roman }}</span>
+            <span class="act-contents-body">
+              <span class="act-contents-title">{{ c.title }}</span>
+              <span class="act-contents-meta">Sections {{ c.range }}<span class="act-dot">·</span>{{ c.count }} section{{ 's' if c.count != 1 else '' }}</span>
+            </span>
+          </a>
+        </li>
+        {% endfor %}
+      </ol>
     {% endif %}
+
   </div>
 </section>
 {% endblock %}

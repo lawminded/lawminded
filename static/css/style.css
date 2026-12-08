@@ -806,10 +806,16 @@ button .ic,a .ic,.offer-link .ic,.blog-link .ic{vertical-align:middle;}
    reads correctly over the hero image too. ────────────────────────────── */
 .theme-btn{position:relative;width:60px;height:30px;padding:0 8px;display:inline-flex;align-items:center;justify-content:space-between;flex-shrink:0;border-radius:var(--r-pill);background:color-mix(in srgb,currentColor 8%,transparent);}
 .theme-btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
-.ts-thumb{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:var(--gold);box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .3s cubic-bezier(.22,1,.36,1);}
+.ts-thumb{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:var(--gold);box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .35s cubic-bezier(.4,0,.2,1);}
 [data-theme=dark] .ts-thumb{transform:translateX(30px);}
 .ts-ic{position:relative;display:inline-flex;line-height:0;transition:color .3s;}
 [data-theme=light] .ts-sun,[data-theme=dark] .ts-moon{color:var(--ink-on-gold);}
+/* While switching, .to-dark/.to-light move the knob ahead of the theme, so it
+   glides across before the page fades to the new colours. */
+.theme-btn.to-dark .ts-thumb{transform:translateX(30px);}
+.theme-btn.to-light .ts-thumb{transform:translateX(0);}
+.theme-btn.to-dark .ts-sun,.theme-btn.to-light .ts-moon{color:inherit;}
+.theme-btn.to-dark .ts-moon,.theme-btn.to-light .ts-sun{color:var(--ink-on-gold);}
 @media(prefers-reduced-motion:reduce){.ts-thumb,.ts-ic{transition:none;}}
 .hamburger{align-items:center;justify-content:center;line-height:0;}
 
@@ -1221,3 +1227,28 @@ button .ic,a .ic,.offer-link .ic,.blog-link .ic{vertical-align:middle;}
 /* Every article opens with a whole paragraph in <em>; set upright, an all-italic
    opener on every page read as a template. */
 .article-body .prose > p:first-child > em:only-child{font-style:normal;}
+
+/* ── Companies Act index: by chapter / by section / search ─────────────── */
+.act-tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1.75rem;}
+.act-views{display:inline-flex;padding:3px;border:1px solid var(--border);border-radius:var(--r-pill);background:var(--alt);}
+.act-views a{font-family:var(--uf);font-size:.9rem;font-weight:500;color:var(--mid);text-decoration:none;padding:.5rem 1.15rem;border-radius:var(--r-pill);transition:background .2s,color .2s;}
+.act-views a:hover{color:var(--gold-ink);}
+.act-views a.is-active{background:var(--gold);color:var(--ink-on-gold);}
+.act-views a:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
+.act-search{position:relative;display:flex;gap:.5rem;flex:0 1 440px;}
+.act-search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none;}
+.act-search input{flex:1;min-width:0;height:42px;padding:0 14px 0 38px;border:1px solid var(--border);border-radius:var(--r-pill);background:var(--bg);color:var(--charcoal);font-family:var(--uf);font-size:.92rem;outline:none;transition:border-color .2s;}
+.act-search input:focus{border-color:var(--gold);}
+.act-search .btn-primary{padding:0 1.3rem;height:42px;border-radius:var(--r-pill);}
+.act-results-count{font-family:var(--uf);font-size:.92rem;color:var(--mid);margin-bottom:1rem;}
+.act-result-meta{display:block;font-size:.8rem;color:var(--muted);margin-top:.2rem;}
+.act-result-snippet{display:block;font-size:.88rem;color:var(--mid);margin-top:.35rem;line-height:1.6;}
+.act-index > li.act-group-head{border-bottom:none;padding:1.75rem .75rem .5rem;}
+.act-index > li.act-group-head:first-child{padding-top:1rem;}
+.act-group-head a{font-family:var(--hf);font-size:1.05rem;font-weight:600;line-height:1.35;color:var(--gold-ink);text-decoration:none;}
+.act-group-head a:hover{text-decoration:underline;}
+@media(max-width:640px){
+  .act-tools{flex-direction:column;align-items:stretch;}
+  .act-views{align-self:flex-start;}
+  .act-search{flex:1 1 auto;}
+}

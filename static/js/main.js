@@ -9,21 +9,27 @@ function syncThemeSwitch() {
 document.addEventListener('DOMContentLoaded', syncThemeSwitch);
 function toggleTheme() {
   const b = document.body;
+  const btn = document.getElementById('themeBtn');
+  if (btn && /\bto-(dark|light)\b/.test(btn.className)) return;   // mid-switch
   const next = b.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const apply = () => {
     b.setAttribute('data-theme', next);
     document.documentElement.setAttribute('data-theme', next);
     localStorage.setItem('lm_theme', next);
+    if (btn) btn.classList.remove('to-dark', 'to-light');
     syncThemeSwitch();
   };
   // Crossfade the whole page (logo, hero image and colours together) via the
   // native View Transitions API; browsers without it just swap instantly.
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (document.startViewTransition && !reduce) {
-    document.startViewTransition(apply);
-  } else {
-    apply();
-  }
+  const swap = () => (document.startViewTransition && !reduce)
+    ? document.startViewTransition(apply) : apply();
+  if (!btn || reduce) return swap();
+  // Slide the knob first (0.35 s CSS transition), then change the theme. Done
+  // together, the page crossfade swallowed the slide and the knob jumped.
+  btn.classList.add('to-' + next);
+  btn.setAttribute('aria-checked', String(next === 'dark'));
+  setTimeout(swap, 350);
 }
 // Initial theme is applied pre-paint by an inline script in base.html (default
 // dark; a saved 'light'/'dark' choice wins) — no flash, so nothing to do here.
