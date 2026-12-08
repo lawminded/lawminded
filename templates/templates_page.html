@@ -12,7 +12,6 @@
   <img class="page-hero__bg" src="{{ url_for('static', filename='img/pages/templates.webp') }}" alt="" aria-hidden="true">
   <div class="page-hero__inner">
     <div class="page-hero__glass">
-      <span class="section-tag">Document Templates</span>
       <h1>Free Legal Document Templates</h1>
       <p>Professionally drafted Indian legal document templates - free to download. Enter your email to receive updates along with your download, or skip to download directly.</p>
     </div>
@@ -26,17 +25,15 @@
 
 <!-- READY-TO-USE DOCUMENT FORMATS (real .docx downloads) -->
 <section id="document-formats">
-  <span class="section-tag">Document Formats Library</span>
   <h2 class="section-title">Ready-to-Use Word Formats</h2>
   <p class="section-sub">{{ formats_count }} genuine, professionally drafted formats - board resolutions, share-certificate and demat papers, meeting notices, director's reports, agreements and declarations. Every file has been cleaned of personal details and is free to download as an editable Word document.</p>
 
   {% for cat in format_categories %}
   <div class="format-group">
-    <h3 class="format-group-title">{{ cat.icon }} {{ cat.name }} <span class="format-group-count">{{ cat.docs|length }}</span></h3>
+    <h3 class="format-group-title">{{ cat.name }} <span class="format-group-count">{{ cat.docs|length }}</span></h3>
     <div class="templates-grid">
       {% for f in cat.docs %}
       <div class="template-card">
-        <div class="template-icon">📄</div>
         {# The title is a real link so each format is crawlable on its own URL;
            the buttons keep the faster in-page preview/download flow. #}
         <h3><a href="{{ url_for('format_page', slug=f.slug) }}" class="card-title-link">{{ f.title }}</a></h3>

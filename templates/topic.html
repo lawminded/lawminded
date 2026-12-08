@@ -35,9 +35,9 @@
 <div class="page-hero">
   <nav class="breadcrumb" aria-label="Breadcrumb">
     <a href="{{ url_for('index') }}">Home</a>
-    <span class="bc-sep">//</span>
+    <span class="bc-sep" aria-hidden="true">›</span>
     <a href="{{ url_for('blogs') }}">Knowledge Hub</a>
-    <span class="bc-sep">//</span>
+    <span class="bc-sep" aria-hidden="true">›</span>
     <span class="bc-current">{{ category_map[cat] }}</span>
   </nav>
   <span class="section-tag">{{ articles|length }} guide{{ '' if articles|length == 1 else 's' }}</span>

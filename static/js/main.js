@@ -263,31 +263,6 @@ document.addEventListener('keydown', function (e) {
   if (e.key === 'Escape' && typeof closeShare === 'function') closeShare();
 });
 
-// ─── Scroll-reveal animations ──────────────────────────────────────────────────
-(function () {
-  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  if (!('IntersectionObserver' in window)) return;
-  // Cards are handled by the scroll-driven 3D page-open in CSS; here we only
-  // reveal the non-card content (headings, quotes, timeline, callouts).
-  var sel = '.person-card,.timeline-item,.about-quote,.legal-tldr,.section-title';
-  var els = [].slice.call(document.querySelectorAll(sel));
-  var obs = new IntersectionObserver(function (entries) {
-    entries.forEach(function (en) {
-      if (en.isIntersecting) { en.target.classList.add('in-view'); obs.unobserve(en.target); }
-    });
-  }, { threshold: 0.12 });
-  var cardSel = '.offer-card,.blog-card,.template-card,.resource-card,.landmark-card,.resolution-card,.search-result';
-  els.forEach(function (el, i) {
-    var variant = 'reveal-up';
-    if (el.matches(cardSel)) variant = (i % 2 === 0) ? 'reveal-left' : 'reveal-right';
-    else if (el.matches('.person-card')) variant = 'reveal-right';
-    else if (el.matches('.about-quote,.legal-tldr')) variant = 'reveal-zoom';
-    el.classList.add('reveal', variant);
-    el.style.transitionDelay = ((i % 6) * 0.07) + 's';
-    obs.observe(el);
-  });
-})();
-
 // ─── Resolution preview modal ──────────────────────────────────────────────────
 function previewResolution(slug) {
   var src = document.getElementById('res-' + slug);

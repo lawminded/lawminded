@@ -40,9 +40,9 @@
 <div class="article-hero judgment-hero">
   <nav class="breadcrumb" aria-label="Breadcrumb">
     <a href="{{ url_for('index') }}">Home</a>
-    <span class="bc-sep">//</span>
+    <span class="bc-sep" aria-hidden="true">›</span>
     <a href="{{ url_for('judgments') }}">Landmark Judgments</a>
-    <span class="bc-sep">//</span>
+    <span class="bc-sep" aria-hidden="true">›</span>
     <span class="bc-current">{{ j.area }}</span>
   </nav>
   <span class="section-tag">{{ j.area }}</span>

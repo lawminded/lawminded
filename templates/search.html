@@ -4,7 +4,6 @@
 {% block content %}
 
 <div class="page-hero">
-  <span class="section-tag">Search</span>
   <h1>Search Results</h1>
   <form action="{{ url_for('search') }}" method="get" class="search-page-form">
     <input type="search" name="q" value="{{ query }}" placeholder="Search anything on Law Minded" autofocus>

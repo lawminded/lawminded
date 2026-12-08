@@ -88,9 +88,9 @@
 <div class="article-hero">
   <nav class="breadcrumb" aria-label="Breadcrumb">
     <a href="{{ url_for('index') }}">Home</a>
-    <span class="bc-sep">//</span>
+    <span class="bc-sep" aria-hidden="true">›</span>
     <a href="{{ url_for('blogs') }}">Knowledge Hub</a>
-    <span class="bc-sep">//</span>
+    <span class="bc-sep" aria-hidden="true">›</span>
     {% set _topic = topics.get(article['category']) %}
     {% if _topic %}<a href="{{ url_for('topic', slug=_topic.slug) }}">{{ category_map[article['category']] }}</a>
     {% else %}<span class="bc-current">{{ category_map.get(article['category'], 'Article') }}</span>{% endif %}

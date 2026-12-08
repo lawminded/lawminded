@@ -25,9 +25,8 @@
   <img class="hero-bg hero-bg-light" src="{{ url_for('static', filename='img/pages/home-light.webp') }}" alt="" aria-hidden="true">
   <div class="hero-veil" aria-hidden="true"></div>
   <div class="hero-content">
-    <span class="hero-badge">India's Legal Awareness Platform</span>
-    <h1>Where <em>Complexity</em><br>Meets Clarity</h1>
-    <p class="hero-sub">Corporate compliance, labour laws and consumer rights, explained simply for founders, CAs, HR professionals and every Indian citizen.</p>
+    <h1>Indian law and compliance,<br> in plain English</h1>
+    <p class="hero-sub">Corporate compliance, labour law and consumer rights for founders, CAs, HR teams and every Indian citizen. Free to read, no login.</p>
     {# Each chip goes to its topic hub. These were plain <span>s until Aug 2026,
        which left all 11 hub pages unlinked from the site's strongest page. #}
     <div class="hero-tags">
@@ -43,14 +42,6 @@
     </div>
   </div>
   <div class="hero-visual">
-    <!-- Ambient particle/circuit field + floating legal motifs around the brain logo -->
-    <div class="hero-fx" id="heroFx" aria-hidden="true">
-      <canvas id="heroParticles"></canvas>
-      <span class="fx-motif fx-1">⚖️</span>
-      <span class="fx-motif fx-2">📜</span>
-      <span class="fx-motif fx-3">🏛️</span>
-      <svg class="fx-motif fx-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M1 21h12v2H1zM5.24 8.07l2.83-2.83 14.14 14.14-2.83 2.83zM12.31 1l5.66 5.66-2.83 2.83-5.66-5.66zM3.83 9.48l5.66 5.66-2.83 2.83-5.66-5.66z"/></svg>
-    </div>
     <picture><source srcset="{{ url_for('static', filename='img/logo-full.webp') }}" type="image/webp"><img src="{{ url_for('static', filename='img/logo-full.png') }}" alt="Law Minded" class="hero-logo logo-light" width="380" height="380"></picture>
     <picture><source srcset="{{ url_for('static', filename='img/logo-full-ondark.webp') }}" type="image/webp"><img src="{{ url_for('static', filename='img/logo-full-ondark.png') }}" alt="Law Minded" class="hero-logo logo-dark" width="380" height="380" loading="lazy"></picture>
   </div>
@@ -77,42 +68,21 @@
   {% with ad_slot = adsense_slots['top'] %}{% include '_ad.html' %}{% endwith %}
 </div>
 
-<!-- WHAT WE OFFER -->
+<!-- WHAT'S HERE -->
 <section>
-  <span class="section-tag">What We Offer</span>
-  <h2 class="section-title">Everything you need to stay compliant</h2>
-  <p class="section-sub">Plain-English knowledge, practical tools and free templates, all in one place.</p>
-  <div class="offer-grid">
-    <a href="{{ url_for('blogs') }}" class="offer-card">
-      <div class="offer-icon">📚</div>
-      <h3>Knowledge Hub</h3>
-      <p>In-depth, jargon-free articles on corporate, labour, consumer and constitutional law.</p>
-      <span class="offer-link">Read Articles {{ icon('arrow-right', 16) }}</span>
-    </a>
-    <a href="{{ url_for('compare') }}" class="offer-card">
-      <div class="offer-icon">⚖️</div>
-      <h3>Compare Laws</h3>
-      <p>Side-by-side comparisons of key Indian laws across structure, compliance and applicability.</p>
-      <span class="offer-link">Compare Now {{ icon('arrow-right', 16) }}</span>
-    </a>
-    <a href="{{ url_for('templates_page') }}" class="offer-card">
-      <div class="offer-icon">📄</div>
-      <h3>Free Templates</h3>
-      <p>Professionally drafted legal document templates you can download for free.</p>
-      <span class="offer-link">Get Templates {{ icon('arrow-right', 16) }}</span>
-    </a>
-    <a href="{{ url_for('judgments') }}" class="offer-card">
-      <div class="offer-icon">🏛️</div>
-      <h3>Landmark Judgments</h3>
-      <p>The Supreme Court rulings that shaped Indian law, explained simply.</p>
-      <span class="offer-link">Explore Cases {{ icon('arrow-right', 16) }}</span>
-    </a>
-  </div>
+  <h2 class="section-title">What you'll find here</h2>
+  <ul class="site-index">
+    <li><a href="{{ url_for('blogs') }}"><strong>Guides</strong><span>Plain-English articles on company, labour, consumer and constitutional law.</span>{{ icon('arrow-right', 18) }}</a></li>
+    <li><a href="{{ url_for('act_index') }}"><strong>Companies Act, 2013</strong><span>Every published section with a plain-English summary, then the exact text.</span>{{ icon('arrow-right', 18) }}</a></li>
+    <li><a href="{{ url_for('templates_page') }}"><strong>Document formats</strong><span>Board resolutions, agreements and notices in Word, free to download.</span>{{ icon('arrow-right', 18) }}</a></li>
+    <li><a href="{{ url_for('compare') }}"><strong>Compare laws</strong><span>Two laws or structures side by side: what applies, what it costs, what to file.</span>{{ icon('arrow-right', 18) }}</a></li>
+    <li><a href="{{ url_for('judgments') }}"><strong>Landmark judgments</strong><span>The Supreme Court rulings that shaped Indian law, explained simply.</span>{{ icon('arrow-right', 18) }}</a></li>
+    <li><a href="{{ url_for('services') }}"><strong>Incorporation and compliance</strong><span>Company and LLP registration and annual ROC filings, done for you.</span>{{ icon('arrow-right', 18) }}</a></li>
+  </ul>
 </section>
 
 <!-- START WITH YOUR QUESTION — people arrive with a problem, not a category -->
 <section>
-  <span class="section-tag">Common Situations</span>
   <h2 class="section-title">Start with your question</h2>
   <p class="section-sub">The situations people most often land here for.</p>
   <div class="quick-help">
@@ -127,7 +97,6 @@
 
 <!-- FEATURED ARTICLES -->
 <section class="section-alt">
-  <span class="section-tag">From the Knowledge Hub</span>
   <h2 class="section-title">Latest articles</h2>
   <p class="section-sub">Fresh, plain-English guides on the laws that affect your business and your rights.</p>
   {% if featured %}
@@ -189,6 +158,3 @@
 
 {% endblock %}
 
-{% block scripts %}
-<script src="{{ url_for('static', filename='js/hero-fx.js') }}"></script>
-{% endblock %}
