@@ -1,6 +1,12 @@
 // ─── Theme ───────────────────────────────────────────────────────────────────
-// The button shows a moon (switch to dark) or sun (switch to light) icon, swapped
-// purely in CSS via [data-theme]. JS only flips the attribute + persists choice.
+// A switch: sun on the left, moon on the right, the knob slides in CSS via
+// [data-theme]. JS flips the attribute, keeps aria-checked (on = dark) in step
+// and persists the choice.
+function syncThemeSwitch() {
+  const btn = document.getElementById('themeBtn');
+  if (btn) btn.setAttribute('aria-checked', String(document.body.getAttribute('data-theme') !== 'light'));
+}
+document.addEventListener('DOMContentLoaded', syncThemeSwitch);
 function toggleTheme() {
   const b = document.body;
   const next = b.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
@@ -8,6 +14,7 @@ function toggleTheme() {
     b.setAttribute('data-theme', next);
     document.documentElement.setAttribute('data-theme', next);
     localStorage.setItem('lm_theme', next);
+    syncThemeSwitch();
   };
   // Crossfade the whole page (logo, hero image and colours together) via the
   // native View Transitions API; browsers without it just swap instantly.

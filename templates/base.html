@@ -108,16 +108,17 @@
     <li><a href="{{ url_for('templates_page') }}" class="{{ 'active' if request.endpoint == 'templates_page' }}">Templates</a></li>
     <li><a href="{{ url_for('compare') }}" class="{{ 'active' if request.endpoint == 'compare' }}">Compare Laws</a></li>
     <li><a href="{{ url_for('judgments') }}" class="{{ 'active' if request.endpoint == 'judgments' }}">Judgments</a></li>
-    <li><a href="{{ url_for('faq') }}" class="{{ 'active' if request.endpoint == 'faq' }}">FAQ</a></li>
+    <li><a href="{{ url_for('act_index') }}" class="{{ 'active' if (request.endpoint or '').startswith('act_') }}">Companies Act</a></li>
   </ul>
   <form class="nav-search" action="{{ url_for('search') }}" method="get" role="search">
     {{ icon('search', 16) }}
     <input type="search" name="q" placeholder="Search anything on Law Minded" aria-label="Search Law Minded" required>
   </form>
   <div class="nav-right">
-    <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" title="Toggle theme" aria-label="Toggle dark mode">
-      <span class="theme-ic theme-moon">{{ icon('moon', 16) }}</span>
-      <span class="theme-ic theme-sun">{{ icon('sun', 16) }}</span>
+    <button type="button" class="theme-btn" id="themeBtn" onclick="toggleTheme()" role="switch" aria-checked="true" aria-label="Dark mode" title="Switch between light and dark">
+      <span class="ts-thumb" aria-hidden="true"></span>
+      <span class="ts-ic ts-sun" aria-hidden="true">{{ icon('sun', 14) }}</span>
+      <span class="ts-ic ts-moon" aria-hidden="true">{{ icon('moon', 14) }}</span>
     </button>
     <button class="hamburger" onclick="toggleNav()" aria-label="Open menu">{{ icon('menu', 22) }}</button>
   </div>
