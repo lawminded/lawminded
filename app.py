@@ -1668,6 +1668,33 @@ def search():
 
 # ─── Form / API Endpoints ─────────────────────────────────────────────────────
 
+@app.route('/feedback', methods=['POST'])
+@limiter.limit('5 per hour; 20 per day')
+def feedback():
+    """A 1-5 star rating with an optional comment. Nothing is emailed, so the
+    only risk is junk rows; the contact form's guards cover that."""
+    ok = jsonify({'success': True})
+    if request.form.get('website', '').strip() or not form_token_ok(request.form.get('ft', '')):
+        return ok
+    try:
+        rating = int(request.form.get('rating', ''))
+    except ValueError:
+        rating = 0
+    if not 1 <= rating <= 5:
+        return jsonify({'success': False}), 400
+    comment = request.form.get('comment', '').strip()[:1000]
+    if looks_like_spam('', '', comment):
+        return ok
+    source = request.form.get('source', '')
+    source = source if source in ('download', 'article') else 'other'
+    db = get_db()
+    db.execute('INSERT INTO feedback (rating, comment, source, page) VALUES (?,?,?,?)',
+               (rating, comment, source, request.form.get('page', '').strip()[:200]))
+    db.commit()
+    db.close()
+    return ok
+
+
 @app.route('/contact', methods=['POST'])
 @limiter.limit('3 per hour; 10 per day')
 def contact():
@@ -2529,8 +2556,10 @@ def admin_subscribers_export():
 def admin_messages():
     db = get_db()
     messages = db.execute('SELECT * FROM contact_messages ORDER BY created_at DESC').fetchall()
+    ratings = db.execute('SELECT * FROM feedback ORDER BY id DESC LIMIT 300').fetchall()
+    summary = db.execute('SELECT COUNT(*) AS n, ROUND(AVG(rating), 1) AS avg FROM feedback').fetchone()
     db.close()
-    return render_template('admin/messages.html', messages=messages)
+    return render_template('admin/messages.html', messages=messages, ratings=ratings, summary=summary)
 
 
 # ─── Admin: Documents (templates & resolutions) ──────────────────────────────

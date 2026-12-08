@@ -91,6 +91,17 @@ def init_db():
             UNIQUE(poll, email)
         );
 
+        -- Star ratings from the small prompt shown after a format download or
+        -- after a reader finishes a guide and returns to the homepage.
+        CREATE TABLE IF NOT EXISTS feedback (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            rating INTEGER NOT NULL CHECK (rating BETWEEN 1 AND 5),
+            comment TEXT,
+            source TEXT,                     -- 'download' | 'article'
+            page TEXT,                       -- the format or guide it followed
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        );
+
         CREATE TABLE IF NOT EXISTS documents (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             doc_type TEXT NOT NULL,          -- 'template' | 'board' | 'special'

@@ -149,6 +149,89 @@ function triggerDownload() {
   if (currentDl.url) window.location.href = currentDl.url;
 }
 
+// ─── Star rating prompt ──────────────────────────────────────────────────────
+// Asked at two moments only: a few seconds after a format download, and when a
+// reader who reached the end of a guide comes back to the homepage. At most
+// once a visit; after a rating it stays away for a year, after a close 30 days.
+(function () {
+  var card = document.getElementById('rateCard');
+  if (!card) return;
+  var KEY = 'lm_rate_until', DAY = 864e5, ctx = {};
+  var stars = card.querySelectorAll('.rate-star');
+
+  function store(kind) { try { return window[kind]; } catch (e) { return null; } }
+  var ls = store('localStorage'), ss = store('sessionStorage');
+
+  function quiet() {
+    if (!ls || !ss) return true;   // storage blocked: never nag
+    return ss.getItem('lm_rate_shown') || Date.now() < (+ls.getItem(KEY) || 0);
+  }
+  function snooze(days) { if (ls) ls.setItem(KEY, Date.now() + days * DAY); }
+  function hide() { card.hidden = true; }
+
+  function ask(source, page) {
+    if (quiet()) return;
+    ss.setItem('lm_rate_shown', '1');
+    ctx = { source: source, page: page || location.pathname };
+    setTimeout(function () { card.hidden = false; }, 2500);
+  }
+
+  function paint(n) {
+    stars.forEach(function (s, i) { s.classList.toggle('on', i < n); });
+  }
+  function chosen() {
+    var c = card.querySelector('input[name="rating"]:checked');
+    return c ? +c.value : 0;
+  }
+  stars.forEach(function (s, i) {
+    s.addEventListener('mouseenter', function () { paint(i + 1); });
+  });
+  card.querySelector('.rate-stars').addEventListener('mouseleave', function () { paint(chosen()); });
+  card.addEventListener('change', function (e) {
+    if (e.target.name !== 'rating') return;
+    paint(chosen());
+    card.querySelector('.rate-more').hidden = false;
+  });
+  var rated = false;
+  function close() { if (!rated) snooze(30); hide(); }
+  card.querySelector('[data-rate-close]').addEventListener('click', close);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !card.hidden) close();
+  });
+  card.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var fd = new FormData(card);
+    fd.append('source', ctx.source || '');
+    fd.append('page', ctx.page || '');
+    fetch('/feedback', { method: 'POST', body: fd, headers: csrfHeaders() }).catch(function () {});
+    rated = true;
+    snooze(365);
+    card.querySelector('.rate-ask').hidden = true;
+    card.querySelector('.rate-thanks').hidden = false;
+    setTimeout(hide, 3000);
+  });
+
+  // 1. After a download: the modal path, the preview's link, and any plain link.
+  var dl = triggerDownload;
+  triggerDownload = function () { dl(); if (currentDl.url) ask('download', currentDl.name); };
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href$="/download"]');
+    if (a) ask('download', a.getAttribute('data-dl-name') || a.pathname);
+  });
+
+  // 2. A guide read to the end, then back on the homepage.
+  var end = document.querySelector('.article-after');
+  if (end && ss && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (es, o) {
+      if (es[0].isIntersecting) { ss.setItem('lm_read_done', location.pathname); o.disconnect(); }
+    }).observe(end);
+  }
+  if (location.pathname === '/' && ss && ss.getItem('lm_read_done')) {
+    ask('article', ss.getItem('lm_read_done'));
+    ss.removeItem('lm_read_done');
+  }
+})();
+
 // ─── Contact Form ────────────────────────────────────────────────────────────
 function submitForm() {
   const n = document.getElementById('fname');

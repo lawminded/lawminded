@@ -1,6 +1,31 @@
 {% extends "admin/base_admin.html" %}
-{% block admin_title %}Contact Messages{% endblock %}
+{% block admin_title %}Messages &amp; Ratings{% endblock %}
 {% block admin_content %}
+
+<h2 style="font-family:var(--hf);font-size:1.15rem;margin-bottom:.4rem;">Star ratings</h2>
+<p style="font-family:var(--uf);font-size:.88rem;color:var(--mid);margin-bottom:1rem;">
+  {% if summary['n'] %}{{ summary['n'] }} rating{% if summary['n'] != 1 %}s{% endif %}, average {{ summary['avg'] }} out of 5.
+  Asked after a format download, or when a reader finishes a guide and returns to the homepage.{% else %}No ratings yet.{% endif %}
+</p>
+{% if ratings %}
+<table class="admin-table" style="margin-bottom:2.5rem;">
+  <thead>
+    <tr><th>Stars</th><th>Comment</th><th>After</th><th>Date</th></tr>
+  </thead>
+  <tbody>
+    {% for r in ratings %}
+    <tr>
+      <td style="white-space:nowrap;" aria-label="{{ r['rating'] }} out of 5">{{ '★' * r['rating'] }}{{ '☆' * (5 - r['rating']) }}</td>
+      <td style="max-width:400px;">{{ r['comment'] or '' }}</td>
+      <td style="max-width:220px;">{{ 'Download' if r['source'] == 'download' else 'Guide' if r['source'] == 'article' else '' }}{% if r['page'] %}: {{ r['page'] }}{% endif %}</td>
+      <td style="white-space:nowrap;">{{ r['created_at']|humandate }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+
+<h2 style="font-family:var(--hf);font-size:1.15rem;margin-bottom:.4rem;">Contact messages</h2>
 
 <p style="font-family:var(--uf);font-size:.88rem;color:var(--mid);margin-bottom:1.5rem;">
   {{ messages|length }} total message{% if messages|length != 1 %}s{% endif %}

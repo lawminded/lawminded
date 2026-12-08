@@ -185,6 +185,28 @@
   </div>
 </footer>
 
+<!-- STAR RATING: hidden until main.js decides to ask (after a download, or a finished guide) -->
+<form class="rate-card" id="rateCard" aria-labelledby="rateTitle" hidden>
+  <button type="button" class="rate-close" aria-label="Close" data-rate-close>{{ icon('close', 16) }}</button>
+  <div class="rate-ask">
+    <p class="rate-title" id="rateTitle">How useful was Law Minded today?</p>
+    <fieldset class="rate-stars">
+      <legend class="sr-only">Your rating, from 1 to 5 stars</legend>
+      {% for n in range(1, 6) %}
+      <label class="rate-star"><input class="sr-only" type="radio" name="rating" value="{{ n }}" required>{{ icon('star', 26) }}<span class="sr-only">{{ n }} star{{ 's' if n > 1 }}</span></label>
+      {% endfor %}
+    </fieldset>
+    <div class="rate-more" hidden>
+      <label for="rateComment" class="rate-label">Anything we should fix or add? (optional)</label>
+      <textarea id="rateComment" name="comment" rows="3" maxlength="1000"></textarea>
+      <input type="text" name="website" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="ft" value="{{ form_token() }}">
+      <button type="submit" class="btn-primary rate-send">Send rating</button>
+    </div>
+  </div>
+  <p class="rate-thanks" hidden>Thank you. Your rating has been recorded.</p>
+</form>
+
 <script src="{{ url_for('static', filename='js/main.js') }}?v={{ asset_v('js/main.js') }}"></script>
 {% block scripts %}{% endblock %}
 </body>

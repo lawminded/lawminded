@@ -1179,3 +1179,30 @@ button .ic,a .ic,.offer-link .ic,.blog-link .ic{vertical-align:middle;}
   .nav-search{order:3;flex:1 0 100%;margin:0;}
   .hero.hero--media{padding-top:calc(var(--nav-h) + 1.25rem);}
 }
+
+/* ── Star rating prompt (after a download or a finished guide) ─────────────── */
+.rate-card{position:fixed;right:1.25rem;bottom:1.25rem;z-index:300;width:min(340px,calc(100vw - 2rem));
+  background:var(--card-bg);color:var(--dark);border:1px solid var(--border);border-radius:var(--r-md);
+  box-shadow:var(--shadow-lg);padding:1.15rem 1.25rem 1.2rem;font-family:var(--uf);
+  animation:rateIn .25s cubic-bezier(.22,1,.36,1);}
+.rate-card[hidden],.rate-card [hidden]{display:none;}
+@keyframes rateIn{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+.rate-close{position:absolute;top:.35rem;right:.35rem;width:44px;height:44px;display:grid;place-items:center;
+  background:none;border:none;border-radius:var(--r-sm);color:var(--muted);cursor:pointer;}
+.rate-close:hover{color:var(--dark);background:var(--alt);}
+.rate-title{font-family:var(--hf);font-weight:600;font-size:1rem;margin:0 2rem .7rem 0;line-height:1.35;}
+.rate-stars{display:flex;gap:0;margin-left:-9px;border:0;padding:0;margin:0 0 .2rem;}
+.rate-star{cursor:pointer;color:var(--muted);width:44px;height:44px;display:grid;place-items:center;border-radius:var(--r-sm);}
+/* gold-ink outline keeps a filled star at 3:1 on white; plain gold alone is 2.2:1 */
+.rate-star.on{color:var(--gold-ink);}
+.rate-star.on .ic-star{fill:var(--gold);}
+.rate-star:has(input:focus-visible){outline:2px solid var(--gold-ink);outline-offset:1px;}
+.rate-more{margin-top:.8rem;}
+.rate-label{display:block;font-size:.84rem;color:var(--mid);margin-bottom:.35rem;}
+.rate-more textarea{width:100%;font:inherit;font-size:.9rem;color:var(--dark);background:var(--bg);
+  border:1px solid var(--border);border-radius:var(--r-sm);padding:.55rem .65rem;resize:vertical;}
+.rate-more textarea:focus{outline:2px solid var(--gold);outline-offset:0;border-color:var(--gold);}
+.rate-send{margin-top:.7rem;width:100%;justify-content:center;}
+.rate-thanks{margin:0;padding-right:2rem;font-size:.95rem;}
+@media(max-width:600px){.rate-card{right:1rem;left:1rem;bottom:1rem;width:auto;}}
+@media(prefers-reduced-motion:reduce){.rate-card{animation:none;}}
