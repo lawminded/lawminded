@@ -460,3 +460,16 @@ document.addEventListener('keydown', function (e) {
   });
 })();
 
+
+// Terms and privacy: mark the section being read in the side contents list.
+document.addEventListener('DOMContentLoaded', () => {
+  const links = [...document.querySelectorAll('.doc-toc a')];
+  if (!links.length || !('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      links.forEach(a => a.toggleAttribute('aria-current', a.hash === '#' + e.target.id));
+    });
+  }, { rootMargin: '0px 0px -70% 0px' });   // a heading counts once it reaches the top 30%
+  links.forEach(a => { const h = document.getElementById(a.hash.slice(1)); if (h) io.observe(h); });
+});

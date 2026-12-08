@@ -11,7 +11,7 @@
 </div>
 
 <section>
-  <div class="offer-grid">
+  <div class="offer-grid offer-grid--four">
     {% for s in services %}
     <a class="offer-card" id="{{ s.slug }}" href="{{ url_for('contact_page', service=s.slug) }}">
       <h3>{{ s.name }}</h3>
@@ -23,25 +23,27 @@
 </section>
 
 <section class="section-alt">
-  <div class="legal-body">
-    <h2 class="section-title">From incorporation to your annual filings, one team handles all of it.</h2>
-    <p>You get one named person, a clear list of what we need from you, and a reminder before every due date.</p>
-    <ol>
-      <li><strong>Tell us what you need.</strong> Pick a service above, or describe it in the <a href="{{ url_for('contact_page') }}">contact form</a>.</li>
-      <li><strong>Get a written quote.</strong> A fixed professional fee, with government charges listed separately.</li>
-      <li><strong>Send the documents.</strong> We send a checklist of exactly what is needed from you.</li>
-      <li><strong>We file and keep you updated.</strong> You get the filing receipts (SRNs) and the approved documents as they come through.</li>
-    </ol>
-  </div>
+  <h2 class="section-title">From incorporation to your annual filings, one team handles all of it.</h2>
+  <p class="section-sub">You get one named person, a clear list of what we need from you, and a reminder before every due date.</p>
+  <ol class="svc-steps">
+    <li><h3>Tell us what you need</h3><p>Pick a service above, or describe it in the <a href="{{ url_for('contact_page') }}">contact form</a>.</p></li>
+    <li><h3>Get a written quote</h3><p>A fixed professional fee, with government charges listed separately.</p></li>
+    <li><h3>Send the documents</h3><p>We send a checklist of exactly what is needed from you.</p></li>
+    <li><h3>We file and keep you updated</h3><p>You get the filing receipts (SRNs) and the approved documents as they come through.</p></li>
+  </ol>
 </section>
 
-<div class="legal-body" id="fees">
-  <h2>Fees, refunds and cancellation</h2>
-  {% include '_refund_policy.html' %}
-
-  <h2>What we do not do</h2>
-  <p>Law Minded provides company incorporation, ROC filing and compliance support. We are not a law firm. We do not give legal opinions or represent anyone before a court or tribunal.</p>
-  <p>Full terms are in our <a href="{{ url_for('terms') }}#services">Terms &amp; Conditions</a>.</p>
+<div class="doc-layout doc-layout--aside" id="fees">
+  <div class="legal-body">
+    <h2>Fees, refunds and cancellation</h2>
+    {% include '_refund_policy.html' %}
+  </div>
+  <aside class="svc-aside">
+    <h2>What we do not do</h2>
+    <p>Law Minded provides company incorporation, ROC filing and compliance support. We are not a law firm. We do not give legal opinions or represent anyone before a court or tribunal.</p>
+    <p>Full terms are in our <a href="{{ url_for('terms') }}#services">Terms &amp; Conditions</a>.</p>
+    <a class="btn-primary" href="{{ url_for('contact_page') }}">Get a quote</a>
+  </aside>
 </div>
 
 {% endblock %}

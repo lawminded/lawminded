@@ -9,16 +9,23 @@
   <p>Last updated: {{ current_year }}. This page sets out what we collect and why.</p>
 </div>
 
+<div class="doc-layout">
+  {% set toc = [('who', "Who we are"), ('collect', "What we collect"), ('why', "Why we collect it"), ('cookies', "Cookies"), ('advertising', "Advertising"), ('sharing', "How we share it"), ('security', "How we protect it"), ('retention', "How long we keep it"), ('rights', "Your rights"), ('children', "Children's privacy"), ('changes', "Changes to this policy"), ('contact', "Contact us")] %}
+  <nav class="doc-toc" aria-label="On this page">
+    <p class="doc-toc-title">On this page</p>
+    <ol>{% for id, label in toc %}<li><a href="#{{ id }}">{{ label }}</a></li>{% endfor %}</ol>
+  </nav>
+
 <div class="legal-body">
 
   <div class="legal-tldr">
     <strong>In short:</strong> We only collect the information you choose to give us (like your name and email when you contact us or subscribe). We use it only to reply to you and send updates. We never sell your data. You can ask us to delete your data anytime.
   </div>
 
-  <h2>1. Who We Are</h2>
+  <h2 id="who">1. Who We Are</h2>
   <p>Law Minded ("we", "our", "us") operates the website <strong>lawminded.in</strong>. We are a legal awareness and compliance education platform based in India. This Privacy Policy explains how we handle your personal information when you visit or interact with our website.</p>
 
-  <h2>2. What Information We Collect</h2>
+  <h2 id="collect">2. What Information We Collect</h2>
   <p>We collect only what we need, and only when you give it to us:</p>
   <ul>
     <li><strong>Contact form:</strong> your name, email address, and the message/query you send us.</li>
@@ -28,7 +35,7 @@
   </ul>
   <p>We do <strong>not</strong> ask for sensitive information such as your Aadhaar, PAN, bank details, or passwords. Please never share such details with us.</p>
 
-  <h2>3. Why We Collect It</h2>
+  <h2 id="why">3. Why We Collect It</h2>
   <ul>
     <li>To respond to your questions and contact-form messages.</li>
     <li>To send you compliance updates, new articles, and newsletters (only if you subscribed).</li>
@@ -37,26 +44,26 @@
     <li>To keep the website secure and prevent misuse.</li>
   </ul>
 
-  <h2>4. Cookies</h2>
+  <h2 id="cookies">4. Cookies</h2>
   <p>Cookies are small files stored on your device. We use them to remember your preferences (like light/dark theme), to know you've accepted our cookie notice, and to measure website traffic. We may also use advertising cookies (see below). You can disable cookies in your browser settings, though some features may not work as well.</p>
 
-  <h2>5. Advertising (Google AdSense)</h2>
+  <h2 id="advertising">5. Advertising (Google AdSense)</h2>
   <p>We display ads to keep Law Minded free. We may use <strong>Google AdSense</strong> and similar services, which use cookies to show ads that may be relevant to you. Google may use your visit to this and other sites to personalise ads. You can learn about and opt out of personalised advertising at <strong>google.com/settings/ads</strong>.</p>
 
-  <h2>6. How We Share Your Information</h2>
+  <h2 id="sharing">6. How We Share Your Information</h2>
   <p>We <strong>do not sell, rent, or trade</strong> your personal information. We may share limited data only with:</p>
   <ul>
     <li>Trusted service providers who help us run the website (e.g., email delivery, analytics, advertising), bound to protect your data.</li>
     <li>Authorities, if required by law or to protect our legal rights.</li>
   </ul>
 
-  <h2>7. How We Protect Your Data</h2>
+  <h2 id="security">7. How We Protect Your Data</h2>
   <p>We take reasonable technical and organisational measures to keep your information safe. However, no method of transmission over the internet is 100% secure, and we cannot guarantee absolute security.</p>
 
-  <h2>8. How Long We Keep Your Data</h2>
+  <h2 id="retention">8. How Long We Keep Your Data</h2>
   <p>We keep your information only for as long as necessary for the purposes described above, or as required by law. If you unsubscribe or ask us to delete your data, we will remove it from our active records.</p>
 
-  <h2>9. Your Rights</h2>
+  <h2 id="rights">9. Your Rights</h2>
   <p>You have the right to:</p>
   <ul>
     <li>Ask what personal data we hold about you.</li>
@@ -66,15 +73,16 @@
   </ul>
   <p>To exercise any of these rights, email us at <strong>hello@lawminded.in</strong>.</p>
 
-  <h2>10. Children's Privacy</h2>
+  <h2 id="children">10. Children's Privacy</h2>
   <p>Our website is intended for a general audience and is not directed at children under 13. We do not knowingly collect personal information from children.</p>
 
-  <h2>11. Changes to This Policy</h2>
+  <h2 id="changes">11. Changes to This Policy</h2>
   <p>We may update this Privacy Policy from time to time. The "last updated" date at the top will reflect the latest version. Continued use of the website means you accept the updated policy.</p>
 
-  <h2>12. Contact Us</h2>
+  <h2 id="contact">12. Contact Us</h2>
   <p>If you have any questions about this Privacy Policy or how we handle your data, email us at <strong>hello@lawminded.in</strong>.</p>
 
+</div>
 </div>
 
 {% endblock %}
