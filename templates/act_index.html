@@ -4,6 +4,13 @@
 {% block meta_desc %}The {{ act_title }} by chapter or by section, with a plain-English summary of every section above the exact words of the Act.{% endblock %}
 {% block robots %}{% if view == 'search' %}noindex, follow{% else %}index, follow{% endif %}{% endblock %}
 
+{# Link to a page of the section list or search results, keeping the view and
+   query; defaults (page 1, 25 per page) stay out of the URL. #}
+{% macro page_url(p, n=per) -%}
+{{ url_for('act_index', view='sections' if view == 'sections' else None, q=q or None,
+           per=n if n != page_sizes[0] else None, page=p if p > 1 else None) }}#act-list
+{%- endmacro %}
+
 {% block content %}
 <div class="page-hero">
   <h1>{{ act_title }}</h1>
@@ -14,7 +21,7 @@
 <section>
   <div class="act-wrap">
 
-    <div class="act-tools">
+    <div class="act-tools" id="act-list">
       <nav class="act-views" aria-label="Browse the Act">
         <a href="{{ url_for('act_index') }}"{% if view == 'chapters' %} class="is-active" aria-current="page"{% endif %}>By chapter</a>
         <a href="{{ url_for('act_index', view='sections') }}"{% if view == 'sections' %} class="is-active" aria-current="page"{% endif %}>By section</a>
@@ -27,44 +34,54 @@
       </form>
     </div>
 
-    {% if view == 'search' %}
-      <p class="act-results-count">
-        {% if hits %}{{ hits|length }} section{{ 's' if hits|length != 1 }} mention “{{ q }}”.
-        {% else %}No section mentions “{{ q }}”. Try a section number, or a single word such as “auditor”.{% endif %}
-      </p>
-      {% if hits %}
-      <ol class="act-index act-results">
-        {% for h in hits %}
+    {% if view == 'search' and not count %}
+      <p class="act-results-count">No section mentions “{{ q }}”. Try a section number, or a single word such as “auditor”.</p>
+
+    {% elif view in ('search', 'sections') %}
+      <div class="act-list-bar">
+        <p class="act-results-count">
+          {% if view == 'search' %}{{ count }} section{{ 's' if count != 1 }} mention “{{ q }}”.
+          Showing {{ start + 1 }} to {{ start + items|length }}.
+          {% else %}Sections {{ items[0].section.number }} to {{ items[-1].section.number }}.
+          {{ count }} sections in all.{% endif %}
+        </p>
+        <div class="act-per" role="group" aria-label="Sections per page">
+          <span>Per page</span>
+          {% for n in page_sizes %}
+          <a href="{{ page_url(1, n) }}"{% if n == per %} class="is-active" aria-current="true"{% endif %}>{{ n }}</a>
+          {% endfor %}
+        </div>
+      </div>
+
+      <ol class="act-index{{ ' act-results' if view == 'search' }}">
+        {% for it in items %}
+        {% if view == 'sections' and (loop.first or loop.previtem.chapter.roman != it.chapter.roman) %}
+        <li class="act-group-head">
+          <a href="{{ url_for('act_chapter', slug=it.chapter.slug) }}">Chapter {{ it.chapter.roman }}: {{ it.chapter.title }}</a>
+        </li>
+        {% endif %}
         <li>
-          <a class="act-index-link" href="{{ url_for('act_section', number=h.section.number|lower) }}">
-            <span class="act-index-num">{{ h.section.number }}.</span>
-            <span class="act-index-title">{{ h.section.heading }}
-              <span class="act-result-meta">Chapter {{ h.chapter.roman }}: {{ h.chapter.title }}</span>
-              {% if h.snippet %}<span class="act-result-snippet">{{ h.snippet }}{% if h.snippet|length >= 220 %}…{% endif %}</span>{% endif %}
+          <a class="act-index-link" href="{{ url_for('act_section', number=it.section.number|lower) }}">
+            <span class="act-index-num">{{ it.section.number }}.</span>
+            <span class="act-index-title">{{ it.section.heading }}
+              {% if view == 'search' %}
+              <span class="act-result-meta">Chapter {{ it.chapter.roman }}: {{ it.chapter.title }}</span>
+              {% if it.snippet %}<span class="act-result-snippet">{{ it.snippet }}{% if it.snippet|length >= 220 %}…{% endif %}</span>{% endif %}
+              {% endif %}
             </span>
           </a>
+          {% if it.section.omitted %}<span class="act-omitted">Omitted</span>{% endif %}
         </li>
         {% endfor %}
       </ol>
-      {% endif %}
 
-    {% elif view == 'sections' %}
-      <ol class="act-index">
-        {% for c in chapters %}
-        <li class="act-group-head">
-          <a href="{{ url_for('act_chapter', slug=c.slug) }}">Chapter {{ c.roman }}: {{ c.title }}</a>
-        </li>
-          {% for s in c.sections %}
-          <li>
-            <a class="act-index-link" href="{{ url_for('act_section', number=s.number|lower) }}">
-              <span class="act-index-num">{{ s.number }}.</span>
-              <span class="act-index-title">{{ s.heading }}</span>
-            </a>
-            {% if s.omitted %}<span class="act-omitted">Omitted</span>{% endif %}
-          </li>
-          {% endfor %}
-        {% endfor %}
-      </ol>
+      {% if pages > 1 %}
+      <nav class="act-pager" aria-label="Pages">
+        {% if page > 1 %}<a class="btn-secondary" href="{{ page_url(page - 1) }}" rel="prev">‹ Previous</a>{% else %}<span></span>{% endif %}
+        <span class="act-pager-pos">Page {{ page }} of {{ pages }}</span>
+        {% if page < pages %}<a class="btn-primary" href="{{ page_url(page + 1) }}" rel="next">Next ›</a>{% else %}<span></span>{% endif %}
+      </nav>
+      {% endif %}
 
     {% else %}
       <ol class="act-contents">

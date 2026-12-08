@@ -2030,6 +2030,9 @@ def indexnow_key_file(key):
     abort(404)
 
 
+ACT_PAGE_SIZES = (25, 50, 100)     # the first is the default
+
+
 @app.route('/act/companies-act-2013')
 def act_index():
     """The Act three ways: by chapter (default), every section in one list
@@ -2042,9 +2045,20 @@ def act_index():
     if hits and hits[0]['rank'] == 0:
         return redirect(url_for('act_section', number=hits[0]['section']['number'].lower()))
     view = 'search' if q else ('sections' if request.args.get('view') == 'sections' else 'chapters')
-    return render_template('act_index.html', view=view, q=q, hits=hits,
-                           chapters=act.published_chapters(),
-                           total=len(act.chapters()),
+    chapters = act.published_chapters()
+    # The section list and search results come 25 to a page (owner's default),
+    # or 50 / 100 if the reader asks.
+    items = hits if q else ([{'section': s, 'chapter': c} for c in chapters
+                             for s in c['sections']] if view == 'sections' else [])
+    per = request.args.get('per', type=int)
+    per = per if per in ACT_PAGE_SIZES else ACT_PAGE_SIZES[0]
+    pages = max(1, -(-len(items) // per))
+    page = min(max(request.args.get('page', 1, type=int), 1), pages)
+    start = (page - 1) * per
+    return render_template('act_index.html', view=view, q=q,
+                           items=items[start:start + per], count=len(items),
+                           start=start, per=per, page=page, pages=pages,
+                           page_sizes=ACT_PAGE_SIZES, chapters=chapters,
                            act_title=act.ACT_TITLE,
                            source_note=act.SOURCE_NOTE,
                            authority_note=act.AUTHORITY_NOTE)
