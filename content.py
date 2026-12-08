@@ -509,6 +509,10 @@ SERVICES = [
     {'slug': 'board-paperwork', 'name': 'Board and AGM paperwork',
      'desc': 'Notices, agendas, minutes and resolutions for board meetings and the AGM, '
              'in the form the Act and the Secretarial Standards expect.'},
+    {'slug': 'registrations', 'name': 'Registrations and licences',
+     'desc': 'Udyam (MSME) registration, Shop and Establishment licence (Gumasta), DPIIT '
+             'startup recognition, GST registration and the Import Export Code (IEC) from '
+             'DGFT. We register many more licences and certificates too.'},
 ]
 SERVICE_NAMES = {s['slug']: s['name'] for s in SERVICES}
 
