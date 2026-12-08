@@ -1747,6 +1747,841 @@ SUMMARIES = {
             "Gazette notice. The Tribunal can restore the company if it was carrying on business when it was "
             "struck off, or if restoring it is otherwise just. The company files the order with the Registrar "
             "within thirty days and gets a fresh certificate of incorporation."),
+    '253': ("This section no longer exists. The Insolvency and Bankruptcy Code, 2016 omitted the whole of Chapter"
+            " XIX, on reviving sick companies, with effect from 15 November 2016.\n\n"
+            "It set out when a company counted as sick and could be taken to the Tribunal for revival. A company "
+            "that defaults on its debts now goes through the corporate insolvency resolution process under the "
+            "Code."),
+    '254': ("This section no longer exists. The Insolvency and Bankruptcy Code, 2016 omitted the whole of Chapter"
+            " XIX, on reviving sick companies, with effect from 15 November 2016.\n\n"
+            "It let a sick company or its creditors apply to the Tribunal for revival and rehabilitation. The "
+            "equivalent today is an application to start insolvency resolution under sections 7, 9 or 10 of the "
+            "Code."),
+    '255': ("This section no longer exists. The Insolvency and Bankruptcy Code, 2016 omitted the whole of Chapter"
+            " XIX, on reviving sick companies, with effect from 15 November 2016.\n\n"
+            "It left certain periods out when counting limitation time during revival proceedings. Limitation in "
+            "insolvency matters is now dealt with under the Code."),
+    '256': ("This section no longer exists. The Insolvency and Bankruptcy Code, 2016 omitted the whole of Chapter"
+            " XIX, on reviving sick companies, with effect from 15 November 2016.\n\n"
+            "It provided for an interim administrator to take charge of a sick company. Under the Code, that role"
+            " belongs to the interim resolution professional."),
+    '257': ("This section no longer exists. The Insolvency and Bankruptcy Code, 2016 omitted the whole of Chapter"
+            " XIX, on reviving sick companies, with effect from 15 November 2016.\n\n"
+            "It set up a committee of the sick company's creditors. The Code has its own committee of creditors, "
+            "which votes on the company's resolution plan."),
+    '258': ("This section no longer exists. The Insolvency and Bankruptcy Code, 2016 omitted the whole of Chapter"
+            " XIX, on reviving sick companies, with effect from 15 November 2016.\n\n"
+            "It covered the Tribunal's order on the interim administrator's report. Under the Code, the Tribunal "
+            "admits or rejects an insolvency application and declares a moratorium."),
+    '259': ("This section no longer exists. The Insolvency and Bankruptcy Code, 2016 omitted the whole of Chapter"
+            " XIX, on reviving sick companies, with effect from 15 November 2016.\n\n"
+            "It provided for a company administrator to prepare a revival scheme. Under the Code, a resolution "
+            "professional runs the company during insolvency."),
+    '260': ("This section no longer exists. The Insolvency and Bankruptcy Code, 2016 omitted the whole of Chapter"
+            " XIX, on reviving sick companies, with effect from 15 November 2016.\n\n"
+            "It set out the company administrator's powers and duties. The equivalent powers and duties now "
+            "belong to the resolution professional under the Code."),
+    '261': ("This section no longer exists. The Insolvency and Bankruptcy Code, 2016 omitted the whole of Chapter"
+            " XIX, on reviving sick companies, with effect from 15 November 2016.\n\n"
+            "It dealt with preparing a scheme of revival and rehabilitation. Under the Code, a rescue happens "
+            "through a resolution plan voted on by the committee of creditors."),
+    '262': ("This section no longer exists. The Insolvency and Bankruptcy Code, 2016 omitted the whole of Chapter"
+            " XIX, on reviving sick companies, with effect from 15 November 2016.\n\n"
+            "It covered the Tribunal's sanction of a revival scheme. The Tribunal now approves resolution plans "
+            "under section 31 of the Code."),
+    '263': ("This section no longer exists. The Insolvency and Bankruptcy Code, 2016 omitted the whole of Chapter"
+            " XIX, on reviving sick companies, with effect from 15 November 2016.\n\n"
+            "It made a sanctioned revival scheme binding on the company and its creditors. Under section 31 of "
+            "the Code, an approved resolution plan binds the company, its creditors, employees, guarantors and "
+            "other stakeholders."),
+    '264': ("This section no longer exists. The Insolvency and Bankruptcy Code, 2016 omitted the whole of Chapter"
+            " XIX, on reviving sick companies, with effect from 15 November 2016.\n\n"
+            "It dealt with carrying out a sanctioned revival scheme. Carrying out a resolution plan is now "
+            "governed by the plan itself and the Code."),
+    '265': ("This section no longer exists. The Insolvency and Bankruptcy Code, 2016 omitted the whole of Chapter"
+            " XIX, on reviving sick companies, with effect from 15 November 2016.\n\n"
+            "It let the Tribunal wind up a company when the administrator reported that revival was not possible."
+            " Under the Code, a company whose resolution fails goes into liquidation under section 33."),
+    '266': ("This section no longer exists. The Insolvency and Bankruptcy Code, 2016 omitted the whole of Chapter"
+            " XIX, on reviving sick companies, with effect from 15 November 2016.\n\n"
+            "It let the Tribunal make delinquent directors and officers of a sick company pay damages. Liability "
+            "for fraudulent and wrongful trading now sits in section 66 of the Code, and section 340 of this Act "
+            "still covers delinquent directors in a winding up."),
+    '267': ("This section no longer exists. The Insolvency and Bankruptcy Code, 2016 omitted the whole of Chapter"
+            " XIX, on reviving sick companies, with effect from 15 November 2016.\n\n"
+            "It made certain acts during revival proceedings punishable. Offences in insolvency proceedings are "
+            "now set out in the Code."),
+    '268': ("This section no longer exists. The Insolvency and Bankruptcy Code, 2016 omitted the whole of Chapter"
+            " XIX, on reviving sick companies, with effect from 15 November 2016.\n\n"
+            "It barred civil courts from hearing matters that belonged to the revival process. The Code has its "
+            "own bar on civil court jurisdiction."),
+    '269': ("This section no longer exists. The Insolvency and Bankruptcy Code, 2016 omitted the whole of Chapter"
+            " XIX, on reviving sick companies, with effect from 15 November 2016.\n\n"
+            "It created a Rehabilitation and Insolvency Fund, paid into by companies, to fund revivals. The Code "
+            "set up the Insolvency and Bankruptcy Fund under section 224 in its place."),
+    '270': ("This opens Part I of the chapter, which governs winding up by the Tribunal.\n\n"
+            "Winding up because a company cannot pay its debts is no longer here. Since 2016 that happens under "
+            "the Insolvency and Bankruptcy Code. What remains in this Act is winding up on the other grounds "
+            "listed in section 271."),
+    '271': ("The grounds on which the Tribunal can wind up a company: the company passes a special resolution "
+            "asking for it; it has acted against India's sovereignty, security, public order, decency or "
+            "morality; on the Registrar's application, it was run fraudulently or formed for a fraudulent "
+            "purpose; it has not filed its financial statements or annual returns for five years in a row; or the"
+            " Tribunal thinks it just and equitable.\n\n"
+            "Inability to pay debts is not on the list. That ground moved to the Insolvency and Bankruptcy Code "
+            "in 2016."),
+    '272': ("Who can file a winding up petition: the company, its contributories (members liable to pay towards "
+            "its debts), the Registrar, a person authorised by the Central Government and, where the ground is a "
+            "threat to sovereignty or public order, the Central or a State Government.\n\n"
+            "A contributory can petition even with fully paid shares, if they have held the shares for at least "
+            "six of the eighteen months before the winding up, or inherited them. The Registrar needs the Central"
+            " Government's sanction. A company's own petition must come with a statement of affairs, and every "
+            "petition is copied to the Registrar, who gives views within sixty days."),
+    '273': ("What the Tribunal can do with a winding up petition: dismiss it, pass interim orders, appoint a "
+            "provisional liquidator, order the winding up, or make any other order. It must decide within ninety "
+            "days of the petition.\n\n"
+            "It cannot refuse winding up only because the assets are fully mortgaged or there are none. On a just"
+            " and equitable petition, it can refuse if another remedy is available and the petitioners are being "
+            "unreasonable in insisting on winding up."),
+    '274': ("If someone other than the company files the petition and there is a prima facie case, the Tribunal "
+            "directs the company to file objections and a statement of affairs within thirty days, extendable by "
+            "thirty more. A company that does not file loses the right to oppose the petition.\n\n"
+            "Once winding up is ordered, the directors must hand the liquidator audited books of account up to "
+            "the date of the order within thirty days. Breach: up to six months in prison or a fine of twenty-"
+            "five thousand to five lakh rupees, or both."),
+    '275': ("When it orders winding up, the Tribunal appoints a Company Liquidator. The provisional liquidator "
+            "and the Company Liquidator are chosen from insolvency professionals registered under the Insolvency "
+            "and Bankruptcy Code.\n\n"
+            "The Tribunal sets the liquidator's terms and fee by the work involved, their experience and the size"
+            " of the company. Within seven days of appointment the liquidator must declare any conflict of "
+            "interest, a duty that lasts the whole term."),
+    '276': ("The Tribunal can remove a liquidator for misconduct, fraud, misfeasance, professional incompetence, "
+            "failure to take due care, inability to act, or a conflict of interest, after a hearing and with "
+            "recorded reasons.\n\n"
+            "If a liquidator dies, resigns or is removed, the work goes to another. A liquidator who causes the "
+            "company loss through fraud or lack of care can be made to pay for it."),
+    '277': ("Within seven days of a winding up or provisional liquidator order, the Tribunal tells the liquidator"
+            " and the Registrar. The Registrar publishes it in the Gazette and, for a listed company, tells the "
+            "stock exchanges. The order acts as a notice of discharge to officers, employees and workmen, unless "
+            "the business carries on.\n\n"
+            "Within three weeks the liquidator applies for a winding up committee made up of the Official "
+            "Liquidator, a nominee of the secured creditors and a professional named by the Tribunal. It oversees"
+            " the sale of assets, claims and payouts. The liquidator reports to the Tribunal every month, and the"
+            " committee approves the final report on which the company is dissolved."),
+    '278': ("A winding up order works for the benefit of every creditor and contributory, as if all of them had "
+            "filed the petition together, whoever actually filed it."),
+    '279': ("Once a winding up order is made or a provisional liquidator appointed, no suit or legal proceeding "
+            "can be started or continued by or against the company without the Tribunal's leave. The Tribunal has"
+            " to decide a leave application within sixty days.\n\n"
+            "Appeals already pending before the Supreme Court or a High Court are not affected."),
+    '280': ("Gives the Tribunal jurisdiction, overriding other laws, over every suit, proceeding and claim by or "
+            "against a company in winding up, including its branches in India, applications under section 233, "
+            "and every question of law, fact or priority arising in the winding up, whether it arose before or "
+            "after the winding up order."),
+    '281': ("Within sixty days of the order, the liquidator reports to the Tribunal on the company's assets "
+            "(valued by registered valuers), capital, liabilities and creditors, debts owed to it, guarantees, "
+            "contributories, intellectual property, contracts, group companies and pending cases.\n\n"
+            "The report also says how the company was formed, whether anyone committed fraud in forming or "
+            "running it, and whether the business is viable or how to get the most for its assets. Creditors and "
+            "contributories can inspect it."),
+    '282': ("On the liquidator's report, the Tribunal fixes a deadline for completing the winding up and "
+            "dissolving the company, and can revise it if carrying on would not be worthwhile.\n\n"
+            "It can order the company or its assets sold, as a going concern or in parts, with a sale committee "
+            "to help. Where fraud is reported, it orders an investigation under section 210 and can then act "
+            "against those responsible or have the liquidator file a criminal complaint."),
+    '283': ("Once winding up is ordered or a provisional liquidator appointed, the liquidator takes custody of "
+            "all the company's property and claims and protects them. From the date of the order, the company's "
+            "property is treated as being in the Tribunal's custody.\n\n"
+            "The Tribunal can order contributories, bankers, agents, officers and employees to hand over any "
+            "money, property or books that belong to the company."),
+    '284': ("Promoters, directors, officers and employees, past and present, must cooperate fully with the "
+            "liquidator. If someone does not, the liquidator can ask the Tribunal to order them to comply."),
+    '285': ("After the winding up order, the Tribunal settles the list of contributories (present and past "
+            "members who may have to pay towards the company's debts) and applies the assets to its liabilities."
+            "\n\n"
+            "A past member does not pay if they left a year or more before the winding up, for debts incurred "
+            "after they left, or if present members can cover it. In a company limited by shares nobody pays more"
+            " than the amount unpaid on their shares; in one limited by guarantee, nobody pays more than the "
+            "amount they guaranteed."),
+    '286': ("In a limited company where a director or manager has unlimited liability under the Act, that person "
+            "may have to contribute beyond what an ordinary member pays, as if the company were unlimited.\n\n"
+            "Not if they left office a year or more before the winding up, not for debts incurred after they "
+            "left, and only if the Tribunal finds it necessary to meet the company's debts and the costs of the "
+            "winding up."),
+    '287': ("The Tribunal can set up an advisory committee of up to twelve creditors, contributories or others to"
+            " advise the liquidator and report to the Tribunal.\n\n"
+            "The liquidator calls a meeting of creditors and contributories within thirty days of the order so "
+            "the Tribunal can choose the members. The committee can inspect the books and assets, and the "
+            "liquidator chairs its meetings."),
+    '288': ("The liquidator reports to the Tribunal on the progress of the winding up regularly, and at least at "
+            "the end of every quarter. The Tribunal can review and change its own orders on the liquidator's "
+            "application."),
+    '289': ("This section no longer exists. It was omitted by the Insolvency and Bankruptcy Code, 2016, with "
+            "effect from 15 November 2016.\n\n"
+            "It let the Tribunal, on application, stay winding up proceedings. There is no replacement in this "
+            "Act."),
+    '290': ("The Company Liquidator's powers in a winding up by the Tribunal, all under the Tribunal's overall "
+            "control.\n\n"
+            "The liquidator can carry on the business as far as needed for a better winding up, sell the "
+            "company's property by auction or private sale or sell the whole undertaking as a going concern, "
+            "borrow against the assets, sue and defend cases in the company's name, settle claims and pay out the"
+            " proceeds in the order of priority the Act sets, and hire professionals. The liquidator can also "
+            "sign documents and cheques for the company and ask the Tribunal for directions."),
+    '291': ("With the Tribunal's sanction, the liquidator can appoint chartered accountants, company secretaries,"
+            " cost accountants, lawyers or other professionals to help. Each must disclose any conflict of "
+            "interest to the Tribunal straight away."),
+    '292': ("In handling and distributing the assets, the liquidator must take into account directions from "
+            "creditors or contributories in general meeting and from the advisory committee. Where they conflict,"
+            " the general meeting wins.\n\n"
+            "The liquidator can call meetings to find out their wishes, and must call one when a tenth in value "
+            "of the creditors or contributories asks in writing. Anyone unhappy with a liquidator's decision can "
+            "ask the Tribunal to confirm, reverse or change it."),
+    '293': ("The liquidator keeps proper books recording meetings and other prescribed matters. Any creditor or "
+            "contributory can inspect them, subject to the Tribunal's control."),
+    '294': ("The liquidator keeps proper accounts of receipts and payments and presents them to the Tribunal at "
+            "least twice a year. The Tribunal has them audited.\n\n"
+            "The audited accounts go to the Tribunal and the Registrar, where creditors, contributories and other"
+            " interested people can inspect them, and to the Central or State Government for a government "
+            "company. A printed copy or summary is posted to every creditor and contributory unless the Tribunal "
+            "excuses it."),
+    '295': ("After the winding up order, the Tribunal can order any contributory to pay money they owe the "
+            "company, apart from calls on shares.\n\n"
+            "In an unlimited company the contributory can set off money the company owes them on separate "
+            "dealings, but not unpaid dividends or profits. Once all creditors are paid in full, any company can "
+            "set off money it owes a contributory against later calls."),
+    '296': ("After a winding up order, the Tribunal can make calls on the contributories, up to the limit of "
+            "their liability, to raise what is needed to pay the company's debts and the costs of the winding up,"
+            " and order the calls to be paid."),
+    '297': ("The Tribunal settles the rights of contributories among themselves and distributes any money left "
+            "over to the people entitled to it."),
+    '298': ("If the company's assets are not enough to pay its liabilities, the Tribunal decides the order in "
+            "which the costs and expenses of the winding up are paid out of them."),
+    '299': ("Once a provisional liquidator is appointed or winding up ordered, the Tribunal can summon any "
+            "officer, or anyone thought to hold the company's property or papers, to owe it money, or to know "
+            "about its affairs, and examine them on oath.\n\n"
+            "If it finds that someone owes the company money or holds its property, it can order them to pay or "
+            "hand it over, and the order is enforced like a civil court decree. Failing to turn up without "
+            "reasonable cause can draw costs."),
+    '300': ("When the liquidator reports that someone committed fraud in forming or running the company, the "
+            "Tribunal can order that person to appear and be examined on oath about the company's formation, its "
+            "business and their own conduct.\n\n"
+            "The person gets a copy of the report and may bring a chartered accountant, company secretary, cost "
+            "accountant or lawyer. The written notes of the examination can be used as evidence against them, and"
+            " creditors and contributories can inspect them. A person cleared of the charges can be awarded "
+            "costs."),
+    '301': ("If a contributory, or someone holding the company's property or papers, is about to leave India, "
+            "abscond, or hide property to avoid paying calls or being examined, the Tribunal can have them "
+            "detained and their books, papers and movable property seized, before or after the winding up order."),
+    '302': ("Once the company's affairs are fully wound up, the liquidator applies to the Tribunal, which orders "
+            "the company dissolved from the date of the order. The Tribunal can also order dissolution where it "
+            "is just and reasonable.\n\n"
+            "Within thirty days a copy of the order goes to the Registrar, who records the dissolution."),
+    '303': ("Winding up orders made by courts before this Act came into force are unaffected, and appeals against"
+            " them go to whichever authority could hear them before.\n\n"
+            "Part II of this chapter, on voluntary winding up (sections 304 to 323), was omitted by the "
+            "Insolvency and Bankruptcy Code, 2016. Voluntary winding up now happens under section 59 of the Code."),
+    '304': ("This section no longer exists. The Insolvency and Bankruptcy Code, 2016 omitted all of Part II of "
+            "this chapter, on voluntary winding up, with effect from 15 November 2016.\n\n"
+            "It set out when a company could wind itself up voluntarily. A solvent company that wants to close "
+            "itself down now goes through voluntary liquidation under section 59 of the Code."),
+    '305': ("This section no longer exists. The Insolvency and Bankruptcy Code, 2016 omitted all of Part II of "
+            "this chapter, on voluntary winding up, with effect from 15 November 2016.\n\n"
+            "It required the directors to declare that the company could pay its debts before a voluntary winding"
+            " up. A solvent company that wants to close itself down now goes through voluntary liquidation under "
+            "section 59 of the Code."),
+    '306': ("This section no longer exists. The Insolvency and Bankruptcy Code, 2016 omitted all of Part II of "
+            "this chapter, on voluntary winding up, with effect from 15 November 2016.\n\n"
+            "It covered the meeting of creditors in a voluntary winding up. A solvent company that wants to close"
+            " itself down now goes through voluntary liquidation under section 59 of the Code."),
+    '307': ("This section no longer exists. The Insolvency and Bankruptcy Code, 2016 omitted all of Part II of "
+            "this chapter, on voluntary winding up, with effect from 15 November 2016.\n\n"
+            "It required the resolution to wind up voluntarily to be published. A solvent company that wants to "
+            "close itself down now goes through voluntary liquidation under section 59 of the Code."),
+    '308': ("This section no longer exists. The Insolvency and Bankruptcy Code, 2016 omitted all of Part II of "
+            "this chapter, on voluntary winding up, with effect from 15 November 2016.\n\n"
+            "It fixed the date on which a voluntary winding up began. A solvent company that wants to close "
+            "itself down now goes through voluntary liquidation under section 59 of the Code."),
+    '309': ("This section no longer exists. The Insolvency and Bankruptcy Code, 2016 omitted all of Part II of "
+            "this chapter, on voluntary winding up, with effect from 15 November 2016.\n\n"
+            "It set out what happened to the company's business and status once a voluntary winding up began. A "
+            "solvent company that wants to close itself down now goes through voluntary liquidation under section"
+            " 59 of the Code."),
+    '310': ("This section no longer exists. The Insolvency and Bankruptcy Code, 2016 omitted all of Part II of "
+            "this chapter, on voluntary winding up, with effect from 15 November 2016.\n\n"
+            "It covered appointing the Company Liquidator in a voluntary winding up. A solvent company that wants"
+            " to close itself down now goes through voluntary liquidation under section 59 of the Code."),
+    '311': ("This section no longer exists. The Insolvency and Bankruptcy Code, 2016 omitted all of Part II of "
+            "this chapter, on voluntary winding up, with effect from 15 November 2016.\n\n"
+            "It covered removing a liquidator in a voluntary winding up and filling a vacancy. A solvent company "
+            "that wants to close itself down now goes through voluntary liquidation under section 59 of the Code."),
+    '312': ("This section no longer exists. The Insolvency and Bankruptcy Code, 2016 omitted all of Part II of "
+            "this chapter, on voluntary winding up, with effect from 15 November 2016.\n\n"
+            "It required the Registrar to be told of the liquidator's appointment. A solvent company that wants "
+            "to close itself down now goes through voluntary liquidation under section 59 of the Code."),
+    '313': ("This section no longer exists. The Insolvency and Bankruptcy Code, 2016 omitted all of Part II of "
+            "this chapter, on voluntary winding up, with effect from 15 November 2016.\n\n"
+            "It ended the Board's powers once a liquidator was appointed. A solvent company that wants to close "
+            "itself down now goes through voluntary liquidation under section 59 of the Code."),
+    '314': ("This section no longer exists. The Insolvency and Bankruptcy Code, 2016 omitted all of Part II of "
+            "this chapter, on voluntary winding up, with effect from 15 November 2016.\n\n"
+            "It set out the liquidator's powers and duties in a voluntary winding up. A solvent company that "
+            "wants to close itself down now goes through voluntary liquidation under section 59 of the Code."),
+    '315': ("This section no longer exists. The Insolvency and Bankruptcy Code, 2016 omitted all of Part II of "
+            "this chapter, on voluntary winding up, with effect from 15 November 2016.\n\n"
+            "It allowed committees to be appointed in a voluntary winding up. A solvent company that wants to "
+            "close itself down now goes through voluntary liquidation under section 59 of the Code."),
+    '316': ("This section no longer exists. The Insolvency and Bankruptcy Code, 2016 omitted all of Part II of "
+            "this chapter, on voluntary winding up, with effect from 15 November 2016.\n\n"
+            "It required the liquidator to report on the progress of the winding up. A solvent company that wants"
+            " to close itself down now goes through voluntary liquidation under section 59 of the Code."),
+    '317': ("This section no longer exists. The Insolvency and Bankruptcy Code, 2016 omitted all of Part II of "
+            "this chapter, on voluntary winding up, with effect from 15 November 2016.\n\n"
+            "It let the liquidator report to the Tribunal so that people could be examined. A solvent company "
+            "that wants to close itself down now goes through voluntary liquidation under section 59 of the Code."),
+    '318': ("This section no longer exists. The Insolvency and Bankruptcy Code, 2016 omitted all of Part II of "
+            "this chapter, on voluntary winding up, with effect from 15 November 2016.\n\n"
+            "It covered the final meeting and the dissolution of the company. A solvent company that wants to "
+            "close itself down now goes through voluntary liquidation under section 59 of the Code."),
+    '319': ("This section no longer exists. The Insolvency and Bankruptcy Code, 2016 omitted all of Part II of "
+            "this chapter, on voluntary winding up, with effect from 15 November 2016.\n\n"
+            "It let the liquidator accept shares in another company as payment when selling the company's "
+            "property. A solvent company that wants to close itself down now goes through voluntary liquidation "
+            "under section 59 of the Code."),
+    '320': ("This section no longer exists. The Insolvency and Bankruptcy Code, 2016 omitted all of Part II of "
+            "this chapter, on voluntary winding up, with effect from 15 November 2016.\n\n"
+            "It covered how the company's property was distributed. A solvent company that wants to close itself "
+            "down now goes through voluntary liquidation under section 59 of the Code."),
+    '321': ("This section no longer exists. The Insolvency and Bankruptcy Code, 2016 omitted all of Part II of "
+            "this chapter, on voluntary winding up, with effect from 15 November 2016.\n\n"
+            "It set out when an arrangement bound the company and its creditors. A solvent company that wants to "
+            "close itself down now goes through voluntary liquidation under section 59 of the Code."),
+    '322': ("This section no longer exists. The Insolvency and Bankruptcy Code, 2016 omitted all of Part II of "
+            "this chapter, on voluntary winding up, with effect from 15 November 2016.\n\n"
+            "It let the liquidator or others ask the Tribunal to decide questions arising in the winding up. A "
+            "solvent company that wants to close itself down now goes through voluntary liquidation under section"
+            " 59 of the Code."),
+    '323': ("This section no longer exists. The Insolvency and Bankruptcy Code, 2016 omitted all of Part II of "
+            "this chapter, on voluntary winding up, with effect from 15 November 2016.\n\n"
+            "It covered the costs of a voluntary winding up. A solvent company that wants to close itself down "
+            "now goes through voluntary liquidation under section 59 of the Code."),
+    '324': ("In any winding up, every kind of claim against the company can be proved: debts due now or in "
+            "future, certain or contingent, and claims for damages. Where a claim depends on a contingency or has"
+            " no fixed value, a fair estimate of its value is made."),
+    '325': ("This section no longer exists. It was omitted by the Insolvency and Bankruptcy Code, 2016, with "
+            "effect from 15 November 2016.\n\n"
+            "It applied the insolvency rules to the winding up of insolvent companies. Insolvent companies are "
+            "now dealt with under the Code."),
+    '326': ("The debts paid first in a winding up under this Act. Workmen's dues come first, ranking equally with"
+            " the part of a secured creditor's debt equal to the workmen's share of the security.\n\n"
+            "Wages and accrued holiday pay owed to workmen for the two years before the winding up order are paid"
+            " ahead of even secured creditors, within thirty days of the assets being sold. Workmen's dues "
+            "include wages, holiday pay, injury compensation, and provident, pension and gratuity fund dues.\n\n"
+            "This order of payment does not apply to a liquidation under the Insolvency and Bankruptcy Code, "
+            "which has its own."),
+    '327': ("Next in line after section 326: government taxes, cesses and rates that fell due in the twelve "
+            "months before the relevant date, employees' salary for up to four months within that year, accrued "
+            "holiday pay, ESI contributions, workmen's compensation, provident, pension and gratuity fund dues, "
+            "and the cost of certain investigations.\n\n"
+            "These rank equally among themselves, are paid in full if the assets allow and cut down "
+            "proportionately if not, and come ahead of debenture holders with a floating charge. Like section "
+            "326, it does not apply to a liquidation under the Insolvency and Bankruptcy Code."),
+    '328': ("Fraudulent preference. If, in the six months before the winding up application, a company does "
+            "something that puts one creditor, surety or guarantor in a better position than they would otherwise"
+            " have had in a liquidation, the Tribunal can undo it.\n\n"
+            "It can declare such a transfer of property, delivery of goods or payment invalid and restore the "
+            "position."),
+    '329': ("A transfer of property or delivery of goods made in the year before a winding up petition is void "
+            "against the liquidator, unless it was made in the ordinary course of business or to a buyer or "
+            "lender acting in good faith and for value."),
+    '330': ("A company's transfer of all its property to trustees for the benefit of all its creditors is void."),
+    '331': ("Where a transaction is set aside as a fraudulent preference under section 328 and it benefited "
+            "someone with an interest in property mortgaged for the company's debt, that person is treated as if "
+            "they had personally guaranteed the debt, up to the lower of the mortgage amount and the value of "
+            "their interest.\n\n"
+            "The Tribunal can also settle disputes between the creditor who was paid and a surety or guarantor, "
+            "and bring the guarantor in as a party."),
+    '332': ("A floating charge created in the twelve months before a winding up is invalid unless the company was"
+            " solvent right after creating it. It survives only for cash actually paid to the company for the "
+            "charge, with interest at five per cent a year or the notified rate."),
+    '333': ("The liquidator can, with the Tribunal's leave, give up property that is more burden than benefit: "
+            "land with onerous covenants, shares, unsaleable property and unprofitable contracts. This must be "
+            "done within twelve months of the winding up starting, or of the liquidator learning of the property."
+            "\n\n"
+            "The disclaimer ends the company's rights and liabilities in the property from that date. Anyone "
+            "interested can push the liquidator to decide within twenty-eight days, failing which a contract is "
+            "treated as adopted. The Tribunal can vest disclaimed property in someone else, and anyone who loses "
+            "out can claim damages as a creditor."),
+    '334': ("In a winding up by the Tribunal, any disposal of the company's property, any transfer of its shares "
+            "and any change in its members' status after the winding up starts is void, unless the Tribunal "
+            "orders otherwise."),
+    '335': ("In a winding up by the Tribunal, any attachment, distress or execution against the company's "
+            "property, and any sale of its property, made after the winding up starts without the Tribunal's "
+            "leave is void.\n\n"
+            "This does not apply to recovering taxes or other government dues."),
+    '336': ("Offences by officers of a company in winding up. They include not disclosing or handing over the "
+            "company's property, books and papers to the liquidator; in the twelve months before the winding up "
+            "or after it, hiding or removing property worth a thousand rupees or more, falsifying or destroying "
+            "books, or getting goods on credit by fraud; leaving material facts out of statements; and inventing "
+            "losses or expenses to explain away property.\n\n"
+            "The punishment is three to five years in prison and a fine of one to three lakh rupees. It is a "
+            "defence to prove there was no intent to defraud or conceal. Anyone who knowingly takes property "
+            "pawned in this way is punished too."),
+    '337': ("An officer of a company later wound up by the Tribunal who got credit for the company by fraud, gave"
+            " away, transferred or charged its property to defraud creditors, or hid its property around an "
+            "unpaid judgment, faces one to three years in prison and a fine of one to three lakh rupees."),
+    '338': ("If a company being wound up did not keep proper books of account for the two years before the "
+            "winding up (or since incorporation, if shorter), every officer in default faces one to three years "
+            "in prison and a fine of one to three lakh rupees, unless they show they acted honestly and the "
+            "default was excusable.\n\n"
+            "Proper books mean day-to-day records of cash received and paid and, for a trading business, yearly "
+            "stock-takings and records of goods bought and sold."),
+    '339': ("If the winding up shows the business was carried on to defraud creditors or for any fraudulent "
+            "purpose, the Tribunal can declare the directors, managers, officers and anyone knowingly involved "
+            "personally liable, without limit, for the company's debts.\n\n"
+            "The liquidator, a creditor or a contributory applies. The Tribunal can secure the liability as a "
+            "charge on money the company owes them, and everyone knowingly involved also faces action for fraud "
+            "under section 447."),
+    '340': ("In a winding up, if a promoter, director, manager, liquidator or officer has misapplied or kept the "
+            "company's money or property, or committed misfeasance or breach of trust, the Tribunal can order "
+            "them to repay it with interest or pay compensation.\n\n"
+            "The liquidator, a creditor or a contributory must apply within five years of the winding up order, "
+            "the liquidator's appointment or the wrongdoing, whichever is longest. Possible criminal liability "
+            "does not stop it."),
+    '341': ("Where the Tribunal makes a declaration under section 339 or an order under section 340 against a "
+            "firm or a body corporate, it can make the same declaration or order against anyone who was a partner"
+            " in that firm, or a director of that body corporate, at the relevant time."),
+    '342': ("If, during a winding up by the Tribunal, it appears that a past or present officer or member has "
+            "committed an offence in relation to the company, the Tribunal can direct the liquidator to prosecute"
+            " or to refer the matter to the Registrar. It can act on anyone's application or on its own.\n\n"
+            "The liquidator and every past or present officer and agent of the company must give all the help "
+            "they reasonably can with the prosecution. Agent here includes the company's bankers, legal advisers "
+            "and auditors."),
+    '343': ("With the Tribunal's sanction, the Company Liquidator in a winding up by the Tribunal can pay any "
+            "class of creditors in full, make a compromise or arrangement with creditors, and settle calls, debts"
+            " and claims between the company and its contributories or debtors, taking security and giving a full"
+            " discharge.\n\n"
+            "Rules can let the liquidator do some of this without sanction. Any creditor or contributory can ask "
+            "the Tribunal to review how the liquidator uses these powers."),
+    '344': ("While a company is being wound up, every invoice, order for goods and business letter issued in its "
+            "name must state that it is being wound up.\n\n"
+            "If this is not done, the company and every officer, liquidator, receiver or manager who wilfully "
+            "allows it faces a fine of fifty thousand to three lakh rupees."),
+    '345': ("In a winding up, the books and papers of the company and of its liquidator are treated as prima "
+            "facie evidence of what they record, as between the contributories."),
+    '346': ("After a winding up order, any creditor or contributory can inspect the company's books and papers, "
+            "but only as the rules allow. This does not limit the rights of the Central or State Governments, "
+            "their officers, or anyone acting under their authority."),
+    '347': ("When a company has been fully wound up and is about to be dissolved, its books and papers, and the "
+            "liquidator's, are disposed of as the Tribunal directs. Five years after dissolution, nobody is "
+            "responsible if a book or paper cannot be produced.\n\n"
+            "The Central Government can make rules stopping these records being destroyed for a period. Breaking "
+            "those rules carries a fine of up to fifty thousand rupees."),
+    '348': ("If a winding up is not finished within a year, the Company Liquidator files an audited statement on "
+            "its progress with the Tribunal within two months, and again at least once a year until it ends. A "
+            "copy goes to the Registrar and, for a government company, to the government that holds shares.\n\n"
+            "A creditor or contributory can inspect the statement and take copies on paying a fee. Falsely "
+            "claiming to be one is an offence. A liquidator who is an insolvency professional and defaults is "
+            "treated as having broken the Insolvency and Bankruptcy Code."),
+    '349': ("Every Official Liquidator pays the money received in that role into the public account of India in "
+            "the Reserve Bank of India, as and when the rules require."),
+    '350': ("A Company Liquidator deposits money received in that role into a special account in a scheduled "
+            "bank, or another bank the Tribunal permits.\n\n"
+            "A liquidator who keeps more than five thousand rupees (or the amount the Tribunal allows) for more "
+            "than ten days, without a good explanation, pays interest at twelve per cent a year and a penalty, "
+            "bears the costs of the default, and can lose some or all of their fee or be removed."),
+    '351': ("Neither the Official Liquidator nor the Company Liquidator may put money received in that role into "
+            "a private bank account."),
+    '352': ("Dividends due to creditors that stay unpaid for six months, and money due to contributories that "
+            "stays undistributed for six months, go into a special Company Liquidation Dividend and Undistributed"
+            " Assets Account in a scheduled bank. Whatever is left on dissolution goes in too, with a statement "
+            "to the Registrar of who is entitled to what.\n\n"
+            "A person entitled can claim from the Registrar, who must settle the claim within sixty days. Money "
+            "unclaimed for fifteen years passes to the Central Government, but can still be claimed. A liquidator"
+            " who holds back money pays interest at twelve per cent a year and a penalty."),
+    '353': ("If a Company Liquidator fails to file a return, account or notice the law requires, and does not put"
+            " it right within fourteen days of being served a notice, the Tribunal can order them to do so on the"
+            " application of a contributory, a creditor or the Registrar. The liquidator can be made to pay the "
+            "costs of the application, on top of any other penalty."),
+    '354': ("In any winding up matter, the Tribunal can take account of what the creditors or contributories "
+            "want, and can order meetings to find out, with a chairperson who reports the result.\n\n"
+            "Creditors' wishes are weighed by the value of each one's debt. Contributories' wishes are weighed by"
+            " the number of votes each can cast."),
+    '355': ("An affidavit needed under this chapter can be sworn in India before any court, tribunal, judge or "
+            "person authorised to take affidavits. Abroad, it can be sworn before a court, judge or authorised "
+            "person in that country, or before an Indian diplomatic or consular officer. Courts in India take "
+            "judicial notice of their seals and signatures."),
+    '356': ("Within two years of a company's dissolution, the Tribunal can declare the dissolution void, on the "
+            "application of the liquidator or anyone else with an interest. Proceedings can then go on as if the "
+            "company had never been dissolved.\n\n"
+            "Within thirty days, the Tribunal sends a copy of the order to the Registrar, and the applicant files"
+            " a certified copy too."),
+    '357': ("A winding up by the Tribunal is treated as starting when the winding up petition is presented, not "
+            "when the order is made."),
+    '358': ("When working out the limitation period for a suit or application by a company being wound up by the "
+            "Tribunal, the time from the start of the winding up until one year after the winding up order is "
+            "left out. This applies despite the Limitation Act, 1963."),
+    '359': ("This opens Part IV of the chapter, on Official Liquidators. The Central Government can appoint as "
+            "many Official Liquidators, and Joint, Deputy and Assistant Official Liquidators, as it needs for "
+            "winding up by the Tribunal.\n\n"
+            "They are whole-time officers of the Central Government, which pays their salary and allowances."),
+    '360': ("The Official Liquidator has the powers and duties the Central Government prescribes. They can also "
+            "use any power a Company Liquidator has under the Act, and can conduct inquiries or investigations "
+            "into matters arising in a winding up when the Tribunal or the Central Government directs."),
+    '361': ("Summary liquidation. Where a company to be wound up has assets with a book value of up to one crore "
+            "rupees and belongs to a prescribed class, the Central Government can order it wound up by summary "
+            "procedure and appoint the Official Liquidator.\n\n"
+            "The Official Liquidator takes custody of the assets and reports within thirty days, including on any"
+            " fraud in forming or running the company. If fraud is found, the government can order a further "
+            "investigation and then have the winding up continue under the normal procedure in Part I."),
+    '362': ("In a summary liquidation, the Official Liquidator sells all the company's assets within sixty days "
+            "of appointment. Within thirty days, they also give notice to the company's debtors and "
+            "contributories to pay what they owe within thirty days.\n\n"
+            "If a debtor does not pay, the Central Government can make orders on the Official Liquidator's "
+            "application. Money recovered goes into the public account under section 349."),
+    '363': ("In a summary liquidation, the Official Liquidator asks the creditors, within thirty days of "
+            "appointment, to prove their claims within thirty days. They then prepare a list of claims and tell "
+            "each creditor which claims were accepted or rejected, with written reasons."),
+    '364': ("A creditor unhappy with the Official Liquidator's decision on their claim can appeal to the Central "
+            "Government within thirty days. The government can dismiss the appeal or change the decision.\n\n"
+            "The Official Liquidator pays the accepted claims. At any stage, the government can refer the matter "
+            "to the Tribunal."),
+    '365': ("Once satisfied that the company is fully wound up, the Official Liquidator sends a final report to "
+            "the Central Government, and also to the Tribunal if the matter was referred to it. The government or"
+            " the Tribunal then orders the company dissolved, and the Registrar strikes its name off and "
+            "publishes a notice."),
+    '366': ("Chapter XXI lets other kinds of business register as companies under this Act: partnership firms, "
+            "LLPs, cooperative societies, societies and other entities formed under other laws, with two or more "
+            "members. They can register as unlimited, limited by shares or limited by guarantee.\n\n"
+            "Companies formed under the earlier Companies Acts cannot use this route. Registering needs the "
+            "assent of a majority of members at a general meeting, or three-fourths where an entity without "
+            "limited liability is becoming limited. A guarantee company needs a resolution fixing each member's "
+            "contribution, and an entity with fewer than seven members registers as a private company."),
+    '367': ("Once the entity has met the registration requirements and paid the fees, the Registrar certifies "
+            "that it is incorporated as a company under this Act and, if it is limited, that it is limited. It "
+            "becomes a company from then."),
+    '368': ("On registration under this Part, all the entity's property, movable and immovable, including "
+            "actionable claims, passes to the company as incorporated under this Act."),
+    '369': ("Registration under this Part does not change the entity's rights or liabilities under any debt, "
+            "obligation or contract it entered into before registering."),
+    '370': ("Suits and legal proceedings pending by or against the entity when it registers can carry on as if "
+            "nothing had changed.\n\n"
+            "But a decree in such a case cannot be executed against the property or person of an individual "
+            "member. If the company's own property is not enough to satisfy it, the creditor can seek its winding"
+            " up under this Act or the Insolvency and Bankruptcy Code."),
+    '371': ("Once an entity registers under this Part, its existing constitution is treated as its memorandum and"
+            " articles, and the whole Act applies to it as if it had been formed under the Act.\n\n"
+            "Table F does not apply unless it adopts it by special resolution, and the rules on numbering shares "
+            "do not apply if its shares are not numbered. Anyone liable for debts from before registration is a "
+            "contributory for them in a winding up. The company cannot alter provisions that would have to be in "
+            "a memorandum unless the Act allows it."),
+    '372': ("For a company registered under this Part, the power to stay or restrain suits against a company "
+            "between a winding up petition and the order also covers suits against its contributories, where a "
+            "creditor applies for the stay."),
+    '373': ("Once a winding up order is made, or a provisional liquidator appointed, for a company registered "
+            "under this Part, no suit for a debt of the company can be started or continued against the company "
+            "or any contributory without the Tribunal's leave."),
+    '374': ("Before registering under this Part, the entity must get its secured creditors' consent or no "
+            "objection, advertise the proposed registration in an English and a local-language newspaper inviting"
+            " objections, and file an affidavit from all members or partners that they will apply to dissolve the"
+            " entity with the authority where it was registered before.\n\n"
+            "An LLP that registers as a company under this Part is treated as dissolved under the LLP Act "
+            "automatically."),
+    '375': ("Part II of Chapter XXI covers winding up unregistered companies: partnership firms, LLPs, societies,"
+            " cooperative societies and associations with more than seven members. Railway companies and "
+            "companies registered under any companies law are excluded. An unregistered company cannot be wound "
+            "up voluntarily.\n\n"
+            "It can be wound up if it is dissolved or has stopped business, cannot pay its debts, or the Tribunal"
+            " thinks it just and equitable. It is treated as unable to pay if it ignores a demand for more than "
+            "one lakh rupees for three weeks, a decree against it goes unsatisfied, or a suit against a member "
+            "for its debt is not dealt with within ten days."),
+    '376': ("A foreign company that carried on business in India and has stopped can be wound up here as an "
+            "unregistered company, even if it has been dissolved in its home country."),
+    '377': ("The rules for unregistered companies add to the rest of the Act's provisions on winding up by the "
+            "Tribunal; they do not replace them. The Tribunal and the Official Liquidator have the same powers as"
+            " in any winding up. An unregistered company counts as a company under the Act only when it is being "
+            "wound up."),
+    '378': ("Other laws that provide for a firm, LLP, society, cooperative or association to be wound up under "
+            "the Companies Act, 1956 still work. Their references to the 1956 Act are read as references to the "
+            "matching provisions of this Act."),
+    '378A': ("Chapter XXIA covers Producer Companies, owned by farmers and other primary producers. It moved into "
+             "this Act from the 1956 Act in 2021. This section defines its terms.\n\n"
+             "Primary produce means farm produce, including animal husbandry, horticulture, fisheries, forestry "
+             "and bee-keeping, and the produce of handloom, handicraft and cottage industries, with by-products "
+             "and related activities. A producer is anyone engaged in it. An active Member meets the patronage the"
+             " articles require. Patronage is using the company's services, and a patronage bonus is surplus paid "
+             "out in proportion to it. Withheld price is the part of a Member's payment for produce that the "
+             "company pays later."),
+    '378B': ("A Producer Company's objects must relate to its Members' produce: producing, harvesting, buying, "
+             "grading, pooling, marketing, selling and exporting it, and processing it.\n\n"
+             "They can also cover supplying machinery and inputs to Members, education on mutual assistance, "
+             "technical and consultancy services, training and research, power generation, land and water "
+             "resources, insurance of producers and their produce, welfare of Members, and credit and other "
+             "financial services to Members. The company must deal mainly with its active Members' produce."),
+    '378C': ("Ten or more individual producers, two or more Producer Institutions, or a mix of ten or more of "
+             "both, can form a Producer Company. The Registrar registers it within thirty days of receiving the "
+             "documents.\n\n"
+             "It is limited by shares. It can repay its promoters the costs of setting it up, subject to approval "
+             "at its first general meeting. It is treated as a private limited company, but with no cap on the "
+             "number of Members, and it can never become a public company."),
+    '378D': ("Where all Members are individuals, each has one vote, whatever their shareholding or patronage. "
+             "Where all are Producer Institutions, votes follow their business with the company in the previous "
+             "year (by shareholding in the first year). In a mix of the two, each Member has one vote.\n\n"
+             "The articles can limit voting to active Members. A person with a business interest that conflicts "
+             "with the company cannot be a Member, and a Member who acquires one must be removed."),
+    '378E': ("A Member is first paid the value the Board fixes for the produce they supply. The withheld price can"
+             " be paid later, in cash, in kind or in shares, in proportion to the produce supplied in the year.\n\n"
+             "On share capital, Members get only a limited return, though they can be given bonus shares. Any "
+             "surplus left after the limited return and reserves can be paid as a patronage bonus, in cash or "
+             "shares, as the general meeting decides."),
+    '378F': ("A Producer Company's memorandum states its name, ending with \"Producer Company Limited\"; the State "
+             "of its registered office; its main objects from section 378B; the subscribers' names and addresses; "
+             "its share capital; the producers who will be its first directors; that its Members' liability is "
+             "limited; the shares each subscriber takes (at least one); and, if its objects reach beyond one "
+             "State, which States."),
+    '378G': ("The memorandum and the articles, signed by the subscribers, are filed with the Registrar of the "
+             "State of the registered office. The articles must contain the mutual assistance principles: open "
+             "voluntary membership, one Member one vote, a Board accountable to Members, a limited return on "
+             "capital, fair sharing of surplus, education of Members, and cooperation with similar bodies.\n\n"
+             "They must also cover membership and share transfers, patronage, the Board and the Chief Executive, "
+             "withheld price, patronage bonus, reserves and bonus shares, borrowing, loans to Members, Members' "
+             "right to information, distribution on dissolution, mergers and subsidiaries, and a special general "
+             "meeting within ninety days of registration to lay the documents."),
+    '378H': ("A Producer Company can change its memorandum only as the Act allows. It can alter its objects by "
+             "special resolution, within the limits of section 378B, and files the amended memorandum and "
+             "resolution, certified by two directors, with the Registrar within thirty days.\n\n"
+             "Moving the registered office from one State to another also needs the Central Government's approval."),
+    '378I': ("An amendment to the articles must be proposed by at least two-thirds of the elected directors or "
+             "one-third of the Members, and adopted by special resolution. The amended articles and the "
+             "resolution, certified by two directors, are filed with the Registrar within fifteen days."),
+    '378J': ("An inter-State cooperative society whose objects reach beyond one State can apply to become a "
+             "Producer Company. It needs a special resolution of at least two-thirds of all its members, lists of "
+             "its directors and members, a statement that its objects fit section 378B, and a declaration by two "
+             "directors.\n\n"
+             "Its name must include \"Producer Company Limited\". The Registrar certifies registration within thirty"
+             " days, the society becomes a Producer Company governed by this chapter, and the old registrar is "
+             "told to strike it off."),
+    '378K': ("Everyone who held shares in the inter-State cooperative society just before its conversion becomes a"
+             " shareholder of the Producer Company to the extent of the face value of those shares."),
+    '378L': ("On conversion, all the society's property, rights, debts, liabilities and contracts pass to the "
+             "Producer Company, money owed to the society becomes owed to the company, and the society's capital "
+             "becomes the company's.\n\n"
+             "References to the society in other laws and documents are read as references to the company. Pending"
+             " suits, arbitrations and appeals carry on by or against the company as if nothing had changed."),
+    '378M': ("All tax and other concessions, licences, benefits and exemptions the inter-State cooperative society"
+             " had are treated as granted to the Producer Company from the date of conversion."),
+    '378N': ("On conversion, the society's directors stay in office for one year. Other officers and employees "
+             "move to the Producer Company on the same terms, pay and benefits, including leave, provident fund "
+             "and gratuity; anyone who opts out is treated as having resigned. Nobody gets compensation for the "
+             "transfer.\n\n"
+             "Retired staff keep their benefits, and the provident fund and gratuity trusts carry on with their "
+             "tax exemptions. Directors, the Chairman and the Managing Director get no compensation for loss of "
+             "office."),
+    '378O': ("A Producer Company must have at least five and at most fifteen directors. A converted inter-State "
+             "cooperative society can have more than fifteen for its first year as a Producer Company."),
+    '378P': ("The subscribers can name a first Board of at least five directors in the articles, to act until "
+             "elections, which must be held within ninety days of registration (a year, for some converted "
+             "societies). After that, Members elect directors at the annual general meeting.\n\n"
+             "A director holds office for one to five years, as the articles say, and can be reappointed. The "
+             "Board can co-opt expert or additional directors up to one-fifth of its strength. Expert directors "
+             "cannot vote to elect the Chairman, but can be elected to the post if the articles allow."),
+    '378Q': ("A director's office falls vacant if they are convicted of an offence involving moral turpitude and "
+             "jailed for six months or more, or default on a loan from the company.\n\n"
+             "It also falls vacant if the company defaults on a loan for ninety days, fails to file accounts and "
+             "annual returns for three years in a row, fails for a year to repay deposits, withheld price, "
+             "patronage bonus or dividend, fails to hold director elections, or fails to call its general meetings"
+             " except for a natural calamity. The same applies to directors of a member Producer Institution."),
+    '378R': ("The Board exercises all the company's powers, subject to the Act and the articles. These include "
+             "fixing dividends and the withheld price, recommending patronage bonus, admitting Members, setting "
+             "policy and plans, appointing and supervising the Chief Executive, keeping accounts, dealing in "
+             "property and investing funds in the ordinary course, and lending to Members other than directors and"
+             " their relatives.\n\n"
+             "These powers are exercised only by resolution at a Board meeting. A director or group of directors "
+             "who are not the Board cannot use them."),
+    '378S': ("Some decisions need a resolution at the annual general meeting: approving the budget and adopting "
+             "the annual accounts, approving patronage bonus, issuing bonus shares, declaring the limited return, "
+             "setting limits on loans to directors, and any transaction the articles reserve for Members."),
+    '378T': ("Directors who vote for or approve anything that breaks the Act, another law or the articles are "
+             "jointly and severally liable to make good the company's loss. The company can also recover from a "
+             "director any profit they made from it. This is on top of any other liability."),
+    '378U': ("The Board can set up committees to help it, but cannot hand them its own powers or the Chief "
+             "Executive's. A committee can co-opt members with the Board's approval, and must include the Chief "
+             "Executive or a director.\n\n"
+             "Committees work under the Board's control, the Board sets their fees, and their minutes go to the "
+             "next Board meeting."),
+    '378V': ("The Board meets at least once every three months, and at least four times a year. The Chief "
+             "Executive gives every director at least seven days' written notice, or faces a penalty of five "
+             "thousand rupees, though a meeting can be called at shorter notice with reasons recorded.\n\n"
+             "The quorum is one-third of the directors, with a minimum of three. The Members in general meeting "
+             "decide directors' sitting fees."),
+    '378W': ("Every Producer Company has a full-time Chief Executive, appointed by the Board from outside the "
+             "membership. The Chief Executive is a director by virtue of the post and does not retire by rotation."
+             "\n\n"
+             "They run the day-to-day business with the powers the Board gives: operating bank accounts, keeping "
+             "cash and assets safe, signing documents, keeping accounts and getting them audited, keeping Members "
+             "informed, making appointments, and advising the Board on plans and legal matters. They work under "
+             "the Board's control and answer for the company's performance."),
+    '378X': ("A Producer Company with an average annual turnover above five crore rupees in each of three years in"
+             " a row must have a whole-time company secretary who is a member of the Institute of Company "
+             "Secretaries of India.\n\n"
+             "Default draws a penalty of one hundred rupees a day, up to one lakh rupees, on the company and each "
+             "officer in default. There is no penalty if the company made every reasonable effort, or could not "
+             "afford one."),
+    '378Y': ("The quorum for a general meeting of a Producer Company is one-fourth of its total membership, unless"
+             " the articles require more."),
+    '378Z': ("Subject to the voting rules in section 378D, every Member has one vote. On a tie, the Chairman or "
+             "whoever presides has a casting vote, except when electing the Chairman."),
+    '378ZA': ("A Producer Company holds an annual general meeting every year, with no more than fifteen months "
+              "between one and the next; the Registrar can allow up to three months more. The first must be held "
+              "within ninety days of incorporation. The Board must call an extraordinary general meeting when one-"
+              "third of the voting Members ask in writing.\n\n"
+              "The notice goes out at least fourteen days ahead with the agenda, last minutes, candidates, audited "
+              "accounts and Board's report. The meeting is held during business hours, not on a public holiday, in "
+              "the town of the registered office. The quorum is one-fourth of Members. The proceedings, accounts "
+              "and annual return go to the Registrar within sixty days."),
+    '378ZB': ("A Producer Company's share capital is made up of equity shares only. As far as possible, each "
+              "Member's shareholding should match how much they use the company's services."),
+    '378ZC': ("If the articles allow, active Members can be given special rights, such as supplying extra produce, "
+              "with instruments issued for them. With the Board's approval, these instruments can be transferred to"
+              " another active Member."),
+    '378ZD': ("A Member's shares cannot be transferred, except to an active Member at par value with the Board's "
+              "prior approval. Within three months of joining, each Member nominates someone to receive their "
+              "shares on death; if the nominee is not a producer, the shares are surrendered to the company.\n\n"
+              "The Board can make a Member surrender their shares if they stop being a primary producer or lose the"
+              " qualifications for membership, but only after written notice and a hearing."),
+    '378ZE': ("A Producer Company keeps proper books of account at its registered office: money received and spent,"
+              " sales and purchases, liabilities, assets and liabilities generally, and, if it processes or "
+              "manufactures, the use of materials and labour. Its financial statements follow section 129 as far as"
+              " possible."),
+    '378ZF': ("Every Producer Company has its accounts internally audited by a chartered accountant, at the "
+              "intervals and in the way its articles set out."),
+    '378ZG': ("On top of the normal audit report under section 143, a Producer Company's auditor reports on its "
+              "debts and bad debts, cash and securities, assets and liabilities, transactions that break this "
+              "chapter, loans to directors, donations, and anything else the auditor thinks necessary."),
+    '378ZH': ("By special resolution, a Producer Company can donate to an institution or individual to promote the "
+              "welfare of Members, producers or the public, or the mutual assistance principles. Total donations in"
+              " a year cannot exceed three per cent of the previous year's net profit.\n\n"
+              "It cannot contribute money, facilities, staff or material to any political party or political "
+              "purpose."),
+    '378ZI': ("Every Producer Company keeps a general reserve every year, besides any reserves its articles "
+              "require. If it lacks the funds to keep the reserves up in a year, the shortfall is shared among "
+              "Members in proportion to their business with the company that year."),
+    '378ZJ': ("On the Board's recommendation and a resolution at the general meeting, a Producer Company can issue "
+              "bonus shares out of its general reserves, in proportion to Members' shareholdings on the date of "
+              "issue."),
+    '378ZK': ("Subject to the articles, the Board can give Members credit linked to the company's business for up "
+              "to six months, and loans or advances against security repayable in three months to seven years. A "
+              "loan or advance to a director or a director's relative needs the Members' approval in general "
+              "meeting."),
+    '378ZL': ("General reserves are invested for the best return in approved securities, fixed deposits, units and "
+              "government, cooperative or bank bonds. A Producer Company can buy shares in other Producer Companies"
+              " and, by special resolution, form subsidiaries and joint ventures.\n\n"
+              "Investment in other companies is capped at thirty per cent of paid-up capital and free reserves, "
+              "unless a special resolution and Central Government approval allow more. Investments must fit the "
+              "company's objects, and are recorded in a register at the registered office that Members can inspect."),
+    '378ZM': ("Anyone other than a registered Producer Company who trades under a name containing \"Producer Company"
+              " Limited\" faces a fine of up to ten thousand rupees for each day.\n\n"
+              "A director or officer who wilfully refuses a Member information on the company's affairs faces up to"
+              " six months in prison and a fine of five per cent of the previous year's turnover. One who fails to "
+              "hand over books or property, or to call general meetings, faces a fine of up to one lakh rupees, "
+              "plus up to ten thousand rupees a day while it continues."),
+    '378ZN': ("By resolution at a general meeting, a Producer Company can transfer its assets and liabilities to "
+              "another Producer Company, split into two or more, or amalgamate or merge with others. The resolution"
+              " needs a majority of all Members, with at least two-thirds of those present and voting, and notice "
+              "to Members and creditors first.\n\n"
+              "Within a month, a dissenting Member can transfer their shares to an active Member and leave, and a "
+              "dissenting creditor can withdraw their money. The resolution then takes effect and transfers the "
+              "assets, and companies that disappear are struck off. Members, creditors and employees can appeal to "
+              "the Tribunal within thirty days."),
+    '378ZO': ("Disputes about a Producer Company's formation, management or business, between Members, former "
+              "Members, nominees, the company, its Board, directors, officers or liquidator, are settled by "
+              "conciliation or arbitration under the Arbitration and Conciliation Act, 1996, as if the parties had "
+              "agreed to it in writing.\n\n"
+              "Disputes include claims for debts, a Member's failure to supply produce, and the company's refusal "
+              "to take produce. The arbitrator decides whether a dispute falls under this section."),
+    '378ZP': ("The Registrar strikes off a Producer Company that does not start business within a year of "
+              "registration, stops dealing with its Members, or no longer pursues its objects, after a show cause "
+              "notice to the company and its directors. One that does not follow the mutual assistance principles "
+              "is struck off under section 248.\n\n"
+              "A Member can appeal to the Tribunal within sixty days, and the order does not take effect until the "
+              "appeal is decided."),
+    '378ZQ': ("This chapter overrides anything inconsistent in the rest of the Act or any other law. Other laws "
+              "still apply to a Producer Company where this chapter does not change them."),
+    '378ZR': ("All the rules of this Act for private companies apply to a Producer Company, as far as possible, as "
+              "if it were a private limited company, unless they conflict with this chapter."),
+    '378ZS': ("A Producer Company that was once an inter-State cooperative society can apply to the Tribunal to "
+              "become one again, after a resolution of two-thirds of Members present and voting, or at the request "
+              "of creditors holding three-fourths of its debts by value. The Tribunal orders meetings, and the "
+              "change needs a majority in number holding three-fourths in value of those voting.\n\n"
+              "The Tribunal must first be told all material facts. Its order takes effect when filed with the "
+              "Registrar. The company must then apply to register as a cooperative society within six months, and "
+              "report back to the Tribunal and both registrars."),
+    '378ZT': ("By notification, the Central Government can direct that other provisions of the Act do not apply to "
+              "Producer Companies, or apply with changes. Each draft notification is laid before Parliament for "
+              "thirty days, and both Houses can stop or change it."),
+    '378ZU': ("The Central Government can make rules to carry out this chapter on Producer Companies."),
+    '379': ("Chapter XXII covers foreign companies. Sections 380 to 386, 392 and 393 apply to every foreign "
+            "company.\n\n"
+            "Where Indian citizens or Indian companies hold at least half of a foreign company's paid-up share "
+            "capital, it must follow this chapter and other prescribed provisions for its business in India as if"
+            " it were incorporated in India."),
+    '380': ("Within thirty days of setting up a place of business in India, a foreign company files with the "
+            "Registrar its charter or constitution (translated into English if needed), its registered office "
+            "address, a list of its directors and secretary, the name and address of a person resident in India "
+            "authorised to accept notices for it, its principal place of business in India, details of earlier "
+            "offices in India, and a declaration that none of its directors or its authorised representative has "
+            "been convicted or barred from forming or running companies.\n\n"
+            "Any change is reported within thirty days."),
+    '381': ("Every calendar year, a foreign company prepares a balance sheet and profit and loss account in the "
+            "prescribed form and files a copy with the Registrar, translated into English if needed, with a list "
+            "of its places of business in India. The Central Government can exempt or modify this for any foreign"
+            " company or class."),
+    '382': ("A foreign company displays its name and country of incorporation outside every office in India, in "
+            "English and in a language of the locality, and states them on its letters, bill-heads, notices and "
+            "other publications.\n\n"
+            "If its members' liability is limited, it says so in the same places and on any prospectus."),
+    '383': ("A notice or document is validly served on a foreign company if addressed to a person whose name and "
+            "address it filed under section 380, and left at or posted or sent electronically to that address."),
+    '384': ("Several rules for Indian companies apply to foreign companies too: section 71 on debentures, section"
+            " 92 on annual returns, section 135 on CSR, the registration of charges under Chapter VI, and "
+            "inspection and investigation under Chapter XIV for their Indian business.\n\n"
+            "A foreign company keeps the books of account required by section 128 for its Indian business at its "
+            "principal place of business in India."),
+    '385': ("The Registrar charges the prescribed fee for registering any document under this chapter."),
+    '386': ("For this chapter, certified means certified as a true copy or correct translation in the prescribed "
+            "way. Director includes anyone whose directions the Board usually follows. Place of business includes"
+            " a share transfer or registration office."),
+    '387': ("Nobody can issue, circulate or distribute a prospectus in India for securities of a company "
+            "incorporated outside India unless it is dated and signed and gives particulars of the company's "
+            "constitution, the law it was incorporated under, where these can be inspected in India, its date and"
+            " country of incorporation and its Indian office, as well as everything section 26 requires.\n\n"
+            "A condition making an applicant waive these requirements is void. Application forms can be issued "
+            "only with a compliant prospectus. Offers to existing members and debenture holders, and issues "
+            "uniform with listed securities, are largely exempt."),
+    '388': ("A foreign company's prospectus cannot be issued in India if it contains an expert's statement "
+            "without the expert's written consent, and a statement in the prospectus that the consent was given "
+            "and not withdrawn. Applications made on it must bind everyone to sections 33 and 40, as far as they "
+            "apply."),
+    '389': ("Before a foreign company's prospectus is issued in India, a copy certified by its chairperson and "
+            "two other directors as approved by its managing body must be filed with the Registrar, with the "
+            "experts' consents and prescribed documents. The prospectus must state on its face that this has been"
+            " done."),
+    '390': ("The Central Government can make rules on Indian Depository Receipts issued by foreign companies: how"
+            " they are offered, what the prospectus or letter of offer discloses, how they are held through "
+            "depositories, custodians and underwriters, and how they are sold and transferred."),
+    '391': ("Sections 34 to 36, on liability for misleading prospectuses and fraudulently inducing investment, "
+            "apply to a foreign company's prospectus and to Indian Depository Receipts.\n\n"
+            "Where a foreign company has raised money through securities under this chapter and not repaid it, "
+            "Chapter XX on winding up applies to closing its place of business in India, as if it were an Indian "
+            "company."),
+    '392': ("A foreign company that breaks this chapter faces a fine of one to three lakh rupees, plus up to "
+            "fifty thousand rupees for each day the breach continues. Every officer in default faces a fine of "
+            "twenty-five thousand to five lakh rupees."),
+    '393': ("A foreign company's failure to follow this chapter does not make its contracts invalid, and it can "
+            "still be sued on them. But it cannot itself sue, claim a set-off or bring a counter-claim on those "
+            "contracts until it has complied."),
+    '393A': ("By notification, the Central Government can exempt any class of foreign companies, or companies "
+             "incorporated outside India, from any provision of this chapter. Each notification is laid before "
+             "both Houses of Parliament."),
 
 }
 
