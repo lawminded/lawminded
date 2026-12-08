@@ -26,17 +26,6 @@ function toggleNav() {
   document.getElementById('navLinks').classList.toggle('open');
 }
 
-// ─── Search bar toggle ─────────────────────────────────────────────────────────
-function toggleSearch() {
-  const bar = document.getElementById('searchBar');
-  if (!bar) return;
-  bar.classList.toggle('open');
-  if (bar.classList.contains('open')) {
-    const inp = document.getElementById('searchInput');
-    if (inp) setTimeout(() => inp.focus(), 100);
-  }
-}
-
 // ─── Tabs ────────────────────────────────────────────────────────────────────
 function switchTab(id, btn) {
   document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
@@ -270,24 +259,8 @@ window.addEventListener('click', e => {
   onScroll();
 })();
 
-// ─── Floating search widget modal ──────────────────────────────────────────────
-function openSearchModal() {
-  var m = document.getElementById('searchModal');
-  if (!m) return;
-  m.classList.add('open');
-  var i = document.getElementById('searchModalInput');
-  if (i) setTimeout(function () { i.focus(); }, 80);
-}
-function closeSearchModal() {
-  var m = document.getElementById('searchModal');
-  if (m) m.classList.remove('open');
-}
-window.addEventListener('click', function (e) {
-  var sm = document.getElementById('searchModal');
-  if (sm && e.target === sm) closeSearchModal();
-});
 document.addEventListener('keydown', function (e) {
-  if (e.key === 'Escape') { closeSearchModal(); closeShare && closeShare(); }
+  if (e.key === 'Escape' && typeof closeShare === 'function') closeShare();
 });
 
 // ─── Scroll-reveal animations ──────────────────────────────────────────────────

@@ -7,7 +7,7 @@
   <span class="section-tag">Search</span>
   <h1>Search Results</h1>
   <form action="{{ url_for('search') }}" method="get" class="search-page-form">
-    <input type="search" name="q" value="{{ query }}" placeholder="Search articles, templates, judgments, FAQs…" autofocus>
+    <input type="search" name="q" value="{{ query }}" placeholder="Search anything on Law Minded" autofocus>
     <button type="submit">Search</button>
   </form>
 </div>
@@ -30,6 +30,8 @@
           <a href="{{ url_for('resolutions', rtype=r.url_arg) }}"><h3>{{ r.title }}</h3></a>
         {% elif r.url_kind == 'judgment' %}
           <a href="{{ url_for('judgment', slug=r.url_arg) }}"><h3>{{ r.title }}</h3></a>
+        {% elif r.url_kind == 'act' %}
+          <a href="{{ url_for('act_section', number=r.url_arg|lower) }}"><h3>{{ r.title }}</h3></a>
         {% elif r.url_kind == 'compare' %}
           <a href="{{ url_for('compare_one', slug=r.url_arg) }}"><h3>{{ r.title }}</h3></a>
         {% else %}
@@ -46,7 +48,7 @@
     </div>
     {% endif %}
   {% else %}
-    <p class="empty-note">Type something above to search across articles, templates, judgments, resources and FAQs.</p>
+    <p class="empty-note">Search across guides, document formats, judgments, FAQs and every published section of the Companies Act.</p>
   {% endif %}
 </section>
 

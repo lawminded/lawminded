@@ -34,6 +34,7 @@ load_dotenv()
 from database import (get_db, init_db, seed_articles, seed_documents, seed_formats,
                       apply_content_migrations, DB_PATH)
 import act
+import act_summaries
 import outcomes
 import content as C
 import formats as F
@@ -1269,7 +1270,6 @@ def index():
         'formats': formats_count(),
         'topics': len(C.TOPICS),
         'judgments': len(C.JUDGMENTS),
-        'act_chapters': len(act.published_chapters()),
     }
     return render_template('index.html', featured=articles[:6], stats=stats,
                            hero_image='/static/img/pages/home.webp')
@@ -1654,6 +1654,15 @@ def search():
                 if d['doc_type'] in DOC_LIST_TITLE:
                     results.append({'type': DOC_TYPES.get(d['doc_type'], 'Document'), 'title': d['title'],
                                     'snippet': d['description'], 'url_kind': 'resolutions', 'url_arg': d['doc_type']})
+        # Companies Act sections: by number ("135", "section 135") or by heading.
+        num = q.removeprefix('section').strip()
+        for c in act.published_chapters():
+            for sec in c['sections']:
+                if num == sec['number'].lower() or q in sec['heading'].lower():
+                    summary = act_summaries.get(sec['number']) or ''
+                    results.append({'type': 'Companies Act', 'url_kind': 'act', 'url_arg': sec['number'],
+                                    'title': f"Section {sec['number']}: {sec['heading']}",
+                                    'snippet': summary.split('\n\n')[0][:220]})
     return render_template('search.html', query=query, results=results)
 
 

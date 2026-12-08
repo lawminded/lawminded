@@ -109,43 +109,19 @@
     <li><a href="{{ url_for('compare') }}" class="{{ 'active' if request.endpoint == 'compare' }}">Compare Laws</a></li>
     <li><a href="{{ url_for('judgments') }}" class="{{ 'active' if request.endpoint == 'judgments' }}">Judgments</a></li>
     <li><a href="{{ url_for('faq') }}" class="{{ 'active' if request.endpoint == 'faq' }}">FAQ</a></li>
-    <!-- Contact appears here on mobile (the header button is hidden on small screens) -->
-    <li class="nav-mobile-only"><a href="{{ url_for('contact_page') }}" class="{{ 'active' if request.endpoint == 'contact_page' }}">Contact</a></li>
   </ul>
+  <form class="nav-search" action="{{ url_for('search') }}" method="get" role="search">
+    {{ icon('search', 16) }}
+    <input type="search" name="q" placeholder="Search anything on Law Minded" aria-label="Search Law Minded" required>
+  </form>
   <div class="nav-right">
-    <button class="icon-btn" id="searchToggle" onclick="toggleSearch()" title="Search" aria-label="Search">{{ icon('search', 18) }}</button>
     <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" title="Toggle theme" aria-label="Toggle dark mode">
       <span class="theme-ic theme-moon">{{ icon('moon', 16) }}</span>
       <span class="theme-ic theme-sun">{{ icon('sun', 16) }}</span>
     </button>
-    <a href="{{ url_for('contact_page') }}" class="nav-cta">Contact</a>
     <button class="hamburger" onclick="toggleNav()" aria-label="Open menu">{{ icon('menu', 22) }}</button>
   </div>
 </nav>
-
-<!-- SEARCH BAR - desktop (toggled by the search icon) -->
-<div class="search-bar" id="searchBar">
-  <form action="{{ url_for('search') }}" method="get" class="search-bar-inner">
-    <span class="search-bar-icon">{{ icon('search', 17) }}</span>
-    <input type="search" name="q" id="searchInput" placeholder="Search articles, templates, judgments, FAQs…" required>
-    <button type="submit">Search</button>
-  </form>
-</div>
-
-<!-- FLOATING SEARCH WIDGET (mobile) -->
-<button class="search-fab" id="searchFab" onclick="openSearchModal()" aria-label="Search">{{ icon('search', 22) }}</button>
-
-<!-- SEARCH MODAL (opened by the floating widget) -->
-<div class="search-modal-overlay" id="searchModal">
-  <div class="search-modal">
-    <button class="dl-close" onclick="closeSearchModal()" aria-label="Close">{{ icon('close', 18) }}</button>
-    <h3>Search Law Minded</h3>
-    <form action="{{ url_for('search') }}" method="get" class="search-modal-form">
-      <input type="search" name="q" id="searchModalInput" placeholder="Articles, templates, judgments, FAQs…" required>
-      <button type="submit">Search</button>
-    </form>
-  </div>
-</div>
 
 <main id="main">
 {% block content %}{% endblock %}
