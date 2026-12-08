@@ -3,7 +3,7 @@
 {# The page drew 30 impressions and no clicks at position 48 with a title that
    mentioned neither how many formats there are nor that they are Word files.
    The brand is dropped to make room; the page already ranks for brand queries. #}
-{% block title %}{{ formats_count }} Free Indian Legal Document Formats (Word){% endblock %}
+{% block title %}{{ formats_count|plus }} Free Indian Legal Document Formats (Word){% endblock %}
 {% block meta_desc %}Free Indian legal document templates in Word: agreements, board resolutions, NDAs and more.{% endblock %}
 
 {% block content %}
@@ -12,7 +12,7 @@
   <img class="page-hero__bg" src="{{ url_for('static', filename='img/pages/templates.webp') }}" alt="" aria-hidden="true">
   <div class="page-hero__inner">
     <div class="page-hero__glass">
-      <h1>Free legal document templates</h1>
+      <h1>{{ formats_count|plus }} free legal document templates</h1>
       <p>Indian legal document templates in Word, free to download. You can leave your email for updates when you download, or skip it.</p>
     </div>
   </div>
@@ -26,7 +26,7 @@
 <!-- READY-TO-USE DOCUMENT FORMATS (real .docx downloads) -->
 <section id="document-formats">
   <h2 class="section-title">Word formats, ready to use</h2>
-  <p class="section-sub">{{ formats_count }} real formats: board resolutions, share-certificate and demat papers, meeting notices, directors' reports, agreements and declarations. Every file has been cleaned of personal details and is free to download as an editable Word document.</p>
+  <p class="section-sub">{{ formats_count|plus }} real formats: board resolutions, share-certificate and demat papers, meeting notices, directors' reports, agreements and declarations. Every file has been cleaned of personal details and is free to download as an editable Word document.</p>
 
   {% for cat in format_categories %}
   <div class="format-group">

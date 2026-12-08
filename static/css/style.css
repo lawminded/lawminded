@@ -56,9 +56,6 @@
 
 *{margin:0;padding:0;box-sizing:border-box;}
 html{scroll-behavior:smooth;}
-/* Laptops and up: everything sized in rem reads 10% larger (owner, 8 Dec 2026:
-   text looked small on a laptop but right on a phone). Phones and tablets keep 16px. */
-@media(min-width:1280px){html{font-size:110%;}}
 body{font-family:var(--uf);background:var(--bg);color:var(--mid);line-height:1.75;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;transition:background .3s,color .3s;}
 h1,h2,h3,h4,h5,h6{font-weight:600;}
 /* No browser-blue anywhere: a link with no style of its own takes the brand's gold ink. */
@@ -83,7 +80,7 @@ img{max-width:100%;display:block;}
 .nav-logo .logo-dark{display:none;}
 [data-theme=dark] .nav-logo .logo-light{display:none;}
 [data-theme=dark] .nav-logo .logo-dark{display:block;}
-.nav-links{display:flex;gap:1.6rem;list-style:none;font-family:var(--uf);font-size:.9rem;}
+.nav-links{display:flex;gap:1.9rem;list-style:none;font-family:var(--uf);font-size:.9rem;}
 .nav-links a{position:relative;text-decoration:none;color:var(--mid);transition:color .2s;font-weight:400;white-space:nowrap;}
 .nav-links a::after{content:'';position:absolute;left:0;bottom:-6px;width:0;height:2px;background:var(--gold);transition:width .25s ease;}
 .nav-links a:hover,.nav-links a.active{color:var(--dark);}
@@ -809,17 +806,28 @@ button .ic,a .ic,.offer-link .ic,.blog-link .ic{vertical-align:middle;}
    reads correctly over the hero image too. ────────────────────────────── */
 .theme-btn{position:relative;width:60px;height:30px;padding:0 8px;display:inline-flex;align-items:center;justify-content:space-between;flex-shrink:0;border-radius:var(--r-pill);background:color-mix(in srgb,currentColor 8%,transparent);}
 .theme-btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
-.ts-thumb{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:var(--gold);box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .35s cubic-bezier(.4,0,.2,1);}
-[data-theme=dark] .ts-thumb{transform:translateX(30px);}
+.ts-thumb{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:11px;background:var(--gold);box-shadow:0 1px 3px rgba(0,0,0,.25);}
+[data-theme=dark] .ts-thumb{left:33px;}
 .ts-ic{position:relative;display:inline-flex;line-height:0;transition:color .3s;}
 [data-theme=light] .ts-sun,[data-theme=dark] .ts-moon{color:var(--ink-on-gold);}
-/* While switching, .to-dark/.to-light move the knob ahead of the theme, so it
-   glides across before the page fades to the new colours. */
-.theme-btn.to-dark .ts-thumb{transform:translateX(30px);}
-.theme-btn.to-light .ts-thumb{transform:translateX(0);}
+/* On a click the colours change at once and .to-dark/.to-light run the knob
+   across: it stretches into a pill until it reaches the far side, then pulls
+   in from behind and settles there as a circle. */
+.theme-btn.to-dark .ts-thumb{animation:ts-to-dark .45s forwards;}
+.theme-btn.to-light .ts-thumb{animation:ts-to-light .45s forwards;}
+@keyframes ts-to-dark{
+  0%{left:3px;width:22px;top:3px;height:22px;animation-timing-function:cubic-bezier(.4,0,.6,1);}
+  45%{left:3px;width:52px;top:4px;height:20px;animation-timing-function:cubic-bezier(.25,1,.5,1);}
+  100%{left:33px;width:22px;top:3px;height:22px;}
+}
+@keyframes ts-to-light{
+  0%{left:33px;width:22px;top:3px;height:22px;animation-timing-function:cubic-bezier(.4,0,.6,1);}
+  45%{left:3px;width:52px;top:4px;height:20px;animation-timing-function:cubic-bezier(.25,1,.5,1);}
+  100%{left:3px;width:22px;top:3px;height:22px;}
+}
 .theme-btn.to-dark .ts-sun,.theme-btn.to-light .ts-moon{color:inherit;}
 .theme-btn.to-dark .ts-moon,.theme-btn.to-light .ts-sun{color:var(--ink-on-gold);}
-@media(prefers-reduced-motion:reduce){.ts-thumb,.ts-ic{transition:none;}}
+@media(prefers-reduced-motion:reduce){.ts-thumb{animation:none !important;}.ts-ic{transition:none;}}
 .hamburger{align-items:center;justify-content:center;line-height:0;}
 
 .offer-card.is-static{cursor:default;}
@@ -1021,6 +1029,9 @@ button .ic,a .ic,.offer-link .ic,.blog-link .ic{vertical-align:middle;}
    statute reads in a comfortable measure inside it, but the indexes and the
    definition columns get the room they need. */
 .act-wrap{max-width:100%;}
+/* Companies Act pages only: on laptops the reading area is 10% larger (owner,
+   8 Dec 2026). The rest of the site keeps its normal size. */
+@media(min-width:1280px){.act-wrap{zoom:1.1;}}
 .act-statute-body{max-width:none;}
 .act-summary{max-width:none;}
 
@@ -1264,3 +1275,28 @@ button .ic,a .ic,.offer-link .ic,.blog-link .ic{vertical-align:middle;}
   .act-views{align-self:flex-start;}
   .act-search{flex:1 1 auto;}
 }
+
+/* ── Nav: Services menu (opens on hover or keyboard focus; phones go
+   straight to the page, where every service is listed) ─────────────── */
+.nav-drop{position:relative;}
+.nav-drop > a{display:inline-flex;align-items:center;gap:.25rem;}
+.nav-drop > a svg{transition:transform .2s ease;}
+.nav-drop:hover > a svg,.nav-drop:focus-within > a svg{transform:rotate(180deg);}
+.nav-drop::after{content:'';position:absolute;left:-1rem;right:-1rem;top:100%;height:1.1rem;}  /* keeps hover across the gap */
+.nav-drop-menu{position:absolute;top:calc(100% + 1rem);right:-1rem;z-index:110;min-width:290px;margin:0;padding:.45rem;list-style:none;
+  background:var(--white);border:1px solid var(--border);border-radius:var(--r-md);box-shadow:var(--shadow);
+  opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .16s ease,transform .16s ease,visibility .16s;}
+.nav-drop:hover .nav-drop-menu,.nav-drop:focus-within .nav-drop-menu{opacity:1;visibility:visible;transform:none;}
+#mainNav .nav-links .nav-drop-menu a.nav-drop-item{display:block;padding:.55rem .8rem;border-radius:var(--r-sm);font-size:.88rem;
+  color:var(--charcoal);white-space:normal;line-height:1.35;}
+#mainNav .nav-links .nav-drop-menu a.nav-drop-item:hover,#mainNav .nav-links .nav-drop-menu a.nav-drop-item:focus-visible{
+  background:color-mix(in srgb,var(--gold) 10%,transparent);color:var(--gold-ink);outline:none;}
+#mainNav .nav-links .nav-drop-menu a.nav-drop-item::after{display:none;}
+.nav-drop-all{margin-top:.3rem;padding-top:.3rem;border-top:1px solid var(--hairline);}
+.offer-card:target{border-color:var(--gold);box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 25%,transparent);}
+.offer-card{scroll-margin-top:calc(var(--nav-h) + 1.5rem);}
+@media(max-width:1180px){
+  .nav-drop-menu,.nav-drop::after{display:none;}
+  .nav-drop > a svg{display:none;}
+}
+@media(prefers-reduced-motion:reduce){.nav-drop-menu,.nav-drop > a svg{transition:none;}}

@@ -733,6 +733,13 @@ def asset_version(rel_path):
         return 1
 
 
+@app.template_filter('plus')
+def plus(n):
+    """A count rounded down to the ten, with a plus: 55 -> '50+', 144 -> '140+'.
+    The owner prefers this on headings; rounding down keeps it true."""
+    return f'{n // 10 * 10}+' if n >= 10 else str(n)
+
+
 @app.template_filter('humandate')
 def humandate(value):
     """Render a stored timestamp as day-first, e.g. '21 Jun 2026'."""
@@ -996,6 +1003,7 @@ def inject_globals():
         'canonical_url': SITE_URL + request.path,
         'asset_v': asset_version,
         'author': AUTHOR,
+        'nav_services': C.SERVICES,
     }
 
 
@@ -1293,7 +1301,9 @@ def author_page(slug):
 
 @app.route('/blogs')
 def blogs():
-    return render_template('blogs.html', articles_by_cat=get_articles_by_cat())
+    by_cat = get_articles_by_cat()
+    return render_template('blogs.html', articles_by_cat=by_cat,
+                           guides_count=sum(len(v) for v in by_cat.values()))
 
 
 @app.route('/topic/<slug>')

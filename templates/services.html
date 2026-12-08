@@ -13,7 +13,7 @@
 <section>
   <div class="offer-grid">
     {% for s in services %}
-    <a class="offer-card" href="{{ url_for('contact_page', service=s.slug) }}">
+    <a class="offer-card" id="{{ s.slug }}" href="{{ url_for('contact_page', service=s.slug) }}">
       <h3>{{ s.name }}</h3>
       <p>{{ s.desc }}</p>
       <span class="offer-link">Get a quote {{ icon('arrow-right', 14) }}</span>

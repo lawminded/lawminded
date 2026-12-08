@@ -107,8 +107,14 @@
     <li><a href="{{ url_for('blogs') }}" class="{{ 'active' if request.endpoint in ['blogs','article'] }}">Blogs</a></li>
     <li><a href="{{ url_for('templates_page') }}" class="{{ 'active' if request.endpoint == 'templates_page' }}">Templates</a></li>
     <li><a href="{{ url_for('compare') }}" class="{{ 'active' if request.endpoint == 'compare' }}">Compare Laws</a></li>
-    <li><a href="{{ url_for('judgments') }}" class="{{ 'active' if request.endpoint == 'judgments' }}">Judgments</a></li>
     <li><a href="{{ url_for('act_index') }}" class="{{ 'active' if (request.endpoint or '').startswith('act_') }}">Companies Act</a></li>
+    <li class="nav-drop">
+      <a href="{{ url_for('services') }}" class="{{ 'active' if request.endpoint == 'services' }}" aria-haspopup="true">Services {{ icon('chevron-down', 14) }}</a>
+      <ul class="nav-drop-menu">
+        {% for s in nav_services %}<li><a class="nav-drop-item" href="{{ url_for('services') }}#{{ s.slug }}">{{ s.name }}</a></li>{% endfor %}
+        <li class="nav-drop-all"><a class="nav-drop-item" href="{{ url_for('services') }}#fees">Fees and refunds</a></li>
+      </ul>
+    </li>
   </ul>
   <form class="nav-search" action="{{ url_for('search') }}" method="get" role="search">
     {{ icon('search', 16) }}

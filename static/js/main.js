@@ -1,7 +1,8 @@
 // ─── Theme ───────────────────────────────────────────────────────────────────
-// A switch: sun on the left, moon on the right, the knob slides in CSS via
-// [data-theme]. JS flips the attribute, keeps aria-checked (on = dark) in step
-// and persists the choice.
+// A switch: sun on the left, moon on the right. A click changes the colours at
+// once (owner: no waiting) while the knob stretches across to its new side in
+// CSS (.to-dark / .to-light keyframes). JS flips the attribute, keeps
+// aria-checked (on = dark) in step and persists the choice.
 function syncThemeSwitch() {
   const btn = document.getElementById('themeBtn');
   if (btn) btn.setAttribute('aria-checked', String(document.body.getAttribute('data-theme') !== 'light'));
@@ -10,26 +11,17 @@ document.addEventListener('DOMContentLoaded', syncThemeSwitch);
 function toggleTheme() {
   const b = document.body;
   const btn = document.getElementById('themeBtn');
-  if (btn && /\bto-(dark|light)\b/.test(btn.className)) return;   // mid-switch
   const next = b.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const apply = () => {
-    b.setAttribute('data-theme', next);
-    document.documentElement.setAttribute('data-theme', next);
-    localStorage.setItem('lm_theme', next);
-    if (btn) btn.classList.remove('to-dark', 'to-light');
-    syncThemeSwitch();
-  };
-  // Crossfade the whole page (logo, hero image and colours together) via the
-  // native View Transitions API; browsers without it just swap instantly.
-  const swap = () => (document.startViewTransition && !reduce)
-    ? document.startViewTransition(apply) : apply();
-  if (!btn || reduce) return swap();
-  // Slide the knob first (0.35 s CSS transition), then change the theme. Done
-  // together, the page crossfade swallowed the slide and the knob jumped.
+  b.setAttribute('data-theme', next);
+  document.documentElement.setAttribute('data-theme', next);
+  localStorage.setItem('lm_theme', next);
+  syncThemeSwitch();
+  if (!btn) return;
+  // The class stays on after the animation: its last frame is the knob's
+  // resting place for that theme, and the next click swaps it.
+  btn.classList.remove('to-dark', 'to-light');
+  void btn.offsetWidth;            // restart the animation on a quick second click
   btn.classList.add('to-' + next);
-  btn.setAttribute('aria-checked', String(next === 'dark'));
-  setTimeout(swap, 350);
 }
 // Initial theme is applied pre-paint by an inline script in base.html (default
 // dark; a saved 'light'/'dark' choice wins) — no flash, so nothing to do here.
