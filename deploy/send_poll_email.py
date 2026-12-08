@@ -63,8 +63,7 @@ def body_text(site, row, unsub):
         'we are asking.\n\n'
         f'You can answer here, it takes one click:\n{link}\n\n'
         'Or just reply to this email with yes or no. That reaches us too.\n\n'
-        'The question closes on 10 September. Whatever we decide, '
-        'everything on the site today stays free.\n\n'
+        'The question closes on 10 September.\n\n'
         'Thanks for your time.\n\n'
         'Warm regards,\n'
         'Piyush Kundnani\n'
@@ -103,8 +102,7 @@ def body_html(site, row):
         f'<p style="{p}">It takes one click. Or simply reply to this email with '
         'yes or no — that reaches us too.</p>'
 
-        f'<p style="{p}">The question closes on <strong>10 September 2026</strong>. '
-        'Whatever we decide, everything on the site today stays free.</p>'
+        f'<p style="{p}">The question closes on <strong>10 September 2026</strong>.</p>'
 
         f'<p style="{p}">Thanks for your time.</p>'
 

@@ -33,7 +33,8 @@ service provider", "remove the slop".
 1. The content is the credential. Accuracy, dates and section numbers do the persuading.
 2. Plain over clever. If a reader in a hurry on a phone has to work to find something, it is wrong.
 3. Nothing moves unless the movement tells the reader something.
-4. One commercial page. The rest of the site stays a free reference and never sells.
+4. One commercial page. The rest of the site is currently a free reference and does not sell.
+   Never promise in site copy that anything will stay free; say "currently free" (owner, Dec 2026).
 5. Keep the brand's gold and dark palette and the logo; refine everything around them.
 
 ## Accessibility & Inclusion

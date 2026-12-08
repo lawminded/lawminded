@@ -175,6 +175,8 @@ structure, so check these by name:
   banned them in December 2026 because they read as machine-written. Use a comma,
   a colon, brackets or a full stop. Number ranges ("30–60 days") are fine.
   `deploy/stage_draft.py` converts any that slip through, but write without them.
+- **No "free forever" promises.** Never write that Law Minded, its guides or its formats
+  will stay free. The owner may charge for some later; if price comes up, say "currently free".
 
 Then measure, and put the numbers in the record: average sentence length under
 about 17 words, nothing over 40 unless it is a verbatim quote from a statute or a
