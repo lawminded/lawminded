@@ -61,8 +61,8 @@
   </div>
   <div class="au-tile">
     <div class="k">Writer box memory</div>
-    <div class="v">{{ status.get('mem_available_mb', '—') }}<span style="font-size:.8rem;"> MB</span></div>
-    <div class="s">free of {{ status.get('mem_total_mb', '—') }} MB · disk {{ status.get('disk_pct_used', '—') }}% used</div>
+    <div class="v">{{ status.get('mem_available_mb', '-') }}<span style="font-size:.8rem;"> MB</span></div>
+    <div class="s">free of {{ status.get('mem_total_mb', '-') }} MB · disk {{ status.get('disk_pct_used', '-') }}% used</div>
   </div>
 </div>
 
@@ -76,7 +76,7 @@
       <td class="mono">{{ r.when }}</td>
       <td>{% if r.status == 'ok' %}<span class="pill ok">ok</span>
           {% else %}<span class="pill bad">{{ r.status }}</span>{% endif %}</td>
-      <td>{{ r.article or '—' }}</td>
+      <td>{{ r.article or '-' }}</td>
     </tr>
     {% endfor %}
   </table>

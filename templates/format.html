@@ -5,8 +5,8 @@
    the width Google displays, so the end of every document name — the part
    people actually search — was being cut off. The document name comes first
    now, and each suffix is added only while the whole title still fits. #}
-{% block title %}{{ fmt['title']|fit(' — Free Word Format', ' | Law Minded') }}{% endblock %}
-{% block meta_desc %}{{ fmt['description'] }} Free, editable Word (.docx) format — no signup required.{% endblock %}
+{% block title %}{{ fmt['title']|fit(': Free Word Format', ' | Law Minded') }}{% endblock %}
+{% block meta_desc %}{{ fmt['description'] }} Free, editable Word (.docx) format. No signup required.{% endblock %}
 
 {% block head_extra %}
 <script type="application/ld+json">
@@ -71,7 +71,7 @@
 
   <div class="format-note">
     <strong>Before you use it:</strong> this is a general format, cleaned of personal details and offered for
-    legal awareness. Fill in your own particulars and have it checked against your facts — Law Minded is not a
+    legal awareness. Fill in your own particulars and have it checked against your facts. Law Minded is not a
     law firm and this is not legal advice.
   </div>
 </section>

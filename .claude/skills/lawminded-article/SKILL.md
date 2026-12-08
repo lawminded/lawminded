@@ -171,6 +171,10 @@ structure, so check these by name:
   Name the outlet or state it as the site's own claim.
 - **Trailing "-ing" analysis** — "…, underscoring the importance of compliance".
 - **Uniform rhythm** — vary sentence length deliberately.
+- **Em dashes** — none at all, and no spaced hyphen standing in for one. The owner
+  banned them in December 2026 because they read as machine-written. Use a comma,
+  a colon, brackets or a full stop. Number ranges ("30–60 days") are fine.
+  `deploy/stage_draft.py` converts any that slip through, but write without them.
 
 Then measure, and put the numbers in the record: average sentence length under
 about 17 words, nothing over 40 unless it is a verbatim quote from a statute or a

@@ -181,8 +181,9 @@ Match the newer articles (`blog_seed4.py` onward), not the oldest ones.
   it fits. **Close on the FAQ** — no "Key takeaways" section; that pattern was
   dropped.
 
-- Vary sentence length. No filler about significance. Do not use em dashes as a
-  tic. Write the way the existing articles read.
+- Vary sentence length. No filler about significance. No em dashes at all (owner's
+  rule, Dec 2026): use a comma, colon, brackets or a full stop. Write the way the
+  existing articles read.
 - Where the reader's next question is answered by an existing article, link to it
   in the body with a normal `<a href="/article/other-slug">`.
 

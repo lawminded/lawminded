@@ -22,7 +22,7 @@
         </tr>
         {% for v in votes %}
         <tr style="border-bottom:1px solid #F4F0E6;">
-          <td style="padding:6px 0;">{{ v['name'] or '—' }}</td>
+          <td style="padding:6px 0;">{{ v['name'] or '-' }}</td>
           <td>{{ v['email'] }}</td>
           <td><strong>{{ v['choice']|upper }}</strong></td>
           <td>{{ v['updated_at'] }}</td>

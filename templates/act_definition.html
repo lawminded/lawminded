@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% from '_icons.html' import icon %}
-{% block title %}"{{ defn.term }}" defined - Section {{ section.number }}, {{ act_title }} - Law Minded{% endblock %}
-{% block meta_desc %}What "{{ defn.term }}" means under section {{ section.number }} of the {{ act_title }} — the exact words of the definition.{% endblock %}
+{% block title %}"{{ defn.term }}" defined in section {{ section.number }}, {{ act_title }} - Law Minded{% endblock %}
+{% block meta_desc %}What "{{ defn.term }}" means under section {{ section.number }} of the {{ act_title }}, with the exact words of the definition.{% endblock %}
 
 {% block content %}
 <div class="page-hero page-hero--compact">
@@ -19,7 +19,7 @@
 <section>
   <div class="act-wrap">
     <div class="act-statute">
-      <div class="act-statute-head">Section {{ section.number }}({{ defn.num }}) — “{{ defn.term }}”</div>
+      <div class="act-statute-head">Section {{ section.number }}({{ defn.num }}): “{{ defn.term }}”</div>
       <div class="act-statute-body">
         <p>{{ defn.text }}</p>
       </div>

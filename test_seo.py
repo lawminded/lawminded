@@ -252,8 +252,8 @@ def main():
         assert art['author']['name'], p
         assert 'BreadcrumbList' in _types(blocks), p
 
-    # Articles carry Article schema whose author is the name + the held
-    # qualification and nothing else. The owner removed the author bio page and
+    # Articles carry Article schema whose author is the name and nothing else
+    # (the owner removed the qualification in Dec 2026). The owner removed the author bio page and
     # wants no bio, photo, job title or personal profile links anywhere, so
     # assert the absence as well as the presence.
     p = f'/article/{slugs[0]}'
@@ -262,8 +262,7 @@ def main():
     art = next(b for b in blocks if b.get('@type') == 'Article')
     person = art['author']
     assert person['name'] == 'Piyush Kundnani', person['name']
-    assert person['hasCredential']['name'] == 'B.Com', person.get('hasCredential')
-    for field in ('jobTitle', 'description', 'sameAs', 'image', 'url'):
+    for field in ('hasCredential', 'jobTitle', 'description', 'sameAs', 'image', 'url'):
         assert field not in person, f'{field} must stay off the author schema'
 
     # The author bio page is gone and must stay gone (301 to /about, not 200).

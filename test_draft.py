@@ -57,7 +57,7 @@ def test_valid_token_previews_but_does_not_index():
     assert r.status_code == 200, f'valid token -> {r.status_code}'
     html = r.get_data(as_text=True)
     assert 'Body of the draft.' in html, 'draft body missing from preview'
-    assert 'Draft — not published' in html, 'approval bar missing'
+    assert 'Draft, not published' in html, 'approval bar missing'
     assert 'noindex, nofollow' in html, 'draft preview is indexable'
 
 

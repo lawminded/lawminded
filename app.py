@@ -225,7 +225,7 @@ SITE_URL = os.getenv('SITE_URL', 'https://lawminded.in').rstrip('/')
 AUTHOR = {
     'name': 'Piyush Kundnani',
     'slug': 'piyush-kundnani',
-    'credential': 'B.Com',   # genuinely held — byline + schema hasCredential
+    # No qualification: the owner removed it from every byline and schema (Dec 2026).
 }
 
 # The nine landmark-judgment briefs are hand-written editorial content that
@@ -266,13 +266,13 @@ def unsubscribe_url(email):
 POLLS = {
     'templates-login': {
         'question': 'Should the document templates sit behind a free member login?',
-        'intro': ('We are adding many more templates — board resolutions, '
+        'intro': ('We are adding many more templates: board resolutions, '
                   'authorisations, minutes of meetings, agreements and affidavits. '
                   'A free login would let us keep your downloads in one place and '
                   'tell you when new formats are added. It also means one extra '
                   'step before you can download anything.'),
-        'yes': 'Yes — a free login is fine',
-        'no': 'No — keep downloads open to everyone',
+        'yes': 'Yes, a free login is fine',
+        'no': 'No, keep downloads open to everyone',
         'closes': '2026-09-10',
     },
 }
@@ -459,7 +459,7 @@ def _email_html(heading, body_html, unsub=None):
         f'{body_html}'
         '<hr style="border:0;border-top:1px solid #ECE6D8;margin:22px 0 12px;">'
         '<p style="margin:0;font:400 12px/1.6 Arial,sans-serif;color:#A99B78;">'
-        'Law&nbsp;Minded — India\'s free legal-awareness platform.</p>'
+        'Law&nbsp;Minded: free, plain-English guides to Indian law.</p>'
         f'{foot_unsub}'
         '</td></tr></table></td></tr></table></body></html>'
     )
@@ -1286,7 +1286,7 @@ def author_page(slug):
 
     Kept as a 301 rather than a 404 because the URL was in the sitemap and may
     be indexed; /about is the nearest surviving page about who publishes this
-    site. The byline still names the author and the credential, it just does
+    site. The byline still names the author, it just does
     not link anywhere.
     """
     return redirect(url_for('about'), code=301)
@@ -1700,7 +1700,7 @@ def feedback():
 def contact():
     # Every rejection below returns the same success payload a real submission
     # gets. Telling a bot which check caught it just helps it adapt.
-    ok = jsonify({'success': True, 'message': 'Your query has been submitted successfully!'})
+    ok = jsonify({'success': True, 'message': 'Thank you. Your message has been sent.'})
 
     # Honeypot: real users never fill the hidden "website" field; bots do.
     if request.form.get('website', '').strip():
@@ -1740,7 +1740,7 @@ def contact():
     try:
         # Internal notification to the team (reply goes straight to the sender).
         notify = Message(
-            subject=f'New enquiry from {name} — Law Minded',
+            subject=f'New enquiry from {name} (Law Minded)',
             recipients=[CONTACT_RECEIVER],
             body=f'Name: {name}\nEmail: {email}\n\nMessage:\n{query}'
         )
@@ -1748,27 +1748,27 @@ def contact():
         _deliver(notify)
         # Branded acknowledgement to the person who wrote in.
         send_branded_email(
-            subject='We received your message — Law Minded',
+            subject='We received your message',
             recipients=[email],
-            heading=f'Thanks, {name} — we have your message',
+            heading=f'Thanks, {name}. We have your message',
             body_html=(
                 '<p style="margin:0 0 12px;font:400 15px/1.65 Arial,sans-serif;">'
-                'Thanks for reaching out to Law Minded. We have received your message '
-                'and will get back to you as soon as we can.</p>'
+                'Thanks for writing to Law Minded. We have received your message '
+                'and will reply as soon as we can.</p>'
                 '<p style="margin:0;font:400 15px/1.65 Arial,sans-serif;color:#6F6857;">'
-                'You can simply reply to this email if you have anything to add.</p>'
+                'If you have anything to add, reply to this email.</p>'
             ),
             body_text=(
                 f'Hi {name},\n\n'
-                'Thanks for reaching out to Law Minded. We have received your message '
-                'and will get back to you as soon as we can.\n\n'
-                '— Law Minded'
+                'Thanks for writing to Law Minded. We have received your message '
+                'and will reply as soon as we can.\n\n'
+                'Law Minded'
             ),
         )
     except Exception:
         pass
 
-    return jsonify({'success': True, 'message': 'Your query has been submitted successfully!'})
+    return jsonify({'success': True, 'message': 'Thank you. Your message has been sent.'})
 
 
 @app.route('/newsletter', methods=['POST'])
@@ -1815,7 +1815,7 @@ def newsletter():
         db.commit()
     except sqlite3.IntegrityError:
         db.close()
-        return jsonify({'success': True, 'message': "You're already subscribed!"})
+        return jsonify({'success': True, 'message': "You're already subscribed."})
     db.close()
 
     try:
@@ -1828,7 +1828,7 @@ def newsletter():
             heading=f'Welcome, {hi}',
             body_html=(
                 '<p style="margin:0 0 12px;font:400 15px/1.65 Arial,sans-serif;">'
-                'You are now subscribed — thank you for joining.</p>'
+                'You are now subscribed. Thank you for joining.</p>'
                 '<p style="margin:0 0 12px;font:400 15px/1.65 Arial,sans-serif;">'
                 'From time to time we will send plain-English updates on compliance changes, '
                 'new guides, and important court judgments. Nothing more, and nothing you did not sign up for.</p>'
@@ -1838,11 +1838,11 @@ def newsletter():
             ),
             body_text=(
                 f'Hi {hi},\n\n'
-                'You are now subscribed to Law Minded — thank you for joining.\n\n'
+                'You are now subscribed to Law Minded. Thank you for joining.\n\n'
                 'From time to time we will send plain-English updates on compliance changes, '
                 'new guides, and important court judgments.\n\n'
                 f'Browse our free Knowledge Hub: {hub}\n\n'
-                '— Law Minded\n\n'
+                'Law Minded\n\n'
                 f'Unsubscribe anytime: {unsub}'
             ),
             unsub=unsub,
@@ -1995,7 +1995,7 @@ def download_request():
         db.commit()
         db.close()
 
-    return jsonify({'success': True, 'message': 'Download ready!'})
+    return jsonify({'success': True, 'message': 'Download ready.'})
 
 
 @app.route('/ads.txt')
@@ -2250,7 +2250,7 @@ def llms_txt():
     out = [
         '# Law Minded',
         '',
-        "> India's plain-English legal and compliance platform — corporate "
+        "> Plain-English guides to Indian law: corporate "
         'compliance, labour law, consumer rights and constitutional law, '
         'explained simply for founders, professionals and citizens.',
         '',

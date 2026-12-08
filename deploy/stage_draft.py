@@ -25,6 +25,7 @@ from itsdangerous import URLSafeSerializer
 # it here keeps this script as light as it has always been.
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import outcomes  # noqa: E402
+from undash import undash  # noqa: E402
 
 load_dotenv(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), '.env'))
 
@@ -47,6 +48,9 @@ def stage(article):
     missing = [k for k in REQUIRED if not article.get(k)]
     if missing:
         sys.exit(f'Article is missing required fields: {", ".join(missing)}')
+
+    # The owner wants no em dashes on the site; the writer still produces some.
+    article = {**article, **{k: undash(article.get(k)) for k in ('title', 'summary', 'content')}}
 
     conn = sqlite3.connect(DB_PATH)
     live = conn.execute('SELECT published FROM articles WHERE slug=?',

@@ -12,7 +12,7 @@
 {
  "@context":"https://schema.org",
  "@type":"Article",
- "headline":{{ (current.title ~ ' — Compared Side by Side')|tojson }},
+ "headline":{{ (current.title ~ ': Compared Side by Side')|tojson }},
  "description":{{ current.summary|tojson }},
  "mainEntityOfPage":"{{ site_url }}/compare/{{ current.slug }}",
  "author":{"@type":"Person","@id":"{{ site_url }}/#author","name":{{ author.name|tojson }}{% if author.credential %},"hasCredential":{"@type":"EducationalOccupationalCredential","credentialCategory":"degree","name":{{ author.credential|tojson }}}{% endif %}},
@@ -55,8 +55,8 @@
       <h1>{{ current.title }}</h1>
       <p>{{ current.summary }}</p>
       {% else %}
-      <h1>Compare Indian Laws Side by Side</h1>
-      <p>Five of the decisions people get wrong most often — company structure, rental agreements, where to file a complaint — set out column by column.</p>
+      <h1>Compare Indian laws side by side</h1>
+      <p>Five decisions people often get wrong, such as company structure, rental agreements and where to file a complaint, set out column by column.</p>
       {% endif %}
     </div>
   </div>
@@ -81,7 +81,7 @@
   {% if current %}
   <div class="table-scroll">
     <table class="compare-table">
-      <caption class="sr-only">{{ current.title }} — compared across {{ current.rows|length }} aspects</caption>
+      <caption class="sr-only">{{ current.title }}, compared across {{ current.rows|length }} aspects</caption>
       <thead>
         <tr>{% for h in current.headers %}<th scope="col">{{ h }}</th>{% endfor %}</tr>
       </thead>

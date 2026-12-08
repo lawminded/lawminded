@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% from '_icons.html' import icon %}
 {% block title %}Contact Us - Law Minded{% endblock %}
-{% block meta_desc %}Get in touch with Law Minded - ask a compliance question, suggest a topic, or collaborate with us.{% endblock %}
+{% block meta_desc %}Contact Law Minded to ask a compliance question, suggest a topic or work with us.{% endblock %}
 
 {% block content %}
 
@@ -9,8 +9,8 @@
   <img class="page-hero__bg" src="{{ url_for('static', filename='img/pages/contact.webp') }}" alt="" aria-hidden="true">
   <div class="page-hero__inner">
     <div class="page-hero__glass">
-      <h1>Get in Touch</h1>
-      <p>Have a compliance question, want to suggest a topic, or collaborate with Law Minded? We'd love to hear from you.</p>
+      <h1>Contact us</h1>
+      <p>Write to us with a compliance question, a topic you'd like covered, or an idea for working with Law Minded.</p>
     </div>
   </div>
 </div>
@@ -23,7 +23,7 @@
 <section>
   <div class="contact-grid">
     <div class="contact-info">
-      <h2>Reach Out</h2>
+      <h2>Contact details</h2>
       <p>We typically respond within 1-2 business days. For legal awareness queries, please remember our content is educational and not a substitute for professional legal advice.</p>
       <div class="contact-detail">
         <div class="contact-detail-icon">{{ icon('mail', 20) }}</div>
@@ -45,22 +45,22 @@
          back faster than a human could type. See looks_like_spam in app.py. #}
       <input type="hidden" name="ft" value="{{ form_token() }}">
       <div class="form-group">
-        <label for="fname">Full Name <span class="req">*</span></label>
+        <label for="fname">Full name <span class="req">*</span></label>
         <input type="text" id="fname" name="name" placeholder="Your full name" autocomplete="name">
         <div class="form-err" id="fnameErr">Name is required.</div>
       </div>
       <div class="form-group">
-        <label for="femail">Email Address <span class="req">*</span></label>
+        <label for="femail">Email address <span class="req">*</span></label>
         <input type="email" id="femail" name="email" placeholder="your@email.com" autocomplete="email">
         <div class="form-err" id="femailErr">Valid email is required.</div>
       </div>
       <div class="form-group">
-        <label for="fquery">Your Query <span class="req">*</span></label>
-        <textarea id="fquery" name="query" placeholder="Describe your question or how we can help you...">{% if service %}I'd like a quote for: {{ service }}.
+        <label for="fquery">Your question <span class="req">*</span></label>
+        <textarea id="fquery" name="query" placeholder="Describe your question">{% if service %}I'd like a quote for: {{ service }}.
 {% endif %}</textarea>
         <div class="form-err" id="fqueryErr">Please describe your query (at least 20 characters).</div>
       </div>
-      <button type="submit" class="form-submit">Send Message</button>
+      <button type="submit" class="form-submit">Send message</button>
       <div class="form-success" id="formSuccess">{{ icon('check', 16) }} Your message has been sent. We'll get back to you soon.</div>
       <div class="form-error-msg" id="formErrorMsg"></div>
     </form>

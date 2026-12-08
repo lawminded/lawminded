@@ -1,3 +1,4 @@
+import re
 import sqlite3
 import os
 
@@ -184,7 +185,7 @@ def apply_content_migrations():
 # `git push` + restart — there is no separate migration runner. PRAGMA
 # user_version makes each block run exactly once, so an article the owner later
 # edits through the admin UI is never silently overwritten on the next restart.
-_SCHEMA_VERSION = 8
+_SCHEMA_VERSION = 10
 
 
 # ─── Real publication dates ──────────────────────────────────────────────────
@@ -619,7 +620,58 @@ def _apply_content_migrations(c):
 
         _touch(c, 'ccfs-2026-companies-compliance-facilitation-scheme')
 
+        c.execute('PRAGMA user_version = 8')
+
+    if version < 9:
+        # No em dashes (owner, 8 Dec 2026: they read as AI-written). 1,145 sat
+        # in article bodies, plus summaries and six titles. undash() picks a
+        # comma, colon, full stop or brackets for each one from its context;
+        # the titles below were rewritten by hand because they already carry a
+        # colon. Punctuation only, so dates are deliberately not touched.
+        from undash import undash
+        for slug, title in UNDASHED_TITLES.items():
+            c.execute("UPDATE articles SET title = ? WHERE slug = ? AND title LIKE '%—%'",
+                      (title, slug))
+        for row in c.execute('SELECT id, title, summary, seo_title, content FROM articles').fetchall():
+            fixed = [undash(v) for v in row[1:]]
+            if fixed != list(row[1:]):
+                c.execute('UPDATE articles SET title = ?, summary = ?, seo_title = ?, content = ? '
+                          'WHERE id = ?', (*fixed, row[0]))
+
+        c.execute('PRAGMA user_version = 9')
+
+    if version < 10:
+        # The same clean-up for a spaced hyphen standing in for a dash ("e-Jagriti
+        # - Step by Step"). Only where a lower-case word follows, so number and
+        # date ranges ("30 - 60 days", "1 April – 30 September") are left alone.
+        for slug, old, new in HYPHEN_TITLES:
+            c.execute('UPDATE articles SET title = ? WHERE slug = ? AND title = ?', (new, slug, old))
+        for aid, summary in c.execute('SELECT id, summary FROM articles').fetchall():
+            if summary:
+                fixed = re.sub(r'\s[-–]\s(?=[a-z])', ', ' if ': ' in summary else ': ', summary)
+                if fixed != summary:
+                    c.execute('UPDATE articles SET summary = ? WHERE id = ?', (fixed, aid))
+
         c.execute(f'PRAGMA user_version = {_SCHEMA_VERSION}')
+
+
+HYPHEN_TITLES = [
+    ('consumer-complaint-guide', 'How to File a Consumer Complaint Online on e-Jagriti - Step by Step',
+     'How to File a Consumer Complaint Online on e-Jagriti: Step by Step'),
+    ('companies-act-2013-guide', 'Companies Act, 2013 - Key Provisions Every Director Must Know',
+     'Companies Act, 2013: Key Provisions Every Director Must Know'),
+    ('bns-bnss-bsa-new-criminal-laws', "BNS, BNSS & BSA - India's New Criminal Laws Explained Simply",
+     "BNS, BNSS & BSA: India's New Criminal Laws Explained Simply"),
+]
+
+UNDASHED_TITLES = {
+    'fpo-further-public-offer-explained':
+        'FPO (Further Public Offer): Rules, the Fast-Track Route and How Listed Companies Raise Again',
+    'fdi-reporting-fc-gpr-fc-trs-fla-compliance':
+        'FDI Reporting for FC-GPR, FC-TRS, FLA, Form DI and APR: Deadlines, Limits and the LSF Cure',
+    'competition-act-agreements-abuse-dominance':
+        'Competition Act 2002: Cartels, Anti-Competitive Agreements, Abuse of Dominance, Penalties and Case Law',
+}
 
 
 # Rewritten bodies live one-per-file rather than as string literals in
@@ -1636,7 +1688,10 @@ def seed_articles():
 
     # Only insert slugs that aren't already in the table (never overwrite),
     # and never re-seed a retired (de-duplicated) article.
-    to_insert = [a for a in articles if a[1] not in existing and a[1] not in RETIRED_SLUGS]
+    # undash: a brand-new database gets the same punctuation as production.
+    from undash import undash
+    to_insert = [(undash(a[0]),) + tuple(a[1:5]) + (undash(a[5]), undash(a[6]))
+                 for a in articles if a[1] not in existing and a[1] not in RETIRED_SLUGS]
     if to_insert:
         conn.executemany(
             'INSERT INTO articles (title, slug, category, act, read_time, summary, content) VALUES (?,?,?,?,?,?,?)',
@@ -1657,7 +1712,7 @@ def seed_articles():
         if a and any(m in (r['content'] or '') for m in SCAFFOLD):
             conn.execute(
                 'UPDATE articles SET title=?, category=?, act=?, read_time=?, summary=?, content=? WHERE id=?',
-                (a[0], a[2], a[3], a[4], a[5], a[6], r['id'])
+                (undash(a[0]), a[2], a[3], a[4], undash(a[5]), undash(a[6]), r['id'])
             )
 
     conn.commit()

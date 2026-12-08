@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% from '_icons.html' import icon %}
-{% block title %}Law Minded — Indian Law & Compliance in Plain English{% endblock %}
+{% block title %}Law Minded: Indian Law & Compliance in Plain English{% endblock %}
 
 {% block head_extra %}
 <script type="application/ld+json">
@@ -30,15 +30,15 @@
     {# Each chip goes to its topic hub. These were plain <span>s until Aug 2026,
        which left all 11 hub pages unlinked from the site's strongest page. #}
     <div class="hero-tags">
-      <a class="hero-tag" href="{{ url_for('topic', slug='corporate-compliance') }}">Corporate Compliance</a>
-      <a class="hero-tag" href="{{ url_for('topic', slug='labour-and-employment') }}">Labour Law</a>
-      <a class="hero-tag" href="{{ url_for('topic', slug='consumer-rights-and-rti') }}">Consumer Rights &amp; RTI</a>
-      <a class="hero-tag" href="{{ url_for('topic', slug='sebi-and-securities-law') }}">SEBI &amp; Securities</a>
+      <a class="hero-tag" href="{{ url_for('topic', slug='corporate-compliance') }}">Corporate compliance</a>
+      <a class="hero-tag" href="{{ url_for('topic', slug='labour-and-employment') }}">Labour law</a>
+      <a class="hero-tag" href="{{ url_for('topic', slug='consumer-rights-and-rti') }}">Consumer rights &amp; RTI</a>
+      <a class="hero-tag" href="{{ url_for('topic', slug='sebi-and-securities-law') }}">SEBI &amp; securities</a>
       <a class="hero-tag" href="{{ url_for('topic', slug='tax-and-gst') }}">Tax &amp; GST</a>
     </div>
     <div class="hero-actions">
-      <a href="{{ url_for('blogs') }}" class="btn-primary">Explore Knowledge Hub</a>
-      <a href="{{ url_for('templates_page') }}" class="btn-secondary">Free Templates</a>
+      <a href="{{ url_for('blogs') }}" class="btn-primary">Read the guides</a>
+      <a href="{{ url_for('templates_page') }}" class="btn-secondary">Document formats</a>
     </div>
   </div>
   <div class="hero-visual">
@@ -47,7 +47,7 @@
   </div>
 </section>
 
-<!-- WHAT THIS IS — the page's one self-contained, quotable passage -->
+<!-- WHAT THIS IS: the page's one self-contained, quotable passage -->
 <section class="intro-block">
   <p>
     <strong>Law Minded</strong> is a free legal awareness platform that explains Indian law in plain English.
@@ -55,11 +55,9 @@
     and the RTI Act, SEBI and securities regulation, FEMA, tax and GST, contracts, property, and the
     fundamental rights every Indian citizen holds. The library runs to {{ stats.articles }} guides across
     {{ stats.topics }} practice areas, {{ stats.formats }} downloadable document formats, and
-    {{ stats.judgments }} landmark Supreme Court judgments explained without jargon. Everything is free —
-    no login, no paywall, no trial. Law Minded is written and edited by
-    {{ author.name }}{% if author.credential %}, {{ author.credential }}{% endif %}.
-    The guides are free and will stay free. If you'd rather someone filed it for you, see our
-    <a href="{{ url_for('services') }}">incorporation and compliance services</a>.
+    {{ stats.judgments }} landmark Supreme Court judgments explained without jargon. All of it is free to read, with
+    no login and no paywall, and it will stay free. For businesses that would rather hand the
+    filing over, we also offer <a href="{{ url_for('services') }}">incorporation and compliance services</a>.
   </p>
 </section>
 
@@ -81,10 +79,10 @@
   </ul>
 </section>
 
-<!-- START WITH YOUR QUESTION — people arrive with a problem, not a category -->
+<!-- START WITH YOUR QUESTION: people arrive with a problem, not a category -->
 <section>
   <h2 class="section-title">Start with your question</h2>
-  <p class="section-sub">The situations people most often land here for.</p>
+  <p class="section-sub">Common situations, and where to start reading.</p>
   <div class="quick-help">
     <a href="{{ url_for('topic', slug='consumer-rights-and-rti') }}">A shop or seller refused my refund {{ icon('arrow-right', 14) }}</a>
     <a href="{{ url_for('topic', slug='labour-and-employment') }}">I was let go without notice or dues {{ icon('arrow-right', 14) }}</a>
@@ -98,7 +96,7 @@
 <!-- FEATURED ARTICLES -->
 <section class="section-alt">
   <h2 class="section-title">Latest articles</h2>
-  <p class="section-sub">Fresh, plain-English guides on the laws that affect your business and your rights.</p>
+  <p class="section-sub">New and updated guides, most recent first.</p>
   {% if featured %}
   <div class="blog-grid">
     {% for art in featured %}
@@ -123,7 +121,7 @@
     {% endfor %}
   </div>
   <div class="section-cta">
-    <a href="{{ url_for('blogs') }}" class="btn-primary">View All Articles</a>
+    <a href="{{ url_for('blogs') }}" class="btn-primary">All articles</a>
   </div>
   {% else %}
   <p class="empty-note">No articles published yet.</p>
@@ -139,8 +137,8 @@
 <section class="newsletter-section">
   <div class="newsletter-inner">
     <div>
-      <h2>Stay ahead of every compliance update</h2>
-      <p>MCA circulars, budget changes, labour code notifications and new Supreme Court rulings, delivered to your inbox. No spam. Unsubscribe anytime.</p>
+      <h2>Compliance changes, by email</h2>
+      <p>MCA circulars, budget changes, labour code notifications and new Supreme Court rulings, sent to your inbox.</p>
     </div>
     <form class="nl-form" id="nlForm" action="{{ url_for('newsletter') }}" method="post" onsubmit="subscribeNewsletter();return false;">
       <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
@@ -150,8 +148,8 @@
       <input type="text" id="nlName" name="name" placeholder="Your name (optional)">
       <label class="sr-only" for="nlEmail">Email address</label>
       <input type="email" id="nlEmail" name="email" placeholder="your@email.com" required>
-      <button id="nlBtn" type="submit">Subscribe Free</button>
-      <span class="nl-note">No spam. Unsubscribe anytime.</span>
+      <button id="nlBtn" type="submit">Subscribe</button>
+      <span class="nl-note">Unsubscribe at any time.</span>
     </form>
   </div>
 </section>

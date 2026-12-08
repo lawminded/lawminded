@@ -18,7 +18,7 @@
     <tr>
       <td style="font-weight:500;color:var(--dark);">{{ d['icon'] }} {{ d['title'] }}</td>
       <td>{{ d['slug'] }}</td>
-      <td>{{ d['tags'] or '—' }}</td>
+      <td>{{ d['tags'] or '-' }}</td>
       <td style="white-space:nowrap;">
         <a href="{{ url_for('admin_document_edit', doc_id=d['id']) }}" class="btn-secondary btn-sm" style="margin-right:.4rem;">Edit</a>
         <form method="POST" action="{{ url_for('admin_document_delete', doc_id=d['id']) }}" style="display:inline;" onsubmit="return confirm('Delete this document? This cannot be undone.');">

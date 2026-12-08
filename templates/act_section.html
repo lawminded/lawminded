@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% from '_icons.html' import icon %}
 {% block title %}Section {{ section.number }} of the {{ act_title }}: {{ section.heading }} - Law Minded{% endblock %}
-{% block meta_desc %}Section {{ section.number }} of the {{ act_title }} — {{ section.heading }}, explained in plain English, with the exact words of the Act.{% endblock %}
+{% block meta_desc %}Section {{ section.number }} of the {{ act_title }} ({{ section.heading }}), explained in plain English, with the exact words of the Act.{% endblock %}
 
 {% block content %}
 <div class="page-hero page-hero--compact">
@@ -59,7 +59,7 @@
 
     {% if chapter %}
     <p class="act-back"><a href="{{ url_for('act_chapter', slug=chapter.slug) }}">
-      All sections in Chapter {{ chapter.roman }} — {{ chapter.title }}</a></p>
+      All sections in Chapter {{ chapter.roman }}: {{ chapter.title }}</a></p>
     {% endif %}
 
   </div>

@@ -47,7 +47,7 @@
 {% block content %}
 {% if draft_token %}
 <div class="draft-bar">
-  <p><strong>Draft — not published.</strong> Read it through, then choose.</p>
+  <p><strong>Draft, not published.</strong> Read it through, then choose.</p>
   <div class="draft-bar__actions">
     <form method="POST" action="{{ url_for('draft_publish', slug=article['slug']) }}">
       <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
@@ -57,7 +57,7 @@
     <details class="draft-reject">
       <summary class="btn-secondary">Reject</summary>
       <div class="draft-reject__panel">
-        <p class="draft-reject__label">Why? One tap — it teaches the writer.</p>
+        <p class="draft-reject__label">Why? One tap, and the writer learns from it.</p>
         <form method="POST" action="{{ url_for('draft_reject', slug=article['slug']) }}"
               class="draft-reject__reasons" onsubmit="return confirm('Delete this draft?');">
           <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
@@ -149,7 +149,7 @@
 
   {% if related %}
   <div class="related-block">
-    <h2 class="related-title">Related Articles</h2>
+    <h2 class="related-title">Related articles</h2>
     <div class="blog-grid">
       {% for art in related %}
       <article class="blog-card">
@@ -166,7 +166,7 @@
   {% endif %}
 
   <div class="article-nl">
-    <div class="article-nl-tag">Stay Updated</div>
+    <div class="article-nl-tag">Newsletter</div>
     <p>Get compliance updates and new articles straight to your inbox.</p>
     <form class="article-nl-row" id="nlForm" action="{{ url_for('newsletter') }}" method="post" onsubmit="subscribeNewsletter();return false;">
       <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
@@ -175,7 +175,7 @@
       <input type="hidden" id="nlName" name="name" value="">
       <label class="sr-only" for="nlEmail">Email address</label>
       <input type="email" id="nlEmail" name="email" placeholder="your@email.com" required>
-      <button id="nlBtn" type="submit">Subscribe Free</button>
+      <button id="nlBtn" type="submit">Subscribe</button>
     </form>
   </div>
 </div><!-- /.article-after -->

@@ -85,11 +85,11 @@
   <div class="dl-modal">
     <button class="dl-close" onclick="closeDlModal()" aria-label="Close">{{ icon('close', 18) }}</button>
     <div class="dl-modal-icon">{{ icon('file', 26) }}</div>
-    <h3>Get Your Free Template</h3>
+    <h3>Download this template</h3>
     <p>Enter your email to receive compliance updates along with your download, or skip to download directly.</p>
     <div class="dl-email-row">
       <input type="email" id="dlEmail" placeholder="your@email.com">
-      <button onclick="dlSubscribeAndDownload()">Subscribe &amp; Download</button>
+      <button onclick="dlSubscribeAndDownload()">Subscribe and download</button>
     </div>
     <button class="dl-skip" onclick="dlSkipAndDownload()">No thanks, just download</button>
   </div>
@@ -148,7 +148,7 @@
       </div>
     </div>
     <div class="footer-col">
-      <h4>Explore</h4>
+      <h4>Pages</h4>
       <ul>
         <li><a href="{{ url_for('index') }}">Home</a></li>
         <li><a href="{{ url_for('about') }}">About Us</a></li>
