@@ -236,30 +236,6 @@ function subscribeNewsletter() {
 }
 
 // ─── Act Comparison ──────────────────────────────────────────────────────────
-// ─── Animated Counters ────────────────────────────────────────────────────────
-const statsObs = new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if (e.isIntersecting) {
-      document.querySelectorAll('.stat-num').forEach(el => {
-        const target = parseInt(el.dataset.target), suffix = el.dataset.suffix || '';
-        let start = 0;
-        const step = Math.ceil(target / 88);
-        const t = setInterval(() => {
-          start = Math.min(start + step, target);
-          el.textContent = start + suffix;
-          if (start >= target) clearInterval(t);
-        }, 16);
-      });
-      statsObs.disconnect();
-    }
-  });
-// Fires early (200px out) so the count-up finishes as the bar scrolls in. The
-// real numbers are now server-rendered, so a late trigger would visibly snap
-// them back to 0 before counting.
-}, { threshold: 0, rootMargin: '200px 0px' });
-const sb = document.getElementById('statsBar');
-if (sb) statsObs.observe(sb);
-
 // ─── Global click handlers ────────────────────────────────────────────────────
 window.addEventListener('click', e => {
   const dl = document.getElementById('dlOverlay');

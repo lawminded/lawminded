@@ -1269,6 +1269,7 @@ def index():
         'formats': formats_count(),
         'topics': len(C.TOPICS),
         'judgments': len(C.JUDGMENTS),
+        'act_chapters': len(act.published_chapters()),
     }
     return render_template('index.html', featured=articles[:6], stats=stats,
                            hero_image='/static/img/pages/home.webp')

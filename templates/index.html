@@ -56,13 +56,14 @@
   </div>
 </section>
 
-<!-- STATS — real values rendered server-side; JS animates up to them -->
-<div class="stats-bar" id="statsBar">
-  <div class="stat-item"><div class="stat-num" data-target="{{ stats.articles }}" data-suffix="+">{{ stats.articles }}+</div><div class="stat-label">Guides Published</div></div>
-  <div class="stat-item"><div class="stat-num" data-target="{{ stats.formats }}" data-suffix="+">{{ stats.formats }}+</div><div class="stat-label">Free Document Formats</div></div>
-  <div class="stat-item"><div class="stat-num" data-target="{{ stats.topics }}" data-suffix="">{{ stats.topics }}</div><div class="stat-label">Practice Areas</div></div>
-  <div class="stat-item"><div class="stat-num" data-target="100" data-suffix="%">100%</div><div class="stat-label">Free, Forever</div></div>
-</div>
+<!-- FACTS — counted live, shown as plain text. No count-up: a number that
+     spins up from zero reads as a template, not a reference. -->
+<ul class="facts-bar">
+  <li><strong>{{ stats.articles }}</strong> guides</li>
+  <li><strong>{{ stats.formats }}</strong> free formats</li>
+  <li><strong>{{ stats.topics }}</strong> practice areas</li>
+  <li><a href="{{ url_for('act_index') }}">Companies Act, 2013: <strong>{{ stats.act_chapters }}</strong> chapters explained</a></li>
+</ul>
 
 <!-- WHAT THIS IS — the page's one self-contained, quotable passage -->
 <section class="intro-block">
