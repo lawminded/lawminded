@@ -1358,3 +1358,20 @@ button .ic,a .ic,.offer-link .ic,.blog-link .ic{vertical-align:middle;}
 .article-body .prose .case-law{border:1px solid var(--border);border-radius:var(--r-md);background:var(--card-bg);padding:1.3rem 1.35rem .35rem;margin:1.5rem 0 1.9rem;}
 .article-body .prose .case-law p{margin-bottom:1.1rem;}
 .article-body .prose .case-law p strong:first-child{display:block;font-family:var(--uf);font-size:.8rem;font-weight:600;color:var(--gold-ink);margin-bottom:.2rem;}
+
+/* ─── Draft shared for review: comments under the article ───────────── */
+.draft-bar a.btn-secondary{text-decoration:none;padding:8px 16px;border:1px solid rgba(0,0,0,.35);border-radius:var(--r-sm);font-family:var(--uf);font-size:.85rem;font-weight:600;}
+.review-comments{max-width:46rem;margin:0 0 3rem;scroll-margin-top:calc(var(--nav-h) + 4.5rem);}
+.review-comments h2{font-family:var(--hf);font-size:1.45rem;color:var(--dark);margin-bottom:.4rem;}
+.review-comments__note,.review-comments__empty{font-family:var(--uf);font-size:.9rem;color:var(--mid);margin-bottom:1.2rem;}
+.review-comments__thanks{font-family:var(--uf);font-size:.92rem;color:var(--dark);background:var(--gold-tint);border:1px solid var(--border);border-radius:var(--r-sm);padding:.7rem 1rem;margin-bottom:1.2rem;}
+.review-comment{border:1px solid var(--border);border-radius:var(--r-md);background:var(--card-bg);padding:.9rem 1.1rem;margin-bottom:.8rem;}
+.review-comment__meta{font-family:var(--uf);font-size:.8rem;color:var(--mid);margin-bottom:.35rem;}
+.review-comment__meta strong{color:var(--dark);}
+.review-comment__text{font-family:var(--bf);font-size:.98rem;line-height:1.7;color:var(--charcoal);white-space:pre-line;margin:0;}
+.review-form{display:grid;gap:.45rem;margin-top:1.6rem;}
+.review-form label{font-family:var(--uf);font-size:.85rem;font-weight:600;color:var(--dark);margin-top:.5rem;}
+.review-form input[type=text],.review-form textarea{font:inherit;font-family:var(--uf);font-size:.95rem;color:var(--dark);background:var(--card-bg);border:1px solid var(--border);border-radius:var(--r-sm);padding:.7rem .85rem;}
+.review-form textarea{resize:vertical;min-height:8rem;}
+.review-form input:focus-visible,.review-form textarea:focus-visible{outline:2px solid var(--gold);outline-offset:1px;}
+.review-form button{justify-self:start;margin-top:.6rem;}

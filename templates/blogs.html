@@ -17,12 +17,12 @@
 
 <section>
   <div class="blog-tabs">
-    {% for key, label in category_map.items() %}
+    {% for key, label in category_map.items() if articles_by_cat.get(key) %}
     <button class="tab-btn {{ 'active' if loop.first }}" onclick="switchTab('{{ key }}', this)">{{ label }}</button>
     {% endfor %}
   </div>
 
-  {% for cat_key, label in category_map.items() %}
+  {% for cat_key, label in category_map.items() if articles_by_cat.get(cat_key) %}
   <div class="tab-content {{ 'active' if loop.first }}" id="tab-{{ cat_key }}">
     {% set arts = articles_by_cat.get(cat_key, []) %}
     {% if arts %}

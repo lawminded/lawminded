@@ -335,6 +335,17 @@ def draft_url(slug):
     return f'{SITE_URL}/draft/{slug}?t={_draft_serializer.dumps(slug)}'
 
 
+# A draft shared with outside reviewers (Dec 2026, the CA Foundation notes). Its
+# own salt, so a review link can never be used on /draft/<slug>/publish: the
+# people holding it can read and comment, nothing else.
+_review_serializer = URLSafeSerializer(app.secret_key, salt='lm-review')
+
+
+def review_url(slug):
+    """Absolute, signed review link for an unpublished draft."""
+    return f'{SITE_URL}/review/{slug}?t={_review_serializer.dumps(slug)}'
+
+
 # ─── Public-form abuse defence ───────────────────────────────────────────────
 # A form-spam campaign ("RobertMom" — short "what is your price" messages in
 # rotating languages) put 3,300 entries through /contact over nine days in Aug
@@ -1426,6 +1437,56 @@ def draft_reject(slug):
     return redirect(url_for('index'))
 
 
+# ─── Draft shared for review: read and comment, no publishing ────────────────
+def _load_review(slug, token):
+    try:
+        if _review_serializer.loads(token or '') != slug:
+            abort(404)
+    except BadSignature:
+        abort(404)
+    db = get_db()
+    row = db.execute('SELECT * FROM articles WHERE slug=? AND published=0', (slug,)).fetchone()
+    comments = db.execute('SELECT name, comment, created_at FROM review_comments '
+                          'WHERE slug=? ORDER BY id', (slug,)).fetchall() if row else []
+    db.close()
+    if not row:
+        abort(404)
+    return row, comments
+
+
+@app.route('/review/<slug>')
+def review_draft(slug):
+    token = request.args.get('t')
+    row, comments = _load_review(slug, token)
+    return render_template('article.html', article=row, related=[],
+                           hero_image=_article_image_url(slug), review_token=token,
+                           review_comments=comments, review_sent=request.args.get('sent') == '1')
+
+
+@app.route('/review/<slug>/comment', methods=['POST'])
+@limiter.limit('10 per hour; 40 per day')
+def review_comment(slug):
+    token = request.form.get('t')
+    _load_review(slug, token)
+    back = url_for('review_draft', slug=slug, t=token)
+    # Same guards as the other public forms: a hidden field bots fill in, and a
+    # signed timestamp humans cannot beat. Nothing is emailed, so a comment that
+    # slips through can only ever be an unwanted row on this one page.
+    if request.form.get('website', '').strip() or not form_token_ok(request.form.get('ft', '')):
+        return redirect(back + '#review-comments')
+    comment = request.form.get('comment', '').strip()[:2000]
+    name = request.form.get('name', '').strip()[:80]
+    if _NAME_BAD_RE.search(name):
+        name = ''
+    if comment:
+        db = get_db()
+        db.execute('INSERT INTO review_comments (slug, name, comment, created_at) VALUES (?,?,?,?)',
+                   (slug, name, comment, ist_now()))
+        db.commit()
+        db.close()
+    return redirect(url_for('review_draft', slug=slug, t=token, sent=1) + '#review-comments')
+
+
 @app.route('/templates')
 def templates_page():
     # Old starter-draft templates retired; the real Word Formats Library is now
@@ -2140,7 +2201,10 @@ def robots_txt():
 def sitemap_page():
     # Human-readable HTML site map (this is what the footer "Sitemap" link opens).
     # Distinct from the machine-readable /sitemap.xml below, which is for search engines.
-    return render_template('sitemap.html', judgments=C.JUDGMENTS)
+    db = get_db()
+    live_cats = {r[0] for r in db.execute('SELECT DISTINCT category FROM articles WHERE published=1')}
+    db.close()
+    return render_template('sitemap.html', judgments=C.JUDGMENTS, live_cats=live_cats)
 
 
 @app.route('/sitemap.xml')

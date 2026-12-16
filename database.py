@@ -103,6 +103,16 @@ def init_db():
             created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
         );
 
+        -- Comments left on a draft shared for review (/review/<slug>). The draft
+        -- itself stays unpublished; only people holding the signed link see it.
+        CREATE TABLE IF NOT EXISTS review_comments (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            slug TEXT NOT NULL,
+            name TEXT,
+            comment TEXT NOT NULL,
+            created_at TEXT
+        );
+
         CREATE TABLE IF NOT EXISTS documents (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             doc_type TEXT NOT NULL,          -- 'template' | 'board' | 'special'

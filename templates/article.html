@@ -3,7 +3,7 @@
 {% block title %}{{ article|seotitle }}{% endblock %}
 {% block meta_desc %}{{ seo_descriptions.get(article['slug']) or article['summary'] }}{% endblock %}
 {% block og_type %}article{% endblock %}
-{% block robots %}{% if draft_token %}noindex, nofollow{% else %}index, follow{% endif %}{% endblock %}
+{% block robots %}{% if draft_token or review_token %}noindex, nofollow{% else %}index, follow{% endif %}{% endblock %}
 {% block head_extra %}
 <script type="application/ld+json">
 {
@@ -81,6 +81,11 @@
     </details>
   </div>
 </div>
+{% elif review_token %}
+<div class="draft-bar">
+  <p><strong>Draft for review, not final.</strong> This page is not published. Please read it and leave your comments in the box at the end.</p>
+  <a class="btn-secondary" href="#review-comments">Add a comment</a>
+</div>
 {% endif %}
 <!-- Reading progress -->
 <div class="reading-progress" aria-hidden="true"><span id="readBar"></span></div>
@@ -140,12 +145,39 @@
 <div class="article-after">
   <hr class="rule">
 
+  {% if review_token %}
+  <section class="review-comments" id="review-comments" aria-labelledby="rcTitle">
+    <h2 id="rcTitle">Review comments</h2>
+    <p class="review-comments__note">Anyone who has this link can read this draft and see the comments below.</p>
+    {% if review_sent %}<p class="review-comments__thanks" role="status">Thank you. Your comment has been saved.</p>{% endif %}
+    {% for c in review_comments %}
+    <div class="review-comment">
+      <p class="review-comment__meta"><strong>{{ c['name'] or 'Reviewer' }}</strong> · {{ (c['created_at'] or '')[:16] }}</p>
+      <p class="review-comment__text">{{ c['comment'] }}</p>
+    </div>
+    {% else %}
+    <p class="review-comments__empty">No comments yet.</p>
+    {% endfor %}
+    <form class="review-form" method="POST" action="{{ url_for('review_comment', slug=article['slug']) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="t" value="{{ review_token }}">
+      <input type="hidden" name="ft" value="{{ form_token() }}">
+      <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp-field">
+      <label for="rcName">Your name (optional)</label>
+      <input type="text" id="rcName" name="name" maxlength="80" autocomplete="name">
+      <label for="rcComment">Your comment</label>
+      <textarea id="rcComment" name="comment" rows="5" maxlength="2000" required placeholder="Which section, and what should change?"></textarea>
+      <button type="submit" class="btn-primary">Send comment</button>
+    </form>
+  </section>
+  {% else %}
   <div class="article-footer-row">
     <div class="article-footer-note">
       This article is for educational purposes only and does not constitute legal advice.
     </div>
     <button class="wa-share" onclick="openShare('{{ article['title']|replace("'","") }}', '{{ url_for('article', slug=article['slug'], _external=True) }}')">{{ icon('share', 14) }} Share this article</button>
   </div>
+  {% endif %}
 
   {% if related %}
   <div class="related-block">
@@ -165,6 +197,7 @@
   </div>
   {% endif %}
 
+  {% if not review_token %}
   <div class="article-nl">
     <div class="article-nl-tag">Newsletter</div>
     <p>Get compliance updates and new articles straight to your inbox.</p>
@@ -178,5 +211,6 @@
       <button id="nlBtn" type="submit">Subscribe</button>
     </form>
   </div>
+  {% endif %}
 </div><!-- /.article-after -->
 {% endblock %}
