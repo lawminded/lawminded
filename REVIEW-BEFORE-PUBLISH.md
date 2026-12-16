@@ -1290,3 +1290,22 @@ the material read).
 
 Readability: about 2,650 words; average sentence 16.6 words; no sentence over 40
 words outside the tables. No em dashes, no spaced hyphens.
+
+### Update, 17 Dec 2026: note 3 rewritten to the owner's format
+
+The owner asked for a chapter explained in simple English instead of a blog: no intro,
+the Act's own words first, then the meaning, and each case as Facts, Principle, Held.
+Rewritten accordingly.
+
+- Every act-quote paragraph checked word for word against the India Code text: 0 mismatches.
+- Bhagwandas Kedia now verified against the judgment text (Shah J., majority; read via
+  casemine, which carries paras 1 to 20): Girdharilal of Ahmedabad offered by long-distance
+  telephone to buy cotton seed cake; Kedia accepted at Khamgaon; the contract was complete
+  where acceptance was heard, so the Ahmedabad court had jurisdiction; Hidayatullah J.
+  dissented. Decided 30 August 1965 (reported AIR 1966 SC 543), so the note says 1965.
+- Lalman Shukla: reward of Rs 501 announced after Lalman left; confirmed by two
+  case summaries (drishtijudiciary, legalserviceindia) and consistent with ICAI's material.
+- Dropped from the first draft: Tinn v Hoffman, Stevenson v McLean and Great Northern
+  Railway v Witham as named cases (their rules stay, stated without a case).
+- Readability: about 3,950 words including the statute text; our own prose averages
+  13.5 words a sentence, longest 33. No em dashes outside act-quote blocks.

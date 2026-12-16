@@ -1345,3 +1345,16 @@ button .ic,a .ic,.offer-link .ic,.blog-link .ic{vertical-align:middle;}
   .svc-aside{position:static;}
 }
 @media(prefers-reduced-motion:reduce){.doc-toc a{transition:none;}}
+
+/* ─── CA FOUNDATION NOTES: the Act's words and case boxes ──────────────
+   The owner's format (Dec 2026): the section as the Act prints it, then its
+   meaning in simple English; each case as Facts, Principle, Held, with space
+   between the three. */
+.article-body .prose h3{font-family:var(--hf);font-size:1.18rem;color:var(--dark);margin:1.9rem 0 .55rem;}
+.article-body .prose h4{font-family:var(--hf);font-size:1.05rem;color:var(--dark);margin:0 0 .9rem;}
+.article-body .prose blockquote.act-quote{border:1px solid var(--border);border-radius:var(--r-md);background:var(--alt);padding:2.1rem 1.35rem .35rem;position:relative;font-size:.98rem;line-height:1.75;}
+.article-body .prose blockquote.act-quote::before{content:"The Act says";position:absolute;top:.75rem;left:1.35rem;font-family:var(--uf);font-size:.75rem;font-weight:600;color:var(--gold-ink);}
+.article-body .prose blockquote.act-quote p{font-size:inherit;line-height:inherit;margin-bottom:.8rem;}
+.article-body .prose .case-law{border:1px solid var(--border);border-radius:var(--r-md);background:var(--card-bg);padding:1.3rem 1.35rem .35rem;margin:1.5rem 0 1.9rem;}
+.article-body .prose .case-law p{margin-bottom:1.1rem;}
+.article-body .prose .case-law p strong:first-child{display:block;font-family:var(--uf);font-size:.8rem;font-weight:600;color:var(--gold-ink);margin-bottom:.2rem;}

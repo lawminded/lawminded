@@ -183,10 +183,20 @@ def _segment(seg):
     return out
 
 
+# The Act's own words, quoted in a CA Foundation note, keep their dashes: they
+# are the exact text of the law, like the statute on the Companies Act pages.
+ACT_QUOTE = re.compile(r'(<blockquote class="act-quote">.*?</blockquote>)', re.S)
+
+
 def undash(text):
-    """The same text with every em dash replaced by ordinary punctuation."""
+    """The same text with every em dash replaced by ordinary punctuation, except
+    inside an act-quote block."""
     if not text or '—' not in text:
         return text
+    return ''.join(p if i % 2 else _undash(p) for i, p in enumerate(ACT_QUOTE.split(text)))
+
+
+def _undash(text):
     chunks = _BLOCK.split(text)
     return ''.join(c if i % 2 else _segment(c) for i, c in enumerate(chunks))
 
@@ -207,6 +217,8 @@ EXAMPLES = {
         'The manufacturer struggles to invoke force majeure at all, and may be in breach.',
     '<td>Yes — payment for something</td>': '<td>Yes, payment for something</td>',
     '<td>—</td>': '<td>-</td>',
+    '<p>Penalties — ₹30 lakh and ₹58 lakh — within a week.</p><blockquote class="act-quote"><p>the acceptance must—</p></blockquote>':
+        '<p>Penalties, ₹30 lakh and ₹58 lakh, within a week.</p><blockquote class="act-quote"><p>the acceptance must—</p></blockquote>',
     'Every company creates a charge to back a debt — a mortgage, pledge or lien.':
         'Every company creates a charge to back a debt: a mortgage, pledge or lien.',
     'Form PAS-3 is the return of allotment — a filing that tells the Registrar.':

@@ -32,21 +32,29 @@ MTP or past-paper questions. Every note is written fresh from the Act itself
 section numbers are facts and are fine. Each note says it is written by Law Minded
 and is not affiliated with ICAI.
 
-## What a note looks like
+## What a note looks like (owner's format, 17 Dec 2026)
 
-- One concept a student would search for, not one whole chapter.
-- Title pattern: `<Topic> (<Act>, Sections x to y): CA Foundation Business Laws Notes`,
-  or `<A> vs <B>: Difference, with Examples (CA Foundation Law)` for comparison topics.
-  Searches show students add "ca foundation notes", "in simple words", "difference",
-  "section", "example", "case law", "important questions" and "pdf" to every topic.
-- Order inside a note: what it means in two sentences; the law section by section in
-  plain English with Indian examples (names, rupees); a difference table where the
-  exam asks for one; the case laws the syllabus names; how exam questions on it are
-  framed and how to write the answer (provision, facts, conclusion); 3 to 5 practice
-  questions of our own with short answers; a quick-revision list at the end.
-- Links: the previous and next note in syllabus order, the series page, and for the
-  Companies Act chapter our own section pages at /act/companies-act-2013.
-- Humanizer pass, no em dashes, no promise that anything "stays free".
+The owner rejected a blog-style first draft: "it is like a blog, but I want to make it
+like a chapter explained in the simpler words." So:
+
+- No introduction blog, no hook, no "this is Chapter 2 of CA Foundation", no bottom-line
+  box, no FAQ. Open with one or two plain sentences on the topic itself and go straight in.
+- For each section: the Act's own words, exactly as India Code prints them, in
+  `<blockquote class="act-quote">` (shown under the label "The Act says"; undash.py leaves
+  these blocks alone, so statute dashes survive). Then "In simple words, ..." in simple
+  English (not baby-basic, but short sentences and everyday words; explain every legal
+  word), then an example with Indian names and rupees.
+- Rules that come from case law rather than the Act get a numbered h3 each.
+- Each case in `<div class="case-law">` with an h4 title (name and year), then three
+  separate paragraphs in this order: **Facts**, **Principle**, **Held**.
+- End with a revision table (section and its rule in one line), 3 to 5 practice
+  questions of our own with short answers, and the "not affiliated with ICAI" line.
+- Check every act-quote against the India Code text before staging (script in the
+  17 Dec session: normalise both and test the quote is a substring).
+- Title pattern stays: `<Topic> (<Act>, Sections x to y): CA Foundation Business Laws Notes`.
+- No em dashes in our own words, and no promise that anything "stays free".
+
+The sample that set this format: `automation/ca-foundation-drafts/offer-and-acceptance-ca-foundation.html`.
 
 ## Where it lives on the site
 
@@ -62,7 +70,7 @@ Nothing goes live without the owner's go-ahead; each batch is shown first.
 
 | Batch | Ready for review by | Notes |
 |---|---|---|
-| 1 | 24 Dec 2026 | Series page + 12 most-searched topics (for the 5 Jan paper) |
+| 1 | 24 Dec 2026 | Series page (a plain list, no intro text) + 12 most-searched topics (for the 5 Jan paper) |
 | 2 | 7 Jan 2027 | Rest of the Contract Act (14) |
 | 3 | 21 Jan 2027 | Rest of Sale of Goods and Partnership (11) |
 | 4 | 4 Feb 2027 | Chapter 1, LLP, Companies Act, NI Act, answer-writing (15) |
@@ -144,7 +152,7 @@ Status: `todo`, `draft`, `review` (shown to owner), `live`.
 | 51 | Ch7 | Negotiation and Endorsement: Kinds and Rules | negotiation-endorsement-ca-foundation | todo |
 | 52 | Ch7 | Dishonour of Cheque (Sections 138 to 142) for CA Foundation | dishonour-of-cheque-138-ca-foundation | todo |
 | 53 | Ch7 | Presentment and Rules of Compensation | presentment-rules-of-compensation-ca-foundation | todo |
-| 54 | All | How to Write CA Foundation Law Answers: the Case-Study Format | ca-foundation-law-answer-writing | todo |
+| 54 | All | How to Write CA Foundation Law Answers: the Case-Study Format (only if the owner wants it; no intro-style blogs) | ca-foundation-law-answer-writing | hold |
 
 Existing site articles to link to, not duplicate: indemnity-vs-guarantee,
 cheque-bounce-section-138-ni-act, lifting-corporate-veil-director-liability-case-study,

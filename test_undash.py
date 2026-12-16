@@ -19,12 +19,13 @@ def _dashed(path):
     """Published rows with an em dash anywhere, or a spaced hyphen used as one
     in a title or summary (ranges like "30 - 60 days" are fine)."""
     db = sqlite3.connect(path)
-    n = db.execute("SELECT COUNT(*) FROM articles WHERE published = 1 AND "
-                   "(title LIKE '%—%' OR summary LIKE '%—%' OR content LIKE '%—%')").fetchone()[0]
-    rows = db.execute("SELECT title, summary FROM articles WHERE published = 1").fetchall()
+    rows = db.execute("SELECT title, summary, content FROM articles WHERE published = 1").fetchall()
     db.close()
     hyphen = re.compile(r'\s[-–]\s(?=[A-Za-z])')
-    return n + sum(1 for t, s in rows if hyphen.search(t or '') or hyphen.search(s or ''))
+    # Quoted statute text (act-quote blocks) keeps its dashes on purpose.
+    return sum(1 for t, s, c in rows
+               if '—' in (t or '') + (s or '') + undash.ACT_QUOTE.sub('', c or '')
+               or hyphen.search(t or '') or hyphen.search(s or ''))
 
 
 class UndashTest(unittest.TestCase):
