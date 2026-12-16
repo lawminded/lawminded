@@ -16,6 +16,7 @@ CATEGORY_MAP = {
     'sebi': 'SEBI & Securities Law',
     'fema': 'FEMA & Foreign Investment',
     'competition': 'Competition Law',
+    'ca-foundation': 'CA Foundation: Business Laws',
 }
 
 # Topic hub pages — one indexable landing page per category.

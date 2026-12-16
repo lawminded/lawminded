@@ -1263,3 +1263,30 @@ judge-at-a-desk photograph with no identifiable building, no text or
 lettering, and a hash check against every other article's hero confirmed no
 duplicate. That image was used, generated at 1200×630, and copied to the web
 server.
+
+---
+
+## CA Foundation note 3: Offer and Acceptance (draft, 17 Dec 2026)
+
+File: `automation/ca-foundation-drafts/offer-and-acceptance-ca-foundation.html`.
+Sample note for the owner to approve the format of the CA Foundation series
+(plan: `automation/ca-foundation-plan.md`). Evergreen study note, not a news story,
+so the skill's news step does not apply. Not staged, not on the server.
+
+| Claim | Verified against |
+|---|---|
+| Wording and effect of Sections 2(a), 2(b), 2(c), 2(e), 2(h), 3, 4, 5, 6, 7, 8, 9, 29 | Indian Contract Act, 1872, India Code PDF (indiacode.gov.in bitstream e7571d39…), read 17 Dec 2026 |
+| Section 4 and 5 illustrations (letter, telegram) | Same PDF |
+| Uttar Pradesh amendment to Section 5 (U.P. Act 57 of 1976) | Same PDF, "State Amendment" under Section 5 |
+| Unit placement (Chapter 2, Unit 1, Nature of Contracts) | ICAI BoS study material, Paper 2, August 2026 edition, contents page |
+| Lalman Shukla facts and holding; Entores rule on instant communication | Checked for consistency with ICAI study material Ch 2 Unit 1 (secondary). Not copied |
+| Bhagwandas Goverdhandas Kedia (SC, 1966): telephone contract complete where acceptance is heard | Reported judgment AIR 1966 SC 543 as commonly reported. NOT re-fetched: Indian Kanoon is behind a Cloudflare check. Re-verify before publishing |
+| English cases (Carlill, Harvey v Facey, Boots, Hyde v Wrench, Felthouse, Powell v Lee, Boulton v Jones, Tinn v Hoffman, Stevenson v McLean, Great Northern Rly v Witham) | Standard textbook facts; the note states only the holding each is cited for |
+| ICAI answers follow "provisions, in the instant case, conclusion" | ICAI RTP January 2027, Paper 2, Part II answers |
+
+Left out: email-specific timing rules under the IT Act (not in the syllabus for
+this unit, and not checked); any chapter weightage figure (ICAI publishes none in
+the material read).
+
+Readability: about 2,650 words; average sentence 16.6 words; no sentence over 40
+words outside the tables. No em dashes, no spaced hyphens.
