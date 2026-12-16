@@ -293,7 +293,9 @@ def test_export_leaves_out_anything_older_than_since():
     # Without this, a backwards comparison would quietly export the lot.
     _stage('zz-cutoff')
     db = get_db()
-    tomorrow = (datetime.now(timezone.utc) + timedelta(days=1)).strftime('%Y-%m-%d')
+    # staged_at is IST wall-clock (outcomes.IST); a UTC 'tomorrow' is still today
+    # in IST between midnight and 05:30, and the test failed every night then.
+    tomorrow = (datetime.now(outcomes.IST) + timedelta(days=1)).strftime('%Y-%m-%d')
     after = export_outcomes.export(db, tomorrow)
     before = export_outcomes.export(db, '2000-01-01')
     db.close()
