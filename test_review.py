@@ -120,6 +120,16 @@ def test_comment_markup_is_escaped():
     assert '<script>alert(1)</script>' not in html and '&lt;script&gt;' in html
 
 
+def test_stage_script_signs_review_links_like_the_app():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location('stage_draft', os.path.join(
+        os.path.dirname(os.path.abspath(__file__)), 'deploy', 'stage_draft.py'))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    os.environ['SECRET_KEY'] = app.secret_key if isinstance(app.secret_key, str) else app.secret_key.decode()
+    assert mod.sign(SLUG, 'lm-review') == _review_serializer.dumps(SLUG)
+
+
 if __name__ == '__main__':
     tests = [v for k, v in sorted(globals().items()) if k.startswith('test_')]
     for fn in tests:

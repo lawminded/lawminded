@@ -10,6 +10,10 @@ messages a signed link. Nothing is public until someone taps Publish.
 
 The JSON needs: title, slug, category, act, read_time, summary, content.
 Optional: sources — a list of URLs, shown in the message but not stored.
+
+With --review it prints a review link instead (/review/<slug>: read and comment,
+no publish button) and sends nothing to Telegram. Used for drafts shared with
+outside reviewers, such as the CA Foundation notes.
 """
 import json
 import os
@@ -35,13 +39,14 @@ SITE_URL = os.getenv('SITE_URL', 'https://lawminded.in')
 REQUIRED = ('title', 'slug', 'category', 'act', 'read_time', 'summary', 'content')
 
 
-def sign(slug):
-    """The signed preview token. Must stay identical to _draft_serializer in
-    app.py — same key, same salt. test_draft.py asserts the two agree."""
+def sign(slug, salt='lm-draft'):
+    """The signed preview token. Must stay identical to _draft_serializer (or,
+    with salt='lm-review', _review_serializer) in app.py: same key, same salt.
+    test_draft.py and test_review.py assert they agree."""
     secret = os.getenv('SECRET_KEY')
     if not secret:
         sys.exit('SECRET_KEY is not set — cannot sign a preview link.')
-    return URLSafeSerializer(secret, salt='lm-draft').dumps(slug)
+    return URLSafeSerializer(secret, salt=salt).dumps(slug)
 
 
 def stage(article):
@@ -123,6 +128,10 @@ def notify(article, url):
 if __name__ == '__main__':
     art = json.load(sys.stdin)
     link = stage(art)
-    sent = notify(art, link)
-    print(link)
-    print('Staged as a draft.' + (' Sent to Telegram.' if sent else ''))
+    if '--review' in sys.argv[1:]:
+        print(f'{SITE_URL}/review/{art["slug"]}?t={sign(art["slug"], "lm-review")}')
+        print('Staged as a draft for review. Nothing sent.')
+    else:
+        sent = notify(art, link)
+        print(link)
+        print('Staged as a draft.' + (' Sent to Telegram.' if sent else ''))
