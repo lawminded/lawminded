@@ -1,0 +1,8 @@
+{# Quote box for pages whose slug maps to a paid service in C.PAGE_SERVICE. #}
+{% set _svc = page_service.get(page_slug) %}
+{% if _svc %}
+<aside class="svc-cta">
+  <p><strong>Want us to handle this for you?</strong> We do the filing and keep you posted until it is done.</p>
+  <a class="btn-primary" href="{{ url_for('contact_page', service=_svc, **{'from': request.path}) }}">Get a quote</a>
+</aside>
+{% endif %}

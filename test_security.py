@@ -170,6 +170,29 @@ def test_newsletter_sends_nothing_for_the_spam_payload():
         A.send_branded_email, A.form_token_ok = orig_send, orig_ok
 
 
+def test_contact_records_the_page_a_lead_came_from():
+    """An enquiry keeps the article path it came from; anything else is dropped."""
+    A.app.config['WTF_CSRF_ENABLED'] = False
+    client = A.app.test_client()
+    orig = A.send_branded_email, A.form_token_ok, A._deliver
+    A.send_branded_email = lambda **kw: None
+    A.form_token_ok = lambda t: True
+    A._deliver = lambda m: None
+    try:
+        for src, want in (('/article/company-registration', '/article/company-registration'),
+                          ('https://evil.example/x', None)):
+            email = f'lead{len(src)}@example.com'
+            client.post('/contact', data={'name': 'Asha Verma', 'email': email, 'ft': 'x',
+                                          'query': 'Need a quote for company registration please.',
+                                          'src': src})
+            row = A.get_db().execute('SELECT source FROM contact_messages WHERE email=?',
+                                     (email,)).fetchone()
+            assert row is not None, f'{src}: enquiry was not saved'
+            assert row[0] == want, f'{src}: stored {row[0]!r}'
+    finally:
+        A.send_branded_email, A.form_token_ok, A._deliver = orig
+
+
 if __name__ == '__main__':
     tests = [v for k, v in sorted(globals().items()) if k.startswith('test_')]
     failed = 0

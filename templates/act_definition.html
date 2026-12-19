@@ -1,7 +1,14 @@
 {% extends "base.html" %}
 {% from '_icons.html' import icon %}
-{% block title %}"{{ defn.term }}" defined in section {{ section.number }}, {{ act_title }} - Law Minded{% endblock %}
-{% block meta_desc %}What "{{ defn.term }}" means under section {{ section.number }} of the {{ act_title }}, with the exact words of the definition.{% endblock %}
+{# Title leads with the clause number: people search "section 2(77) of companies act 2013".
+   No straight double quotes in meta_desc: base.html drops this block inside content="..."
+   unescaped, so a " ends the attribute (live, every definition read just: What ). #}
+{% set term_t = defn.term|title|replace(' Or ', ' or ')|replace(' And ', ' and ')|replace(' Of ', ' of ')|replace(' In ', ' in ') %}
+{% set sec_t = 'Section ' ~ section.number ~ '(' ~ defn.num ~ ')' %}
+{% set long_t = sec_t ~ ' ' ~ act_title|replace(',', '') ~ ': ' ~ term_t %}
+{# A long term drops the Act's name rather than the term: the term is what was searched. #}
+{% block title %}{{ (long_t if long_t|length <= 60 else sec_t ~ ': ' ~ term_t)|fit(' Meaning', ' - Law Minded') }}{% endblock %}
+{% block meta_desc %}What ‘{{ defn.term }}’ means under section {{ section.number }}({{ defn.num }}) of the {{ act_title }}, with the exact words of the definition.{% endblock %}
 
 {% block content %}
 <div class="page-hero page-hero--compact">

@@ -654,6 +654,13 @@ footer{background:var(--band);color:var(--on-band-muted);padding:4rem var(--pad-
 .format-preview{border:1px solid var(--border);border-radius:var(--r-md);max-height:none;overflow-x:auto;}
 .format-note{font-family:var(--uf);font-size:.9rem;line-height:1.7;color:var(--mid);background:var(--alt);border:1px solid var(--hairline);border-radius:var(--r-sm);padding:1.1rem 1.35rem;margin-top:2.5rem;}
 .format-note strong{color:var(--charcoal);}
+/* Quote box under service-relevant articles and formats (templates/_svc_cta.html) */
+.svc-cta{display:flex;align-items:center;justify-content:space-between;gap:1rem 1.5rem;flex-wrap:wrap;margin:2.5rem 0 0;padding:1.25rem 1.5rem;border:1px solid var(--border);border-left:3px solid var(--gold);border-radius:var(--r-sm);background:var(--alt);font-family:var(--uf);}
+.svc-cta p{margin:0;flex:1 1 280px;font-size:.95rem;line-height:1.6;color:var(--mid);}
+.svc-cta strong{color:var(--dark);}
+/* Two-line answer at the top of a situation page: what a reader, or an AI tool, quotes first */
+.article-body .prose .short-answer{margin:1.4rem 0 1.8rem;padding:1rem 1.35rem;border:1px solid var(--border);border-radius:var(--r-md);background:var(--alt);font-size:1.02rem;line-height:1.75;}
+.article-body .prose .short-answer strong:first-child{display:block;font-family:var(--uf);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-dark);margin-bottom:.3rem;}
 
 .preview-overlay{display:none;position:fixed;inset:0;z-index:400;background:rgba(20,16,8,.6);align-items:center;justify-content:center;padding:1rem;}
 .preview-overlay.open{display:flex;}

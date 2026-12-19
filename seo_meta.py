@@ -27,7 +27,7 @@ ordinary `git push` — no migration, no script run against the production DB.
 # Bump this ONLY when the titles or descriptions below actually change. It is a
 # freshness signal, not a way to nudge the crawler; a date that moves without
 # the page moving is the kind of thing Google learns to distrust.
-SEARCH_META_CHANGED = '2026-09-04'
+SEARCH_META_CHANGED = '2026-12-19'
 
 # Hand-written <title> tags, keyed by article slug, for the pages that carry the
 # traffic. Same reasoning as SEO_DESCRIPTIONS below, and the same deployment
@@ -43,6 +43,37 @@ SEARCH_META_CHANGED = '2026-09-04'
 # Values carry no brand suffix. `seotitle` appends ' - Law Minded' when the
 # result still fits in 60 characters.
 SEO_TITLES = {
+    # 19 Dec 2026, from Search Console (21 Nov-18 Dec): page one, almost no clicks,
+    # because the title did not carry the words searched.
+    'employee-rights-how-to-enforce':
+        'Labour Rights in India: How Employees Enforce Them',  # 'labor rights' 417 impr, 0 clicks
+    'pas-3-vs-pas-4':
+        'PAS-3 and PAS-4 Difference: Offer Letter vs Return',  # 'pas 3 and pas 4 difference' pos 1.8
+    'how-to-file-fir-online':
+        'How to File an FIR Online in India: e-FIR and Zero FIR',  # 'how to file zero fir online' pos 8.5
+    # Situation pages, 19 Dec 2026 (blog_seed_situations.py): query words first.
+    'right-of-private-defence-bns-causing-death':
+        'Right of Private Defence: When It Extends to Death',
+    'din-deactivated-how-to-reactivate':
+        'DIN Deactivated? Reactivate It: Rs 5,000 Fee, New KYC Rule',
+    'missed-aoc-4-mgt-7-deadline':
+        'Missed AOC-4 or MGT-7 Deadline? Late Fee and Penalty',
+    'company-struck-off-restore-nclt':
+        'Company Struck Off by ROC? Restore It Under Section 252',
+    'director-disqualified-section-164-2':
+        'Director Disqualified Under Section 164(2): What Now',
+    'remove-director-section-169':
+        "Remove a Director Who Won't Resign: Section 169 Steps",
+    'director-died-what-company-must-do':
+        'Director Died? What the Company Must File and Do',
+    'private-company-only-one-director':
+        'Only One Director Left in a Private Company? Next Steps',
+    'company-name-rejected-run-spice':
+        'Company Name Rejected by ROC? Reasons and How to Fix',
+    'roc-notice-how-to-reply':
+        'Got an ROC Notice? How to Reply Before a Penalty',
+    'co-founder-leaving-company-shares-director':
+        'Co-Founder Leaving? Shares, Resignation and Filings',
     # Ordered by impressions in the 2026-08-26 Search Console export, which is
     # kept at docs/gsc-performance-2026-08-26.xlsx. The trailing comment on each
     # line is impressions · average position at that time, so a later reader can
@@ -60,14 +91,14 @@ SEO_TITLES = {
     'appointment-of-kmp-section-203':
         'Appointment of KMP Under Section 203: MD, CFO & CS Rules',  # 130 · 11.4
     'board-committees-audit-nrc-stakeholders':
-        'Board Committees Under Sections 177 & 178: Audit, NRC, SRC',  # 128 · 12.1
+        'Audit Committee, NRC and SRC Under Sections 177 and 178',  # 128 · 12.1
     'hindu-undivided-family-huf-tax-guide':
         'HUF Explained: How to Create One and What It Saves in Tax',  # 125 · 68.8
     'private-placement-section-42':
         'Private Placement Under Section 42: PAS-4, PAS-3 & Limits',  # 124 · 13.2
     # Carries its own 107 plus the 160 from the two spokes that 301 into it.
     'sebi-pit-insider-trading-explained':
-        'SEBI Insider Trading Rules (PIT): UPSI, Trading Window',  # 267 · 23.2
+        'SEBI PIT Regulations 2015: Insider Trading Rules, Penalty',  # 267 · 23.2
     'secretarial-standards-ss-1-ss-2':
         'Secretarial Standards SS-1 & SS-2: Are They Mandatory?',  # 103 · 13.0
     'drafting-maintaining-minutes-section-118':
@@ -75,7 +106,7 @@ SEO_TITLES = {
     'ipo-sebi-icdr-eligibility-process':
         'IPO Under SEBI ICDR 2018: Eligibility & Listing Process',  # 79 · 9.7
     'sebi-sast-takeover-code-open-offer':
-        'SEBI Takeover Code (SAST) 2011: Open Offer Triggers',  # 72 · 22.3
+        'SEBI SAST Regulations 2011: Open Offer and 25% Trigger',  # 72 · 22.3
     'income-tax-act-2025-what-changed':
         'Income-tax Act 2025: What Changed on 1 April 2026',  # 66 · 65.3
     'perquisite-valuation-rules-2026-salaried':
@@ -85,7 +116,7 @@ SEO_TITLES = {
     'conducting-agm-egm-companies-act':
         'AGM & EGM Rules: Notice, Quorum, Proxies & E-Voting',  # 58 · 28.2
     'consumer-complaint-guide':
-        'How to File a Consumer Complaint Online on e-Jagriti',  # 55 · 8.7
+        'e-Jagriti Portal: How to File a Consumer Complaint Online',  # 55 · 8.7
     'fpo-further-public-offer-explained':
         'FPO Explained: How Listed Companies Raise Capital Again',  # 48 · 7.6
     'new-labour-codes-explained':
@@ -181,6 +212,31 @@ SEO_TITLES = {
 
 
 SEO_DESCRIPTIONS = {
+    'employee-rights-how-to-enforce':
+        "Your labour rights in India and how to enforce them: which Labour Commissioner to go to, the three tiers of complaint, and the deadline that ends cases.",
+    # Situation pages, 19 Dec 2026 (blog_seed_situations.py).
+    'right-of-private-defence-bns-causing-death':
+        'Right of private defence under BNS Sections 34-44: when you can cause death to protect your body or property, the limits, and a 2026 Supreme Court ruling.',
+    'din-deactivated-how-to-reactivate':
+        'DIN showing Deactivated? File DIR-3 KYC Web with the Rs 5,000 fee to reactivate it. The 2026 change: KYC is now due once every three years, by 30 June.',
+    'missed-aoc-4-mgt-7-deadline':
+        'Late AOC-4 or MGT-7 costs Rs 100 a day per form, no cap. File within 30 days of an ROC notice and Section 454 says no penalty. The order to catch up in.',
+    'company-struck-off-restore-nclt':
+        'Company struck off by the ROC? The NCLT can restore it under Section 252: three years to appeal, up to 20 if it was in business. What to collect and file.',
+    'director-disqualified-section-164-2':
+        "Disqualified under Section 164(2) for a company's three years of missed filings? What it blocks, why it lasts five years, and what you can still do.",
+    'remove-director-section-169':
+        "Remove a director under Section 169: ordinary resolution, special notice 14 days before the meeting, the director's right to be heard, DIR-12 in 30 days.",
+    'director-died-what-company-must-do':
+        "When a director dies: DIR-12 within 30 days, the two-director minimum, filling the seat, the deceased's shares and the bank mandate. A plain checklist.",
+    'private-company-only-one-director':
+        'A private company needs two directors. With one left, Section 174(2) lets them only appoint more or call a meeting. How to add a director, and the filings.',
+    'company-name-rejected-run-spice':
+        'Company name rejected in RUN or SPICe+? The Rule 8 and 8A grounds MCA applies, the 15-day resubmission window, the Rs 1,000 fee, and how to pick a name.',
+    'roc-notice-how-to-reply':
+        'Got an ROC notice? Adjudication notices give 15 to 30 days, STK-1 strike-off notices 30. For late AOC-4 or MGT-7, filing within 30 days avoids the penalty.',
+    'co-founder-leaving-company-shares-director':
+        'Co-founder leaving a private company? Resignation and DIR-12 in 30 days, share transfer in demat under Rule 9B or by SH-4, and the clean-up list.',
     '50-percent-wage-rule':
         "How India's new 50% wage definition changes your basic pay, PF and gratuity. "
         "What shifts on your payslip in 2026, explained in plain English.",
@@ -551,6 +607,18 @@ SEO_DESCRIPTIONS = {
 #   * longer phrases win over shorter overlapping ones ("GST registration"
 #     beats "GST"), so both can coexist.
 INTERNAL_LINKS = {
+    # Situation pages, 19 Dec 2026: phrases other guides already use.
+    'din deactivated': 'din-deactivated-how-to-reactivate',
+    'deactivated din': 'din-deactivated-how-to-reactivate',
+    'section 164(2)': 'director-disqualified-section-164-2',
+    'section 169': 'remove-director-section-169',
+    'section 252': 'company-struck-off-restore-nclt',
+    'stk-1': 'company-struck-off-restore-nclt',
+    'section 454': 'roc-notice-how-to-reply',
+    'reserve unique name': 'company-name-rejected-run-spice',
+    'right of private defence': 'right-of-private-defence-bns-causing-death',
+    'private defence': 'right-of-private-defence-bns-causing-death',
+
     # Added Aug 2026 after the Search Console page report: these five guides
     # were earning impressions (how-to-terminate-a-contract at position 9.9,
     # how-to-make-a-valid-will at 20.9) while receiving zero in-body links from

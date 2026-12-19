@@ -169,6 +169,8 @@ def init_db():
     # A date (YYYY-MM-DD, IST) on which an approved-but-held draft goes live.
     # NULL for everything else, which is almost every row.
     _ensure_column('articles', 'publish_on', 'TEXT')
+    # The page an enquiry came from (/article/<slug>), so leads can be counted per page.
+    _ensure_column('contact_messages', 'source', 'TEXT')
 
     conn.commit()
     conn.close()
@@ -748,6 +750,7 @@ def seed_formats():
     )
     conn.commit()
     conn.close()
+
 
 
 # De-duplicated articles: older/shorter versions retired in favour of a single
@@ -1693,6 +1696,15 @@ def seed_articles():
     try:
         from blog_seed22 import BLOG_ARTICLES_22
         articles = articles + list(BLOG_ARTICLES_22)
+    except Exception:
+        pass
+
+    # Ten "situation pages" for a director or company owner in trouble (DIN
+    # deactivated, company struck off, ROC notice...), 19 Dec 2026. Named
+    # blog_seed_situations so a parallel session's next blog_seedN can't clash.
+    try:
+        from blog_seed_situations import BLOG_ARTICLES_SITUATIONS
+        articles = articles + list(BLOG_ARTICLES_SITUATIONS)
     except Exception:
         pass
 

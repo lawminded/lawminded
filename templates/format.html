@@ -20,7 +20,7 @@
  "inLanguage":"en-IN",
  "isAccessibleForFree":true,
  "genre":{{ fmt['category']|tojson }},
- "author":{"@type":"Person","@id":"{{ site_url }}/#author","name":{{ author.name|tojson }}{% if author.credential %},"hasCredential":{"@type":"EducationalOccupationalCredential","credentialCategory":"degree","name":{{ author.credential|tojson }}}{% endif %}},
+ "author":{"@type":"Person","@id":"{{ site_url }}/#author","name":{{ author.name|tojson }},"jobTitle":{{ author.role|tojson }},"worksFor":{"@id":"{{ site_url }}/#org"}{% if author.credential %},"hasCredential":{"@type":"EducationalOccupationalCredential","credentialCategory":"degree","name":{{ author.credential|tojson }}}{% endif %}},
  "publisher":{"@type":"Organization","@id":"{{ site_url }}/#org","name":"Law Minded"},
  "isPartOf":{"@type":"WebPage","@id":"{{ site_url }}/templates"}
 }
@@ -74,6 +74,7 @@
     legal awareness. Fill in your own particulars and have it checked against your facts. Law Minded is not a
     law firm and this is not legal advice.
   </div>
+  {% with page_slug = fmt['slug'] %}{% include '_svc_cta.html' %}{% endwith %}
 </section>
 
 {% if related %}

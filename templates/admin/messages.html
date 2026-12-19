@@ -34,7 +34,7 @@
 {% if messages %}
 <table class="admin-table">
   <thead>
-    <tr><th>Name</th><th>Email</th><th>Query</th><th>Date</th></tr>
+    <tr><th>Name</th><th>Email</th><th>Query</th><th>Came from</th><th>Date</th></tr>
   </thead>
   <tbody>
     {% for msg in messages %}
@@ -42,6 +42,7 @@
       <td style="white-space:nowrap;">{{ msg['name'] }}</td>
       <td>{{ msg['email'] }}</td>
       <td style="max-width:400px;">{{ msg['query'] }}</td>
+      <td>{{ msg['source'] or 'direct' }}</td>
       <td style="white-space:nowrap;">{{ msg['created_at']|humandate }}</td>
     </tr>
     {% endfor %}

@@ -1309,3 +1309,138 @@ Rewritten accordingly.
   Railway v Witham as named cases (their rules stay, stated without a case).
 - Readability: about 3,950 words including the statute text; our own prose averages
   13.5 words a sentence, longest 33. No em dashes outside act-quote blocks.
+
+---
+
+## Situation pages (10) and new formats (7), 19 Dec 2026
+
+Asked for by the owner after a reel on "situation pages" (one page per moment of
+trouble, not per topic). Evergreen, not news-driven: the owner named the format.
+All ten in `blog_seed_situations.py`; quote boxes via `C.PAGE_SERVICE`.
+
+### Sources verified against
+
+| Claim | Source | Status |
+|---|---|---|
+| DIR-3 KYC once in every three consecutive FYs, by 30 June, DIR-3 KYC Web only; Rule 12A substituted by G.S.R. 943(E) dated 31.12.2025, effective 31.03.2026 | Rule 12A(1) as reproduced by TaxGuru (1 Jan 2026); corroborated across secondary sources | Confirmed in substance; official gazette PDF not reachable (egazette TLS error) |
+| Change in mobile/email/address: refile within 30 days | Rule 12A(2) per TaxGuru; fee row (iii) below | Confirmed |
+| DIR-3 KYC fee: nil on time; Rs 5,000 late or for reactivation; Rs 500 per change filing | Companies (Registration Offices and Fees) Rules 2014, table VII as amended 21.04.2026, ca2013.com consolidated text valid as on 18.12.2026 | Confirmed |
+| DIN shown "Deactivated due to non-filing of DIR-3 KYC" until KYC with Rs 5,000 | MCA DIR-3 KYC FAQ (mca.gov.in/MinistryV2/dir3kycfaq.html) | Confirmed (older page; wording still accurate) |
+| DIR-12 within 30 days of appointment or change of a director/KMP | Rule 18, Appointment and Qualification of Directors Rules, ca2013.com valid 18.12.2026 | Confirmed |
+| AOC-4 within 30 days of AGM; MGT-7 within 60 days of AGM or due date of AGM | Sections 137(1), 92(4), Act text in content/companies-act-2013.json | Confirmed |
+| Penalty Rs 10,000 + Rs 100/day, max Rs 2 lakh (company), Rs 50,000 (officer) | Sections 137(3), 92(5) | Confirmed |
+| Rs 100/day additional fee since 1 July 2018, no cap | MCA General Circular 01/2026 para 1 (verified in the CCFS record above) | Confirmed |
+| No penalty if 92(4)/137 default rectified before, or within 30 days of, the notice | Section 454(3) proviso, ca2013.com valid 18.12.2026 | Confirmed |
+| Show-cause reply window 15 to 30 days, +15 days extension, electronic reply | Rule 3(2), 3(4), Adjudication of Penalties Rules, ca2013.com | Confirmed |
+| Appeal to RD within 60 days; unpaid penalty after 90 days: fine Rs 25,000 to Rs 5 lakh (company), up to 6 months or Rs 25,000 to Rs 1 lakh (officer) | Section 454(5), (6), (8), ca2013.com | Confirmed |
+| Strike-off grounds; STK-1 notice to company and all directors, 30 days; dissolution on Gazette publication; liability continues | Sections 248(1), (5), (7); Rule 3, Removal of Names Rules 2016 | Confirmed |
+| Restoration: appeal within 3 years; ROC's own application within 3 years; application within 20 years; file order within 30 days, fresh certificate | Section 252(1), (2), (3) | Confirmed |
+| 164(2) triggers, 5 years, 6-month grace for new directors; office vacated in all companies except the defaulting one | Sections 164(2), 167(1)(a) proviso | Confirmed |
+| Removal: ordinary resolution, not Tribunal-appointed directors, IDs in second term by special resolution, special notice, copy to director, representation, read-out, filling the vacancy | Sections 169(1)-(7), 114 | Confirmed |
+| Special notice: 1% voting power or Rs 5 lakh paid up; 3 months to 14 days before meeting; members told 7 days before | Section 115; Rule 23, Management and Administration Rules, ca2013.com | Confirmed |
+| Requisition by one-tenth of paid-up voting capital | Section 100(2) | Confirmed |
+| Minimum directors; resident director 182 days; quorum one-third or two; continuing directors' limited powers; all directors gone: promoter or Central Government appoints | Sections 149(1), 149(3), 174(1), 174(2), 168(3) | Confirmed |
+| Casual vacancy and additional director | Section 161(1), (4) | Confirmed |
+| Resignation: notice, board notes, ROC intimation, effective date, DIR-11 copy within 30 days, liability for tenure | Section 168(1), (2) | Confirmed |
+| Nomination of securities | Section 72(1) | Confirmed |
+| Name reserved 20 days (new), 60 days (existing company change) | Section 4(5)(i) | Confirmed |
+| Extension: 40 days for Rs 1,000; 60 days for Rs 2,000 or Rs 3,000 | Rule 9A, Incorporation Rules, ca2013.com | Confirmed |
+| Resubmission within 15 days | Rule 9, Incorporation Rules, ca2013.com | Confirmed |
+| RUN fee Rs 1,000; two name slots | MCA RUN instruction kit (16 Dec 2025) | Confirmed |
+| Rule 8 / 8A grounds, trademark (word marks only), regulator NOC words, "Met" vs "Meet" example | MCA "Advisory for Stakeholders for Name Reservation" (7 Apr 2026) | Confirmed |
+| Rule 9B: private companies other than small companies, demat only; deadline extended to 30.06.2025; holder to dematerialise before transfer | Rule 9B(1), (2), (4), PAS Rules, ca2013.com valid 18.12.2026 | Confirmed |
+| Section 56(1) transfer instrument | Act text | Confirmed |
+
+### Deliberately left out
+
+- **"RUN can be resubmitted only once"**: widely repeated online; Rule 9's text
+  says only "within fifteen days". Not stated.
+- **Stamp duty rate on share transfers (0.015%)**: Indian Stamp Act text not
+  reachable. Pages say only that stamp duty applies.
+- **Which 30 June the first triennial KYC falls on**: secondary sources disagree.
+  Pages state the rule ("once in every three consecutive financial years, by
+  30 June") without a worked date.
+- **Specific High Court rulings on 164(2)**: not verified; one neutral sentence.
+- Death-certificate wording kept as advice ("keep it ready as proof"), not as a
+  claim about the DIR-12 form's attachment rules.
+
+### Readability
+
+Average sentence length 12.4 to 15.6 words across the ten; a handful of
+statute-paraphrase sentences between 33 and 53 words, none quoting.
+
+### AI detector results (owner's instruction: rewrite until 85% human)
+
+| Text | QuillBot | ZeroGPT | GPTZero |
+|---|---|---|---|
+| Page 1, first draft | 0% AI (100% human) | 100% AI | 100% AI |
+| Page 1, conversational rewrite | not run | 100% AI | not run |
+| 333-word founder-voice sample | not run | 100% AI | 100% AI |
+| Control: Section 169 of the Act (2013, human) | not run | 0% AI | not run |
+
+ZeroGPT and GPTZero flagged every version, whatever the style; QuillBot passed
+the first draft outright. Loop stopped pending the owner's decision; nothing was
+run through a paraphrasing "humanizer", which would risk the verified facts.
+
+### New formats (owner to check the legal wording)
+
+Board resolutions: appointment of additional director (s.161(1)), resignation of
+director (s.168), appointment of company secretary as KMP (s.203). Deeds:
+cancellation of agreement for sale, of leave and license agreement, of lease
+deed; revocation of power of attorney. Drafted fresh with placeholders, no
+personal data. Added to existing databases once via `_add_formats_once`.
+
+## blog_seed_situations.py — humanized, 19 December 2026
+
+All 10 situation pages were rewritten through Clever AI Humanizer, then corrected by hand
+(facts, section numbers, headings, FAQ questions, internal links) and scored on two detectors.
+No new facts were added; every correction restores a claim already verified in the tables above.
+
+| Page | GPTZero 5.0b (human) | ZeroGPT (AI) |
+|---|---|---|
+| din-deactivated-how-to-reactivate | 98% | 0% |
+| missed-aoc-4-mgt-7-deadline | 91% (second pass; was 84%) | 0% |
+| company-struck-off-restore-nclt | 97% | 0% |
+| director-disqualified-section-164-2 | 96% | 0% |
+| remove-director-section-169 | 93% | 5.7% |
+| director-died-what-company-must-do | 94% (second pass; was 81%) | 0% |
+| private-company-only-one-director | 94% | 35.3% |
+| company-name-rejected-run-spice | 93% | 0% |
+| roc-notice-how-to-reply | 98% (second pass; was 53%) | 0% |
+| co-founder-leaving-company-shares-director | 100% (second pass) | 0% |
+
+Errors the tool introduced and that were corrected: "firm" for company; "or" turned into "and"
+in statutory tests; "within 30 days of receiving" a notice (the Act says of the notice / its issue);
+"date of service" for STK-1 (the Act says date of the notice); "at least one director" for a private
+company (it is two); the resident-director rule wrongly made conditional on a one-director board;
+"re-establish"/"reinstate" replacing the keyword "restore"; dropped section numbers and links;
+garbled SH-4 delivery rule. CCFS-2026 closing date 15 September 2026 re-checked against General
+Circular 04/2026 (record above).
+
+## right-of-private-defence-bns-causing-death (blog_seed_situations.py), owner-requested, 19 December 2026
+
+Owner asked for a blog on the right of private defence, including when it extends to causing death,
+written as a situation page (the reel method). News hook: Supreme Court judgment of 17 December 2026.
+Humanized through Clever AI Humanizer (full pass, then a second pass on the last section), facts restored
+by hand. GPTZero 5.0b: 93% human. ZeroGPT: 0% AI.
+
+| Claim | Source | Status |
+|---|---|---|
+| BNS Sections 34 to 44 (Chapter III) carry private defence; s.34 nothing is an offence done in private defence; s.35 body and property (theft, robbery, mischief, criminal trespass, attempts) | BNS text via devgan.in bare-act mirror, sections 34 to 44 (official India Code and MHA PDFs did not load: redirect / 403) | Confirmed against mirror; check the gazette copy if challenged |
+| s.38 seven cases (death, grievous hurt, rape, unnatural lust, kidnapping/abducting, wrongful confinement with no recourse to authorities, acid) | Same | Confirmed |
+| s.41 four cases (robbery; house-breaking sunset to sunrise; mischief by fire/explosive on dwelling or property store; theft/mischief/house-trespass with apprehension of death or grievous hurt) | Same | Confirmed |
+| s.39 and s.42 harm short of death; s.37 public servant in good faith, time to approach authorities, no more harm than necessary, knowledge explanations; s.40 and s.43 start and duration; s.36 unsound mind etc.; s.44 risk to innocent person (mob/children illustration) | Same | Confirmed |
+| IPC 96 to 106 correspond to BNS 34 to 44 | Mirror's cross-reference, and the judgment applies IPC 97, 99, 103, 104 in the same roles | Confirmed |
+| BNS in force from 1 July 2024 by S.O. 850(E) of 23 February 2024 (except s.106(2)) | MHA notification S.O. 850(E), gazette copy (livelaw.in upload) and Taxmann | Confirmed |
+| Shyam Lal v. State of Madhya Pradesh (now Chhattisgarh), 2026 INSC 1382, Crl. A. 1416 and 1417 of 2024, Mehta J and Upadhyaya J, 17 Dec 2026 | Judgment PDF, api.sci.gov.in (text extracted locally) | Confirmed |
+| Incident 28 Oct 1997, Village Bakalo; land recorded in Sukwaro Bai's name after 1993 partition decree; her sons grew paddy; ten armed accused; two deaths; trial court life sentences 16 Mar 2000; High Court dismissed appeals 27 Oct 2016 | Judgment paras 4, 5, 9 to 12, 68 | Confirmed |
+| Forcible harvest by five or more = attempted robbery / dacoity (s.391 IPC); s.103 IPC applies and extends to causing death; "weigh the force required in golden scales" | Judgment paras 52 to 54 | Confirmed |
+| Even if limits exceeded, no constructive liability without individual acts proved; acquittal extended to accused who did not appeal | Judgment paras 64(D), 67, 70 | Confirmed |
+| Burden on accused to show the right extended to causing death (James Martin v. State of Kerala, (2004) 2 SCC 203, quoted in the judgment) | Judgment para 55 | Confirmed |
+
+Left out deliberately: the September 2025 "doctor shot his attacker" Supreme Court ruling (only secondary
+reports read); the standard of proof (preponderance of probability) because this judgment does not state it.
+Wiring: SEO_TITLES (50 chars), SEO_DESCRIPTIONS (154), INTERNAL_LINKS 'right of private defence' and
+'private defence'. "section 42" carries a non-breaking space because the autolinker maps "section 42" to the
+Companies Act private placement guide. No hero image (owner's rule: ask before generating images). No quote box
+(no matching service).

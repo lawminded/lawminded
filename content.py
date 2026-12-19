@@ -504,6 +504,10 @@ SERVICES = [
     {'slug': 'director-kyc', 'name': 'Director KYC',
      'desc': "DIR-3 KYC for every director with a DIN, filed before the due date so the DIN "
              "isn't deactivated."},
+    {'slug': 'director-changes', 'name': 'Director and KMP changes',
+     'desc': 'Appointing, removing or accepting the resignation of a director, or appointing a '
+             'company secretary, CFO or managing director: the resolutions, the consents and '
+             'Form DIR-12 filed with the ROC within 30 days.'},
     {'slug': 'share-transfer', 'name': 'Share transfers',
      'desc': 'Board approval, the transfer paperwork and stamp duty, and the updated '
              'register of members.'},
@@ -516,6 +520,49 @@ SERVICES = [
              'DGFT. We register many more licences and certificates too.'},
 ]
 SERVICE_NAMES = {s['slug']: s['name'] for s in SERVICES}
+
+# Article and format slugs that end in a "Get a quote" box for the matching
+# service (templates/_svc_cta.html). Only pages where the reader is about to need
+# exactly that filing: the owner agreed to the box on 19 Dec 2026, to bring in
+# leads for the services. Everything else stays a plain guide.
+PAGE_SERVICE = {
+    # articles
+    'company-registration': 'private-limited',
+    'llp-registration': 'llp',
+    'annual-compliance-companies': 'annual-roc',
+    'annual-compliance-llps': 'annual-roc',
+    'din-allotment-kyc-disqualification': 'director-kyc',
+    'dir-12-appointment-resignation-directors': 'director-changes',
+    'appointment-of-kmp-section-203': 'director-changes',
+    'share-transfer-private-company-sh4': 'share-transfer',
+    'conducting-a-valid-board-meeting-section-173': 'board-paperwork',
+    'conducting-agm-egm-companies-act': 'board-paperwork',
+    'gst-registration': 'registrations',
+    'msme-udyam-registration-guide': 'registrations',
+    'startup-india-registration': 'registrations',
+    # situation pages (blog_seed_situations.py)
+    'din-deactivated-how-to-reactivate': 'director-kyc',
+    'missed-aoc-4-mgt-7-deadline': 'annual-roc',
+    'company-struck-off-restore-nclt': 'annual-roc',
+    'director-disqualified-section-164-2': 'annual-roc',
+    'remove-director-section-169': 'director-changes',
+    'director-died-what-company-must-do': 'director-changes',
+    'private-company-only-one-director': 'director-changes',
+    'company-name-rejected-run-spice': 'private-limited',
+    'roc-notice-how-to-reply': 'annual-roc',
+    'co-founder-leaving-company-shares-director': 'share-transfer',
+    # formats
+    'director-s-report-private-company': 'annual-roc',
+    'director-s-report-annual-service-company': 'annual-roc',
+    'list-of-directors-with-address': 'director-changes',
+    'form-sh-2-share-transfer-form': 'share-transfer',
+    'minutes-first-board-meeting': 'board-paperwork',
+    'notice-and-agenda-board-meeting': 'board-paperwork',
+    'notice-annual-general-meeting-with-directors-report': 'board-paperwork',
+    'board-resolution-appointment-of-additional-director': 'director-changes',
+    'board-resolution-resignation-of-director': 'director-changes',
+    'board-resolution-appointment-of-company-secretary-kmp': 'director-changes',
+}
 
 RESOURCES = [
     ('🏛', 'MCA21 Portal',

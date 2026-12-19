@@ -15,7 +15,7 @@
  "headline":{{ (current.title ~ ': Compared Side by Side')|tojson }},
  "description":{{ current.summary|tojson }},
  "mainEntityOfPage":"{{ site_url }}/compare/{{ current.slug }}",
- "author":{"@type":"Person","@id":"{{ site_url }}/#author","name":{{ author.name|tojson }}{% if author.credential %},"hasCredential":{"@type":"EducationalOccupationalCredential","credentialCategory":"degree","name":{{ author.credential|tojson }}}{% endif %}},
+ "author":{"@type":"Person","@id":"{{ site_url }}/#author","name":{{ author.name|tojson }},"jobTitle":{{ author.role|tojson }},"worksFor":{"@id":"{{ site_url }}/#org"}{% if author.credential %},"hasCredential":{"@type":"EducationalOccupationalCredential","credentialCategory":"degree","name":{{ author.credential|tojson }}}{% endif %}},
  "publisher":{"@type":"Organization","@id":"{{ site_url }}/#org","name":"Law Minded"},
  "isPartOf":{"@type":"WebPage","@id":"{{ site_url }}/compare"}
 }

@@ -172,6 +172,26 @@ def _types(blocks):
     return types
 
 
+def test_act_descriptions(client):
+    """Every Companies Act page in the sitemap has a description that survived
+    the trip into content="...". The definition template once wrapped the term
+    in straight double quotes, which closed the attribute early: all 92
+    definition pages went out with the description `What ` and nothing else."""
+    xml = client.get('/sitemap.xml', base_url=SITE_URL).get_data(as_text=True)
+    paths = [re.sub(r'^https?://[^/]+', '', u)
+             for u in re.findall(r'<loc>([^<]*/act/[^<]*)</loc>', xml)]
+    assert paths, 'no /act/ pages in the sitemap'
+    short = []
+    for p in paths:
+        m = DESC_RE.search(_page(client, p))
+        # DESC_RE reads past a stray " to the next ">, so test for the quote itself:
+        # a correctly escaped description never contains a raw one.
+        if not m or '"' in m.group(1) or len(m.group(1).strip()) < 40:
+            short.append((p, m and m.group(1)))
+    assert not short, f'act pages with a broken description: {short[:5]}'
+    return len(paths)
+
+
 def main():
     app.config['SERVER_NAME'] = None
     # This suite walks every published page, several times over (title length,
@@ -214,6 +234,7 @@ def main():
     test_seo_titles_valid(slugs)
     test_seo_title_wins(client)
     test_sitemap_lastmod(client, slugs)
+    act_pages = test_act_descriptions(client)
 
     long_descs, checked = [], 0
     for p in paths:
@@ -252,17 +273,18 @@ def main():
         assert art['author']['name'], p
         assert 'BreadcrumbList' in _types(blocks), p
 
-    # Articles carry Article schema whose author is the name and nothing else
-    # (the owner removed the qualification in Dec 2026). The owner removed the author bio page and
-    # wants no bio, photo, job title or personal profile links anywhere, so
-    # assert the absence as well as the presence.
+    # Articles carry Article schema whose author is the name and the role
+    # "Founder" (owner, 19 Dec 2026: "By Piyush Kundnani, Founder"). The owner
+    # removed the qualification and the author bio page, and wants no bio, photo
+    # or personal profile links anywhere, so assert the absence as well as the presence.
     p = f'/article/{slugs[0]}'
     blocks = _blocks(_page(client, p), p)
     assert 'Article' in _types(blocks), p
     art = next(b for b in blocks if b.get('@type') == 'Article')
     person = art['author']
     assert person['name'] == 'Piyush Kundnani', person['name']
-    for field in ('hasCredential', 'jobTitle', 'description', 'sameAs', 'image', 'url'):
+    assert person.get('jobTitle') == 'Founder', person
+    for field in ('hasCredential', 'description', 'sameAs', 'image', 'url'):
         assert field not in person, f'{field} must stay off the author schema'
 
     # The author bio page is gone and must stay gone (301 to /about, not 200).
@@ -358,7 +380,7 @@ def main():
     finally:
         _app.IS_PROD = was_prod
 
-    print(f'OK — {checked} pages: descriptions <=155, JSON-LD valid, '
+    print(f'OK — {checked} pages + {act_pages} Act pages: descriptions <=155, JSON-LD valid, '
           f'{len(C.JUDGMENTS)} judgments have Article schema, '
           f'{len(C.TOPICS)} topic hubs, {sum(outbound)} in-body internal links, '
           f'{len([s for s in slugs if inbound[s] == 0])} articles rely on their hub alone')

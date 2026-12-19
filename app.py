@@ -225,6 +225,8 @@ AUTHOR = {
     'name': 'Piyush Kundnani',
     'slug': 'piyush-kundnani',
     # No qualification: the owner removed it from every byline and schema (Dec 2026).
+    # Role instead, at the owner's request (19 Dec 2026): "By Piyush Kundnani, Founder".
+    'role': 'Founder',
 }
 
 # The nine landmark-judgment briefs are hand-written editorial content that
@@ -1015,6 +1017,7 @@ def inject_globals():
         'asset_v': asset_version,
         'author': AUTHOR,
         'nav_services': C.SERVICES,
+        'page_service': C.PAGE_SERVICE,
     }
 
 
@@ -1684,12 +1687,19 @@ def faq():
     return render_template('faq.html', faqs=C.FAQS)
 
 
+SOURCE_PATH_RE = re.compile(r'^/[a-z0-9/_-]*$')
+
+
 @app.route('/contact')
 def contact_page():
     # /contact?service=<slug> arrives from a "Get a quote" button on /services.
     # Only known slugs prefill, so the link can't be used to plant arbitrary text.
+    # ?from=<path> comes from the quote box on an article, so each enquiry records
+    # which page produced it. Paths only: anything else is dropped.
+    src = request.args.get('from', '')
     return render_template('contact.html',
-                           service=C.SERVICE_NAMES.get(request.args.get('service', '')))
+                           service=C.SERVICE_NAMES.get(request.args.get('service', '')),
+                           src=src[:200] if SOURCE_PATH_RE.match(src) else '')
 
 
 @app.route('/services')
@@ -1782,6 +1792,8 @@ def contact():
     name = request.form.get('name', '').strip()
     email = request.form.get('email', '').strip()
     query = request.form.get('query', '').strip()
+    source = request.form.get('src', '').strip()[:200]
+    source = source if SOURCE_PATH_RE.match(source) else ''
 
     if looks_like_spam(name, email, query):
         return ok
@@ -1799,8 +1811,8 @@ def contact():
 
     db = get_db()
     db.execute(
-        'INSERT INTO contact_messages (name, email, query) VALUES (?,?,?)',
-        (name, email, query)
+        'INSERT INTO contact_messages (name, email, query, source) VALUES (?,?,?,?)',
+        (name, email, query, source or None)
     )
     db.commit()
     db.close()
@@ -1810,7 +1822,7 @@ def contact():
         notify = Message(
             subject=f'New enquiry from {name} (Law Minded)',
             recipients=[CONTACT_RECEIVER],
-            body=f'Name: {name}\nEmail: {email}\n\nMessage:\n{query}'
+            body=f'Name: {name}\nEmail: {email}\nCame from: {source or "direct"}\n\nMessage:\n{query}'
         )
         notify.reply_to = email
         _deliver(notify)
@@ -2313,6 +2325,13 @@ def sitemap_xml():
             urls.append((SITE_URL + url_for('act_section',
                                             number=sec['number'].lower()),
                          'monthly', '0.6', SEARCH_META_CHANGED))
+            # Each defined term has its own page (93 in section 2 alone). They
+            # were reachable only by link, so Google found them late or not at all.
+            for d in act.definitions(act.get_section(sec['number']) or {}):
+                urls.append((SITE_URL + url_for('act_definition',
+                                                number=sec['number'].lower(),
+                                                slug=d['slug']),
+                             'monthly', '0.5', SEARCH_META_CHANGED))
 
     xml = ['<?xml version="1.0" encoding="UTF-8"?>',
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
